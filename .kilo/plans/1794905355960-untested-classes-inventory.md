@@ -1,7 +1,7 @@
 # Untested-Classes Inventory (PyRx)
 
 ## Goal
-Produce a file in `AI/` listing every **non-enum class** in the PyRx stubs that **does not have a dedicated unit-test file** under `tests/test_core/`, so a dedicated test file can be created one-per-class. The deliverable is the **listing only** — do NOT write test files.
+Produce a file in `AI/Data/` listing every **non-enum class** in the PyRx stubs that **does not have a dedicated unit-test file** under `tests/test_core/`, so a dedicated test file can be created one-per-class. The deliverable is the **listing only** — do NOT write test files.
 
 ## Verified context
 - **Stubs**: 14 top-level `.pyi` in `pyrx/` → PyRx, PyGe, PyGi, PyGs, PyDb, PyAp, PyEd, PyPl, PySm, PyBr, PyAx, PyBrx, PyBrxBim, PyBrxCv. `pyrx/doc_utils/stubs/` holds 2 helper stubs (duplicates) → **excluded**.

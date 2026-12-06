@@ -10,6 +10,8 @@ from openai import OpenAI
 
 from pyrx import Ap, Ed
 
+print("added command lmai")
+
 client = OpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
 LM_STUDIO_MODEL = "local-model"
 

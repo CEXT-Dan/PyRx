@@ -94,7 +94,7 @@
 - [ ] PyAx.AcadSectionTypeSettings
 - [ ] PyAx.AcadSecurityParams
 - [ ] PyAx.AcadSelectionSets
-- [ ] PyAx.AcadShape
+- [-] PyAx.AcadShape
 - [x] PyAx.AcadSolid
 - [x] PyAx.AcadSpline
 - [ ] PyAx.AcadState
