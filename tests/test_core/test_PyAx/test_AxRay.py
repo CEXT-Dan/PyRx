@@ -66,6 +66,7 @@ class TestAxRay:
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_setDirectionVector(self):
         axSpace = self.axDoc.modelSpace()
         ent = axSpace.addRay(Ge.Point3d(5, 3, 0), Ge.Point3d(5, 5, 0))

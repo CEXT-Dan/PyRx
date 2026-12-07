@@ -232,6 +232,7 @@ class TestAxMLeader:
         ent = self._create_mleader()
         assert isinstance(ent.contentBlockName(), str)
 
+    @pytest.mark.known_failure_GRX
     def test_contentBlockType(self):
         ent = self._create_mleader()
         assert isinstance(ent.contentBlockType(), Ax.AcPredefBlockType)

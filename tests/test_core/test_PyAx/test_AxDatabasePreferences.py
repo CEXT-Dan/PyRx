@@ -36,6 +36,7 @@ class TestAxDatabasePreferences:
         pref.setDisplaySilhouette(True)
         assert pref.displaySilhouette() == True
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_lineWeightDisplay(self):

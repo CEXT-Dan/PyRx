@@ -201,6 +201,7 @@ class TestAxDimRadial:
         ent.setCenterType(Ax.AcDimCenterType.acCenterNone)
         assert ent.centerType() == Ax.AcDimCenterType.acCenterNone
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrDesc(self):
@@ -208,6 +209,7 @@ class TestAxDimRadial:
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrDesc()
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrExpression(self):
@@ -221,6 +223,7 @@ class TestAxDimRadial:
         ent = self._create_dim()
         assert isinstance(ent.dimConstrForm(), bool)
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrName(self):
@@ -234,6 +237,7 @@ class TestAxDimRadial:
         ent = self._create_dim()
         assert isinstance(ent.dimConstrReference(), bool)
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrValue(self):

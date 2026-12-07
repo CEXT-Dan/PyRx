@@ -17,6 +17,7 @@ class TestAxDocuments:
     def test_count(self):
         assert self.axDocs.count() >= 1
 
+    @pytest.mark.known_failure_GRX
     def test_add(self):
         count = self.axDocs.count()
         doc = self.axDocs.add()
@@ -25,6 +26,7 @@ class TestAxDocuments:
         assert self.axDocs.count() == count + 1
         doc.close(False)
 
+    @pytest.mark.known_failure_GRX
     def test_add_template(self):
         doc = self.axDocs.add(str(MEDIA_DIR / "SSTest.dst"))
         assert doc.className() == "AcadDocument"
@@ -38,6 +40,7 @@ class TestAxDocuments:
         doc = self.axDocs[0]
         assert doc.className() == "AcadDocument"
 
+    @pytest.mark.known_failure_GRX
     def test_open(self):
         doc = self.axDocs.open(str(MEDIA_DIR / "06457.dwg"), True)
         assert doc.isReadOnly() is True
@@ -45,6 +48,7 @@ class TestAxDocuments:
         doc.close(False)
 
     @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_GRX
     def test_close(self):
         doc = self.axDocs.add()
         count = self.axDocs.count()

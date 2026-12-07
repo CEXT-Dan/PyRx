@@ -76,6 +76,7 @@ class TestAxPolyfaceMesh:
 
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_setFaces(self):
         ent = self._make_pmesh()
         ent.setFaces(self.FACES)

@@ -32,6 +32,7 @@ class TestAxDictionary:
     def test_dict_addObject(self):
         pass
         
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     def test_dict_setName(self):
         _dict = self.axDoc.dictionaries().add("testdict_setname")
@@ -62,6 +63,7 @@ class TestAxDictionary:
         items = _dict.items()
         assert len(items) == 2
 
+    @pytest.mark.known_failure_GRX
     def test_dict_rename(self):
         _dict = self.axDoc.dictionaries().add("testdict_rename")
         _dict.addXRecord("OLDKEY")
@@ -69,6 +71,7 @@ class TestAxDictionary:
         obj = _dict.object("NEWKEY")
         assert Ax.AcadXRecord.cast(obj).name() == "NEWKEY"
 
+    @pytest.mark.known_failure_GRX
     def test_dict_replace(self):
         _dict = self.axDoc.dictionaries().add("testdict_replace")
         _dict.addXRecord("KEY1")

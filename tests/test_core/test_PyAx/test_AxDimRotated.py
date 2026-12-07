@@ -466,6 +466,7 @@ class TestAxDimRotated:
         ent.setUnitsFormat(Ax.AcDimLUnits.acDimLEngineering)
         assert ent.unitsFormat() == Ax.AcDimLUnits.acDimLEngineering
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrName(self):
@@ -473,6 +474,7 @@ class TestAxDimRotated:
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrName()
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrExpression(self):
@@ -480,6 +482,7 @@ class TestAxDimRotated:
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrExpression()
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrValue(self):
@@ -487,6 +490,7 @@ class TestAxDimRotated:
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrValue()
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrDesc(self):

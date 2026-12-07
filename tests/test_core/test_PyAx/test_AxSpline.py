@@ -126,6 +126,7 @@ class TestAxSpline:
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_weights(self):
         ent = self._add_spline()
         ws = ent.weights()
@@ -136,6 +137,7 @@ class TestAxSpline:
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_weight(self):
         ent = self._add_spline()
         assert ent.weight(0) == 1.0
@@ -150,6 +152,7 @@ class TestAxSpline:
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_setWeights(self):
         ent = self._add_spline()
         n = ent.numberOfControlPoints()
@@ -175,6 +178,7 @@ class TestAxSpline:
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_setClosed2(self):
         ent = self._add_spline()
         ent.setClosed2(True)
@@ -274,6 +278,7 @@ class TestAxSpline:
         ent.reverse()
         assert ent.fitPoints() == list(reversed(pnts))
 
+    @pytest.mark.known_failure_GRX
     def test_offset(self):
         ent = self._add_spline()
         offsets = ent.offset(5)
@@ -291,6 +296,7 @@ class TestAxSpline:
         ent.setClosed2(True)
         assert ent.area() > 0
 
+    @pytest.mark.known_failure_GRX
     def test_purgeFitData(self):
         ent = self._add_spline()
         ent.purgeFitData()

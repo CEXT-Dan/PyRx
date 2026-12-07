@@ -29,6 +29,7 @@ class TestAxDimOrdinate:
     def test_className(self):
         assert Ax.AcadDimOrdinate.className() == "AcadDimOrdinate"
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_measurement(self):

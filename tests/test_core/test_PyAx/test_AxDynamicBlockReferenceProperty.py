@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ax, Db
 
@@ -11,6 +12,7 @@ class TestAxDynamicBlockReferenceProperty:
         assert objId.isDerivedFrom(Db.BlockReference.desc())
         return Ax.AcadBlockReference.cast(objId.acadObject())
 
+    @pytest.mark.known_failure_GRX
     def test_get(self, db_dynblock: Db.Database):
         values = [
             "Limit Switch NO",

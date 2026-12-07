@@ -267,6 +267,7 @@ class TestAxDim3PointAngular:
         ent.setTextPrecision(Ax.AcDimPrecision.acDimPrecisionZero)
         assert ent.textPrecision() == Ax.AcDimPrecision.acDimPrecisionZero
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrName(self):
@@ -274,6 +275,7 @@ class TestAxDim3PointAngular:
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrName()
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrExpression(self):
@@ -281,6 +283,7 @@ class TestAxDim3PointAngular:
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrExpression()
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrValue(self):
@@ -288,6 +291,7 @@ class TestAxDim3PointAngular:
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrValue()
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrDesc(self):

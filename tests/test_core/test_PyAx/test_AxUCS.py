@@ -48,6 +48,7 @@ class TestAxUCS:
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_origin(self):
         # Fails with "unknown error" from COM Add (PyIAcadUCSsImpl::Add) when the
         # origin is non-zero; add() with origin (0,0,0) succeeds. setOrigin works fine.
@@ -107,6 +108,7 @@ class TestAxUCS:
 
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_activeUCS(self):
         # Fails with "unknown error" from COM get_ActiveUCS (PyIAcadDocumentImpl::GetActiveUCS).
         ucs = self.axDoc.activeUCS()
@@ -115,6 +117,7 @@ class TestAxUCS:
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_setActiveUCS(self):
         # Fails at the initial activeUCS() call (same root cause as test_activeUCS).
         original = self.axDoc.activeUCS()

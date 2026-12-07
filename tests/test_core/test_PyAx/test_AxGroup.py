@@ -135,6 +135,7 @@ class TestAxGroup:
         for ent in group:
             assert ent.linetypeScale() == 2.5
 
+    @pytest.mark.known_failure_GRX
     def test_setTrueColor(self):
         group, _ = self._make_group("axgroup_settruecolor", 3)
         axColor = Ax.AcadAcCmColor(255, 0, 0)
@@ -160,6 +161,7 @@ class TestAxGroup:
         for ent in group:
             assert ent.color() == Ax.AcColor.acRed
 
+    @pytest.mark.known_failure_GRX
     def test_setLineWeight(self):
         group, _ = self._make_group("axgroup_setlw", 3)
         group.setLineWeight(Ax.AcLineWeight.acLnWt070)

@@ -43,6 +43,7 @@ class TestAcadHyperlinks:
         link = links.add("https://example.com", "my description", "loc")
         assert link.urlDescription() == "my description"
 
+    @pytest.mark.known_failure_GRX
     def test_add_named_location(self):
         links = self._hyperlinks()
         link = links.add("https://example.com", "desc", "my location")

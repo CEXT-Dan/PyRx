@@ -146,6 +146,7 @@ class TestAxRasterImage:
 
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_clipBoundary(self):
         ent = self._add_raster()
         boundary = [

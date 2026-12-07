@@ -109,6 +109,7 @@ class TestAxAttributeReference:
         finally:
             axRef.setThickness(old)
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_BRX
     def test_set_insertion_point(self, db_06457: Db.Database):
         axRef = self._get_attr_ref(db_06457)

@@ -117,6 +117,7 @@ class TestAxLayer:
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_setPlotStyleName(self):
         # Fails with "unknown error" from put_PlotStyleName even when PSTYLEMODE = 1
         # and even when setting the value to the layer's own current plot style.
@@ -135,6 +136,7 @@ class TestAxLayer:
 
     # --- viewportDefault ---
 
+    @pytest.mark.known_failure_GRX
     def test_setViewportDefault(self):
         layer = self._make_layer("axlayer_vpdefault")
         layer.setViewportDefault(True)
@@ -146,6 +148,7 @@ class TestAxLayer:
 
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
+    @pytest.mark.known_failure_GRX
     def test_used(self):
         # A freshly created layer has no entities on it, so it is not used.
         layer = self._make_layer("axlayer_used")

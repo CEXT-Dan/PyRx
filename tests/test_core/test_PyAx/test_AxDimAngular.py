@@ -77,6 +77,7 @@ class TestAxDimAngular:
         ent.setArrowheadSize(5.0)
         assert ent.arrowheadSize() == 5.0
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrName(self):
@@ -84,6 +85,7 @@ class TestAxDimAngular:
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrName()
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrExpression(self):
@@ -91,6 +93,7 @@ class TestAxDimAngular:
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrExpression()
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrValue(self):
@@ -98,6 +101,7 @@ class TestAxDimAngular:
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrValue()
 
+    @pytest.mark.known_failure_GRX
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     def test_dimConstrDesc(self):

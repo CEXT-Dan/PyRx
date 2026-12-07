@@ -33,6 +33,7 @@ class TestAcadHyperlink:
         link = self._add_link(desc="the description")
         assert link.urlDescription() == "the description"
 
+    @pytest.mark.known_failure_GRX
     def test_urlNamedLocation(self):
         link = self._add_link(loc="the location")
         assert link.urlNamedLocation() == "the location"
@@ -52,6 +53,7 @@ class TestAcadHyperlink:
         link.setURLNamedLocation("changed loc")
         assert link.urlNamedLocation() == "changed loc"
 
+    @pytest.mark.known_failure_GRX
     def test_clear(self):
         link = self._add_link()
         link.clear()

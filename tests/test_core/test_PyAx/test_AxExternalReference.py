@@ -85,6 +85,7 @@ class TestAxExternalReference:
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_layerPropertyOverrides(self):
         xref = self._attach("xref_layerprops")
         assert isinstance(xref.layerPropertyOverrides("0"), bool)

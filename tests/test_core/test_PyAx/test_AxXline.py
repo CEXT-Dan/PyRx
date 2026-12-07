@@ -86,6 +86,7 @@ class TestAxXline:
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
+    @pytest.mark.known_failure_GRX
     def test_setDirectionVector(self):
         ent = self._make_xline(Ge.Point3d(5, 3, 0), Ge.Point3d(5, 5, 0))
         # Expected: setDirectionVector(v) sets the line direction to normalize(v),
