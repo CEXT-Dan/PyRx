@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ap, Ax, Ge
 
@@ -18,6 +19,7 @@ class TestAcadDimRadialLarge:
             0.5,
         )
 
+    @pytest.mark.known_failure_BRX
     def test_create(self):
         ent = self._create_dim()
         assert ent.objectName() == "AcDbRadialDimensionLarge"
@@ -38,6 +40,7 @@ class TestAcadDimRadialLarge:
         assert isinstance(val, float)
         assert val > 0
 
+    @pytest.mark.known_failure_ZRX
     def test_center(self):
         ent = self._create_dim()
         assert isinstance(ent.center(), Ge.Point3d)
@@ -45,6 +48,7 @@ class TestAcadDimRadialLarge:
         ent.setCenter(new_center)
         assert ent.center() == new_center
 
+    @pytest.mark.known_failure_ZRX
     def test_chordPoint(self):
         ent = self._create_dim()
         assert isinstance(ent.chordPoint(), Ge.Point3d)
@@ -206,6 +210,7 @@ class TestAcadDimRadialLarge:
         ent = self._create_dim()
         assert isinstance(ent.arrowheadBlock(), str)
 
+    @pytest.mark.known_failure_BRX
     def test_arrowheadType(self):
         ent = self._create_dim()
         assert isinstance(ent.arrowheadType(), Ax.AcDimArrowheadType)

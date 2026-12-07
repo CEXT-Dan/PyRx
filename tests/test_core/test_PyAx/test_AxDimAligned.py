@@ -36,12 +36,16 @@ class TestAxDimAligned:
         assert isinstance(val, float)
         assert val > 0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_altSubUnitsFactor(self):
         ent = self._create_dim()
         assert isinstance(ent.altSubUnitsFactor(), float)
         ent.setAltSubUnitsFactor(12.0)
         assert ent.altSubUnitsFactor() == 12.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_altSubUnitsSuffix(self):
         ent = self._create_dim()
         assert isinstance(ent.altSubUnitsSuffix(), str)
@@ -372,12 +376,16 @@ class TestAxDimAligned:
         ent.setRoundDistance(1.0)
         assert ent.roundDistance() == 1.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_subUnitsFactor(self):
         ent = self._create_dim()
         assert isinstance(ent.subUnitsFactor(), float)
         ent.setSubUnitsFactor(12.0)
         assert ent.subUnitsFactor() == 12.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_subUnitsSuffix(self):
         ent = self._create_dim()
         assert isinstance(ent.subUnitsSuffix(), str)
@@ -452,30 +460,42 @@ class TestAxDimAligned:
         ent.setUnitsFormat(Ax.AcDimLUnits.acDimLEngineering)
         assert ent.unitsFormat() == Ax.AcDimLUnits.acDimLEngineering
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrName(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrName()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrExpression(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrExpression()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrValue(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrValue()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrDesc(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrDesc()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrForm(self):
         ent = self._create_dim()
         assert isinstance(ent.dimConstrForm(), bool)
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrReference(self):
         ent = self._create_dim()
         assert isinstance(ent.dimConstrReference(), bool)

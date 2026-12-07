@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ap, Ax, Ge
 
@@ -28,6 +29,8 @@ class TestAxDimOrdinate:
     def test_className(self):
         assert Ax.AcadDimOrdinate.className() == "AcadDimOrdinate"
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_measurement(self):
         ent = self._create_dim()
         val = ent.measurement()
@@ -40,12 +43,16 @@ class TestAxDimOrdinate:
         ent.setAltRoundDistance(1.0)
         assert ent.altRoundDistance() == 1.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_altSubUnitsFactor(self):
         ent = self._create_dim()
         assert isinstance(ent.altSubUnitsFactor(), float)
         ent.setAltSubUnitsFactor(12.0)
         assert ent.altSubUnitsFactor() == 12.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_altSubUnitsSuffix(self):
         ent = self._create_dim()
         assert isinstance(ent.altSubUnitsSuffix(), str)
@@ -244,12 +251,16 @@ class TestAxDimOrdinate:
         ent.setRoundDistance(1.0)
         assert ent.roundDistance() == 1.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_subUnitsFactor(self):
         ent = self._create_dim()
         assert isinstance(ent.subUnitsFactor(), float)
         ent.setSubUnitsFactor(12.0)
         assert ent.subUnitsFactor() == 12.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_subUnitsSuffix(self):
         ent = self._create_dim()
         assert isinstance(ent.subUnitsSuffix(), str)

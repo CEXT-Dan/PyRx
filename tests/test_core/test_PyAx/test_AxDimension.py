@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ap, Ax, Ge
 
@@ -29,6 +30,8 @@ class TestAxDimension:
         ent.setDecimalSeparator(",")
         assert ent.decimalSeparator() == ","
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimTxtDirection(self):
         ent = self._create_dim()
         assert isinstance(ent.dimTxtDirection(), bool)
@@ -135,6 +138,8 @@ class TestAxDimension:
         ent.setTextPosition(new_point)
         assert ent.textPosition() == new_point
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_textPrefix(self):
         ent = self._create_dim()
         assert isinstance(ent.textPrefix(), str)
@@ -153,6 +158,8 @@ class TestAxDimension:
         ent.setTextStyle("Standard")
         assert ent.textStyle() == "Standard"
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_textSuffix(self):
         ent = self._create_dim()
         assert isinstance(ent.textSuffix(), str)

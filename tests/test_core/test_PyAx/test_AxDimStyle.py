@@ -38,6 +38,8 @@ class TestAxDimStyle:
         assert casted.name() == "axds_cast"
         assert casted.objectName() == "AcDbDimStyleTableRecord"
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_copyFrom(self):
         src = self._add_style("axds_copy_src")
         dst = self._add_style("axds_copy_dst")

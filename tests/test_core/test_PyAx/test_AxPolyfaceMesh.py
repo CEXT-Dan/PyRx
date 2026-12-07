@@ -74,6 +74,7 @@ class TestAxPolyfaceMesh:
         ent = self._make_pmesh()
         assert ent.numberOfFaces() == len(self.FACES) // 4
 
+    @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_ARX
     def test_setFaces(self):
         ent = self._make_pmesh()

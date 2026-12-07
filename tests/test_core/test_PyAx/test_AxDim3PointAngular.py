@@ -122,6 +122,7 @@ class TestAxDim3PointAngular:
         ent.setDimensionLineWeight(Ax.AcLineWeight.acLnWt070)
         assert ent.dimensionLineWeight() == Ax.AcLineWeight.acLnWt070
 
+    @pytest.mark.known_failure_BRX
     def test_dimensionLinetype(self):
         ent = self._create_dim()
         assert isinstance(ent.dimensionLinetype(), str)
@@ -266,30 +267,42 @@ class TestAxDim3PointAngular:
         ent.setTextPrecision(Ax.AcDimPrecision.acDimPrecisionZero)
         assert ent.textPrecision() == Ax.AcDimPrecision.acDimPrecisionZero
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrName(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrName()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrExpression(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrExpression()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrValue(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrValue()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrDesc(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrDesc()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrForm(self):
         ent = self._create_dim()
         assert isinstance(ent.dimConstrForm(), bool)
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrReference(self):
         ent = self._create_dim()
         assert isinstance(ent.dimConstrReference(), bool)

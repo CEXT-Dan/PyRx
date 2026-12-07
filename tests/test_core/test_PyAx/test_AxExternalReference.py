@@ -82,6 +82,8 @@ class TestAxExternalReference:
     def test_className(self):
         assert Ax.AcadExternalReference.className() == "AcadExternalReference"
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
     def test_layerPropertyOverrides(self):
         xref = self._attach("xref_layerprops")

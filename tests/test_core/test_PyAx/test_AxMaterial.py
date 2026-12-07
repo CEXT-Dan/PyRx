@@ -25,10 +25,12 @@ class TestAxMaterial:
 
     # --- name ---
 
+    @pytest.mark.known_failure_ZRX
     def test_name(self):
         material = self._make_material("axmaterial_name")
         assert material.name() == "axmaterial_name"
 
+    @pytest.mark.known_failure_ZRX
     def test_setName(self):
         material = self._make_material("axmaterial_rename_old")
         material.setName("axmaterial_rename_new")
@@ -36,11 +38,13 @@ class TestAxMaterial:
 
     # --- description ---
 
+    @pytest.mark.known_failure_ZRX
     def test_description(self):
         material = self._make_material("axmaterial_desc")
         # A freshly created material should report a string description.
         assert isinstance(material.description(), str)
 
+    @pytest.mark.known_failure_ZRX
     def test_setDescription(self):
         material = self._make_material("axmaterial_setdesc")
         material.setDescription("axmaterial description")
@@ -48,12 +52,14 @@ class TestAxMaterial:
 
     # --- AcadObject inherited ---
 
+    @pytest.mark.known_failure_ZRX
     def test_isNull(self):
         material = self._make_material("axmaterial_isnull")
         assert material.isNull() is False
 
     # --- cast ---
 
+    @pytest.mark.known_failure_ZRX
     def test_cast(self):
         material = self._make_material("axmaterial_cast")
         casted = Ax.AcadMaterial.cast(material)

@@ -101,6 +101,8 @@ class TestAxTextStyle:
 
     # --- text generation flag ---
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_textGenerationFlag(self):
         style = self._add_style("axts_tgflag")
         style.setTextGenerationFlag(1)

@@ -206,29 +206,41 @@ class TestAxDimDiametric:
         ent.setCenterType(Ax.AcDimCenterType.acCenterNone)
         assert ent.centerType() == Ax.AcDimCenterType.acCenterNone
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrDesc(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrDesc()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrExpression(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrExpression()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrForm(self):
         ent = self._create_dim()
         assert isinstance(ent.dimConstrForm(), bool)
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrName(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):
             ent.dimConstrName()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrReference(self):
         ent = self._create_dim()
         assert isinstance(ent.dimConstrReference(), bool)
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_dimConstrValue(self):
         ent = self._create_dim()
         with pytest.raises(RuntimeError, match="Catastrophic failure"):

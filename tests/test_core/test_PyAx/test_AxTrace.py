@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ap, Ax, Ge
 
@@ -19,6 +20,7 @@ class TestAxTrace:
             Ge.Point3d(0, 100, 0),
         ]
 
+    @pytest.mark.known_failure_BRX
     def test_create(self):
         axSpace = self.axDoc.modelSpace()
         ent = axSpace.addTrace(self._trace_pnts())

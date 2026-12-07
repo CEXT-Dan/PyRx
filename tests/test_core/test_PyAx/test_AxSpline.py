@@ -109,6 +109,8 @@ class TestAxSpline:
         ent = self._add_spline()
         assert ent.degree() in (2, 3)
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_elevateOrder(self):
         ent = self._add_spline()
         original = ent.degree()
@@ -121,6 +123,8 @@ class TestAxSpline:
         ent = self._add_spline()
         assert ent.isRational() == False
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
     def test_weights(self):
         ent = self._add_spline()
@@ -129,16 +133,22 @@ class TestAxSpline:
         for w in ws:
             assert w == 1.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
     def test_weight(self):
         ent = self._add_spline()
         assert ent.weight(0) == 1.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_setWeight(self):
         ent = self._add_spline()
         ent.setWeight(0, 2.0)
         assert ent.weight(0) == 2.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
     def test_setWeights(self):
         ent = self._add_spline()
@@ -162,6 +172,8 @@ class TestAxSpline:
         ent = self._add_spline()
         assert ent.closed() == False
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
     def test_setClosed2(self):
         ent = self._add_spline()
@@ -208,19 +220,23 @@ class TestAxSpline:
 
     # --- method / frame / parameterization ---
 
+    @pytest.mark.known_failure_BRX
     def test_splineMethod(self):
         ent = self._add_spline()
         assert ent.splineMethod() == Ax.AcSplineMethodType.acFit
 
+    @pytest.mark.known_failure_BRX
     def test_setSplineMethod(self):
         ent = self._add_spline()
         ent.setSplineMethod(Ax.AcSplineMethodType.acControlVertices)
         assert ent.splineMethod() == Ax.AcSplineMethodType.acControlVertices
 
+    @pytest.mark.known_failure_BRX
     def test_splineFrame(self):
         ent = self._add_spline()
         assert isinstance(ent.splineFrame(), Ax.AcSplineFrameType)
 
+    @pytest.mark.known_failure_BRX
     def test_setSplineFrame(self):
         ent = self._add_spline()
         ent.setSplineFrame(Ax.AcSplineFrameType.acShow)
@@ -228,10 +244,12 @@ class TestAxSpline:
         ent.setSplineFrame(Ax.AcSplineFrameType.acHide)
         assert ent.splineFrame() == Ax.AcSplineFrameType.acHide
 
+    @pytest.mark.known_failure_BRX
     def test_knotParameterization(self):
         ent = self._add_spline()
         assert isinstance(ent.knotParameterization(), Ax.AcSplineKnotParameterizationType)
 
+    @pytest.mark.known_failure_BRX
     def test_setKnotParameterization(self):
         ent = self._add_spline()
         ent.setKnotParameterization(Ax.AcSplineKnotParameterizationType.acChord)
@@ -261,6 +279,7 @@ class TestAxSpline:
         offsets = ent.offset(5)
         assert len(offsets) > 0
 
+    @pytest.mark.known_failure_BRX
     def test_area(self):
         pnts = [
             Ge.Point3d(0, 0, 0),

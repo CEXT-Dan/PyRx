@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ap, Ax, Ge
 from tests import MEDIA_DIR
@@ -221,6 +222,7 @@ class TestAxBlock:
         assert ent.objectName() == "AcDbRay"
         assert ent.entityType() == Ax.AcEntityName.acRay
 
+    @pytest.mark.known_failure_BRX
     def test_addXline(self):
         axSpace = self.axDoc.modelSpace()
         ent = axSpace.addXline(Ge.Point3d(5, 3, 0), Ge.Point3d(5, 5, 0))
@@ -355,6 +357,7 @@ class TestAxBlock:
         assert ent.objectName() == "AcDbMLeader"
         assert ent.entityType() == Ax.AcEntityName.acMLeader
         
+    @pytest.mark.known_failure_BRX
     def test_addTrace(self):
         axSpace = self.axDoc.modelSpace()
 

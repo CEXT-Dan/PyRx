@@ -70,67 +70,83 @@ class TestAxTableStyle:
     def test_vertCellMargin(self):
         assert isinstance(self._get_style().vertCellMargin(), float)
 
+    @pytest.mark.known_failure_ZRX
     def test_cellStyles(self):
         assert isinstance(self._get_style().cellStyles(), list)
 
     def test_numCellStyles(self):
         assert isinstance(self._get_style().numCellStyles(), int)
 
+    @pytest.mark.known_failure_BRX
     def test_templateId(self):
         assert isinstance(self._get_style().templateId(), Db.ObjectId)
 
     # --- cell-style-level getters ---------------------------------------
 
+    @pytest.mark.known_failure_ZRX
     def test_alignment(self):
         assert isinstance(self._get_style().alignment(self._cell_style()), Ax.AcCellAlignment)
 
+    @pytest.mark.known_failure_ZRX
     def test_backgroundColor(self):
         assert isinstance(self._get_style().backgroundColor(self._cell_style()), Ax.AcadAcCmColor)
 
+    @pytest.mark.known_failure_ZRX
     def test_cellClass(self):
         assert isinstance(self._get_style().cellClass(self._cell_style()), int)
 
+    @pytest.mark.known_failure_ZRX
     def test_color(self):
         assert isinstance(self._get_style().color(self._cell_style()), Ax.AcadAcCmColor)
 
+    @pytest.mark.known_failure_ZRX
     def test_dataType(self):
         dt = self._get_style().dataType(self._cell_style())
         assert isinstance(dt, tuple)
         assert len(dt) == 2
 
+    @pytest.mark.known_failure_ZRX
     def test_format(self):
         assert isinstance(self._get_style().format(self._cell_style()), str)
 
+    @pytest.mark.known_failure_ZRX
     def test_gridColor(self):
         assert isinstance(
             self._get_style().gridColor(self._cell_style(), Ax.AcGridLineType.acHorzTop),
             Ax.AcadAcCmColor,
         )
 
+    @pytest.mark.known_failure_ZRX
     def test_gridLineWeight(self):
         assert isinstance(
             self._get_style().gridLineWeight(self._cell_style(), Ax.AcGridLineType.acHorzTop),
             Ax.AcLineWeight,
         )
 
+    @pytest.mark.known_failure_ZRX
     def test_gridVisibility(self):
         assert isinstance(
             self._get_style().gridVisibility(self._cell_style(), Ax.AcGridLineType.acHorzTop),
             bool,
         )
 
+    @pytest.mark.known_failure_ZRX
     def test_isCellStyleInUse(self):
         assert isinstance(self._get_style().isCellStyleInUse(self._cell_style()), bool)
 
+    @pytest.mark.known_failure_ZRX
     def test_isMergeAllEnabled(self):
         assert isinstance(self._get_style().isMergeAllEnabled(self._cell_style()), bool)
 
+    @pytest.mark.known_failure_ZRX
     def test_rotation(self):
         assert isinstance(self._get_style().rotation(self._cell_style()), float)
 
+    @pytest.mark.known_failure_ZRX
     def test_textHeight(self):
         assert isinstance(self._get_style().textHeight(self._cell_style()), float)
 
+    @pytest.mark.known_failure_ZRX
     def test_textStyleId(self):
         assert isinstance(self._get_style().textStyleId(self._cell_style()), Db.ObjectId)
 
@@ -177,18 +193,21 @@ class TestAxTableStyle:
 
     # --- cell-style-level setters (set/get round-trip) ------------------
 
+    @pytest.mark.known_failure_ZRX
     def test_setAlignment(self):
         style = self._get_style()
         cs = self._cell_style()
         style.setAlignment(cs, Ax.AcCellAlignment.acMiddleCenter)
         assert style.alignment(cs) == Ax.AcCellAlignment.acMiddleCenter
 
+    @pytest.mark.known_failure_ZRX
     def test_setBackgroundColor(self):
         style = self._get_style()
         cs = self._cell_style()
         style.setBackgroundColor(cs, Ax.AcadAcCmColor(Ax.AcColor.acRed))
         assert style.backgroundColor(cs).colorIndex() == Ax.AcColor.acRed
 
+    @pytest.mark.known_failure_ZRX
     def test_setCellClass(self):
         style = self._get_style()
         cs = self._cell_style()
@@ -196,12 +215,14 @@ class TestAxTableStyle:
         style.setCellClass(cs, current)
         assert style.cellClass(cs) == current
 
+    @pytest.mark.known_failure_ZRX
     def test_setColor(self):
         style = self._get_style()
         cs = self._cell_style()
         style.setColor(cs, Ax.AcadAcCmColor(Ax.AcColor.acBlue))
         assert style.color(cs).colorIndex() == Ax.AcColor.acBlue
 
+    @pytest.mark.known_failure_ZRX
     def test_setDataType(self):
         style = self._get_style()
         cs = self._cell_style()
@@ -210,6 +231,7 @@ class TestAxTableStyle:
         assert dt[0] == Ax.AcValueDataType.acString
         assert dt[1] == Ax.AcValueUnitType.acUnitless
 
+    @pytest.mark.known_failure_ZRX
     def test_setFormat(self):
         style = self._get_style()
         cs = self._cell_style()
@@ -217,30 +239,35 @@ class TestAxTableStyle:
         style.setFormat(cs, current)
         assert style.format(cs) == current
 
+    @pytest.mark.known_failure_ZRX
     def test_setGridColor(self):
         style = self._get_style()
         cs = self._cell_style()
         style.setGridColor(cs, Ax.AcGridLineType.acHorzTop, Ax.AcadAcCmColor(Ax.AcColor.acRed))
         assert style.gridColor(cs, Ax.AcGridLineType.acHorzTop).colorIndex() == Ax.AcColor.acRed
 
+    @pytest.mark.known_failure_ZRX
     def test_setGridLineWeight(self):
         style = self._get_style()
         cs = self._cell_style()
         style.setGridLineWeight(cs, Ax.AcGridLineType.acHorzTop, Ax.AcLineWeight.acLnWt020)
         assert style.gridLineWeight(cs, Ax.AcGridLineType.acHorzTop) == Ax.AcLineWeight.acLnWt020
 
+    @pytest.mark.known_failure_ZRX
     def test_setGridVisibility(self):
         style = self._get_style()
         cs = self._cell_style()
         style.setGridVisibility(cs, Ax.AcGridLineType.acHorzTop, True)
         assert style.gridVisibility(cs, Ax.AcGridLineType.acHorzTop) is True
 
+    @pytest.mark.known_failure_ZRX
     def test_setRotation(self):
         style = self._get_style()
         cs = self._cell_style()
         style.setRotation(cs, 90)
         assert style.rotation(cs) == 90.0
 
+    @pytest.mark.known_failure_ZRX
     def test_setTextHeight(self):
         style = self._get_style()
         cs = self._cell_style()
@@ -249,6 +276,7 @@ class TestAxTableStyle:
 
     # --- cell-style management ------------------------------------------
 
+    @pytest.mark.known_failure_ZRX
     def test_createCellStyle(self):
         style = self._get_style()
         name = "axts_test"
@@ -256,6 +284,7 @@ class TestAxTableStyle:
         assert name in style.cellStyles()
         style.deleteCellStyle(name)
 
+    @pytest.mark.known_failure_ZRX
     def test_deleteCellStyle(self):
         style = self._get_style()
         name = "axts_del"
@@ -264,6 +293,7 @@ class TestAxTableStyle:
         style.deleteCellStyle(name)
         assert name not in style.cellStyles()
 
+    @pytest.mark.known_failure_ZRX
     def test_createCellStyleFromStyle(self):
         style = self._get_style()
         src = style.cellStyles()[0]
@@ -272,6 +302,7 @@ class TestAxTableStyle:
         assert name in style.cellStyles()
         style.deleteCellStyle(name)
 
+    @pytest.mark.known_failure_ZRX
     def test_renameCellStyle(self):
         style = self._get_style()
         old = "axts_old"
@@ -286,6 +317,7 @@ class TestAxTableStyle:
         style = self._get_style()
         assert isinstance(style.uniqueCellStyleName("axts"), str)
 
+    @pytest.mark.known_failure_ZRX
     def test_enableMergeAll(self):
         style = self._get_style()
         cs = self._cell_style()
@@ -296,6 +328,7 @@ class TestAxTableStyle:
 
     # --- tricky / id-based setters --------------------------------------
 
+    @pytest.mark.known_failure_BRX
     def test_setName(self):
         style = self._get_style()
         original = style.name()
@@ -305,12 +338,14 @@ class TestAxTableStyle:
         finally:
             style.setName(original)
 
+    @pytest.mark.known_failure_ZRX
     def test_setTextStyleId(self):
         style = self._get_style()
         cs = self._cell_style()
         current = style.textStyleId(cs)
         style.setTextStyleId(cs, current)
 
+    @pytest.mark.known_failure_BRX
     def test_setTemplateId(self):
         style = self._get_style()
         current = style.templateId()

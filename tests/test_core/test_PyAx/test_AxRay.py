@@ -63,6 +63,8 @@ class TestAxRay:
         ent.setSecondPoint(Ge.Point3d(9, 3, 0))
         assert ent.directionVector().isParallelTo(Ge.Vector3d.kXAxis)
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
     def test_setDirectionVector(self):
         axSpace = self.axDoc.modelSpace()

@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ap, Ax, Ge
 
@@ -43,12 +44,16 @@ class TestAxDimArcLength:
         ent.setAltRoundDistance(1.0)
         assert ent.altRoundDistance() == 1.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_altSubUnitsFactor(self):
         ent = self._create_dim()
         assert isinstance(ent.altSubUnitsFactor(), float)
         ent.setAltSubUnitsFactor(12.0)
         assert ent.altSubUnitsFactor() == 12.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_altSubUnitsSuffix(self):
         ent = self._create_dim()
         assert isinstance(ent.altSubUnitsSuffix(), str)
@@ -179,14 +184,17 @@ class TestAxDimArcLength:
         ent.setAltUnitsScale(2.0)
         assert ent.altUnitsScale() == 2.0
 
+    @pytest.mark.known_failure_ZRX
     def test_arcEndParam(self):
         ent = self._create_dim()
         assert isinstance(ent.arcEndParam(), float)
 
+    @pytest.mark.known_failure_ZRX
     def test_arcPoint(self):
         ent = self._create_dim()
         assert isinstance(ent.arcPoint(), Ge.Point3d)
 
+    @pytest.mark.known_failure_ZRX
     def test_arcStartParam(self):
         ent = self._create_dim()
         assert isinstance(ent.arcStartParam(), float)
@@ -221,6 +229,7 @@ class TestAxDimArcLength:
         ent.setArrowheadSize(5.0)
         assert ent.arrowheadSize() == 5.0
 
+    @pytest.mark.known_failure_ZRX
     def test_centerPoint(self):
         ent = self._create_dim()
         assert isinstance(ent.centerPoint(), Ge.Point3d)
@@ -281,6 +290,7 @@ class TestAxDimArcLength:
         ent.setExtLine1Linetype("Continuous")
         assert ent.extLine1Linetype() == "Continuous"
 
+    @pytest.mark.known_failure_ZRX
     def test_extLine1Point(self):
         ent = self._create_dim()
         assert isinstance(ent.extLine1Point(), Ge.Point3d)
@@ -302,6 +312,7 @@ class TestAxDimArcLength:
         ent.setExtLine2Linetype("Continuous")
         assert ent.extLine2Linetype() == "Continuous"
 
+    @pytest.mark.known_failure_ZRX
     def test_extLine2Point(self):
         ent = self._create_dim()
         assert isinstance(ent.extLine2Point(), Ge.Point3d)
@@ -379,6 +390,7 @@ class TestAxDimArcLength:
         ent.setFractionFormat(Ax.AcDimFractionType.acHorizontal)
         assert ent.fractionFormat() == Ax.AcDimFractionType.acHorizontal
 
+    @pytest.mark.known_failure_ZRX
     def test_hasLeader(self):
         ent = self._create_dim()
         assert isinstance(ent.hasLeader(), bool)
@@ -391,14 +403,17 @@ class TestAxDimArcLength:
         ent.setHorizontalTextPosition(Ax.AcDimHorizontalJustification.acOverFirstExtension)
         assert ent.horizontalTextPosition() == Ax.AcDimHorizontalJustification.acOverFirstExtension
 
+    @pytest.mark.known_failure_ZRX
     def test_isPartial(self):
         ent = self._create_dim()
         assert isinstance(ent.isPartial(), bool)
 
+    @pytest.mark.known_failure_ZRX
     def test_leader1Point(self):
         ent = self._create_dim()
         assert isinstance(ent.leader1Point(), Ge.Point3d)
 
+    @pytest.mark.known_failure_ZRX
     def test_leader2Point(self):
         ent = self._create_dim()
         assert isinstance(ent.leader2Point(), Ge.Point3d)
@@ -423,12 +438,16 @@ class TestAxDimArcLength:
         ent.setRoundDistance(1.0)
         assert ent.roundDistance() == 1.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_subUnitsFactor(self):
         ent = self._create_dim()
         assert isinstance(ent.subUnitsFactor(), float)
         ent.setSubUnitsFactor(12.0)
         assert ent.subUnitsFactor() == 12.0
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_subUnitsSuffix(self):
         ent = self._create_dim()
         assert isinstance(ent.subUnitsSuffix(), str)

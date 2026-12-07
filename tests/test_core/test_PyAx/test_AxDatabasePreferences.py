@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ap, Ax
 
@@ -35,6 +36,8 @@ class TestAxDatabasePreferences:
         pref.setDisplaySilhouette(True)
         assert pref.displaySilhouette() == True
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_lineWeightDisplay(self):
         pref = self.axDoc.preferences()
         pref.setLineWeightDisplay(False)
@@ -56,6 +59,7 @@ class TestAxDatabasePreferences:
         pref.setMaxActiveViewports(10)
         assert pref.maxActiveViewports() == 10
 
+    @pytest.mark.known_failure_BRX
     def test_objectSortByPSOutput(self):
         pref = self.axDoc.preferences()
         pref.setObjectSortByPSOutput(False)
@@ -63,6 +67,7 @@ class TestAxDatabasePreferences:
         pref.setObjectSortByPSOutput(True)
         assert pref.objectSortByPSOutput() == True
 
+    @pytest.mark.known_failure_BRX
     def test_objectSortByPlotting(self):
         pref = self.axDoc.preferences()
         pref.setObjectSortByPlotting(False)
@@ -70,6 +75,7 @@ class TestAxDatabasePreferences:
         pref.setObjectSortByPlotting(True)
         assert pref.objectSortByPlotting() == True
 
+    @pytest.mark.known_failure_BRX
     def test_objectSortByRedraws(self):
         pref = self.axDoc.preferences()
         pref.setObjectSortByRedraws(False)
@@ -77,6 +83,7 @@ class TestAxDatabasePreferences:
         pref.setObjectSortByRedraws(True)
         assert pref.objectSortByRedraws() == True
 
+    @pytest.mark.known_failure_BRX
     def test_objectSortByRegens(self):
         pref = self.axDoc.preferences()
         pref.setObjectSortByRegens(False)
@@ -84,6 +91,7 @@ class TestAxDatabasePreferences:
         pref.setObjectSortByRegens(True)
         assert pref.objectSortByRegens() == True
 
+    @pytest.mark.known_failure_BRX
     def test_objectSortBySelection(self):
         pref = self.axDoc.preferences()
         pref.setObjectSortBySelection(False)
@@ -91,6 +99,7 @@ class TestAxDatabasePreferences:
         pref.setObjectSortBySelection(True)
         assert pref.objectSortBySelection() == True
 
+    @pytest.mark.known_failure_BRX
     def test_objectSortBySnap(self):
         pref = self.axDoc.preferences()
         pref.setObjectSortBySnap(False)

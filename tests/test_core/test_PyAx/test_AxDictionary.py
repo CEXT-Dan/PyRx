@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ap, Ax
 
@@ -31,6 +32,7 @@ class TestAxDictionary:
     def test_dict_addObject(self):
         pass
         
+    @pytest.mark.known_failure_ZRX
     def test_dict_setName(self):
         _dict = self.axDoc.dictionaries().add("testdict_setname")
         _dict.setName("testdict_setname_new")

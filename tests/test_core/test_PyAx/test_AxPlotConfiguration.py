@@ -107,6 +107,7 @@ class TestAxPlotConfiguration:
             Ax.AcPlotPaperUnits.acPixels,
         )
 
+    @pytest.mark.known_failure_BRX
     def test_setPaperUnits(self):
         config = self._add_config("axplotconfig_setpaperunits")
         config.setPaperUnits(Ax.AcPlotPaperUnits.acInches)

@@ -38,6 +38,7 @@ class TestAxXline:
 
     # --- creation / identity ---
 
+    @pytest.mark.known_failure_BRX
     def test_create(self):
         ent = self._make_xline()
         assert ent.objectName() == "AcDbXline"
@@ -82,6 +83,8 @@ class TestAxXline:
         ent.setSecondPoint(Ge.Point3d(9, 3, 0))
         assert ent.directionVector().isParallelTo(Ge.Vector3d.kXAxis)
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
     def test_setDirectionVector(self):
         ent = self._make_xline(Ge.Point3d(5, 3, 0), Ge.Point3d(5, 5, 0))

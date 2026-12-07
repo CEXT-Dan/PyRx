@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ap, Ax
 
@@ -66,6 +67,8 @@ class TestAxDimStyles:
         casted_styles = Ax.AcadDimStyles.cast(styles)
         assert casted_styles.count() == styles.count()
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_copyFrom(self):
         styles = self.axDoc.dimStyles()
         src = styles.add("testdimstyle_src")

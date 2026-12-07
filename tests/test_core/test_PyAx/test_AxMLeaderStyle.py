@@ -58,18 +58,21 @@ class TestAxMLeaderStyle:
     def test_arrowSize(self):
         assert isinstance(self._get_style().arrowSize(), float)
 
+    @pytest.mark.known_failure_ZRX
     def test_arrowSymbol(self):
         assert isinstance(self._get_style().arrowSymbol(), str)
 
     def test_bitFlags(self):
         assert isinstance(self._get_style().bitFlags(), int)
 
+    @pytest.mark.known_failure_ZRX
     def test_block(self):
         assert isinstance(self._get_style().block(), str)
 
     def test_blockConnectionType(self):
         assert isinstance(self._get_style().blockConnectionType(), Ax.AcBlockConnectionType)
 
+    @pytest.mark.known_failure_ZRX
     def test_blockScale(self):
         assert isinstance(self._get_style().blockScale(), float)
 
@@ -115,9 +118,11 @@ class TestAxMLeaderStyle:
     def test_leaderLineColor(self):
         assert isinstance(self._get_style().leaderLineColor(), Ax.AcadAcCmColor)
 
+    @pytest.mark.known_failure_BRX
     def test_leaderLineType(self):
         assert isinstance(self._get_style().leaderLineType(), Ax.AcMLeaderType)
 
+    @pytest.mark.known_failure_ZRX
     def test_leaderLineTypeId(self):
         assert isinstance(self._get_style().leaderLineTypeId(), str)
 
@@ -142,9 +147,12 @@ class TestAxMLeaderStyle:
     def test_textAngleType(self):
         assert isinstance(self._get_style().textAngleType(), Ax.AcTextAngleType)
 
+    @pytest.mark.known_failure_BRX
     def test_textAttachmentDirection(self):
         assert isinstance(self._get_style().textAttachmentDirection(), Ax.AcTextAttachmentDirection)
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_textBottomAttachmentType(self):
         assert isinstance(self._get_style().textBottomAttachmentType(), Ax.AcVerticalTextAttachmentType)
 
@@ -154,18 +162,23 @@ class TestAxMLeaderStyle:
     def test_textHeight(self):
         assert isinstance(self._get_style().textHeight(), float)
 
+    @pytest.mark.known_failure_ZRX
     def test_textLeftAttachmentType(self):
         assert isinstance(self._get_style().textLeftAttachmentType(), Ax.AcTextAttachmentType)
 
+    @pytest.mark.known_failure_ZRX
     def test_textRightAttachmentType(self):
         assert isinstance(self._get_style().textRightAttachmentType(), Ax.AcTextAttachmentType)
 
+    @pytest.mark.known_failure_ZRX
     def test_textString(self):
         assert isinstance(self._get_style().textString(), str)
 
     def test_textStyle(self):
         assert isinstance(self._get_style().textStyle(), str)
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_textTopAttachmentType(self):
         assert isinstance(self._get_style().textTopAttachmentType(), Ax.AcVerticalTextAttachmentType)
 
@@ -191,6 +204,7 @@ class TestAxMLeaderStyle:
         style.setLandingGap(1.5)
         assert style.landingGap() == 1.5
 
+    @pytest.mark.known_failure_ZRX
     def test_setBlockScale(self):
         style = self._get_style()
         style.setBlockScale(2.0)
@@ -211,6 +225,7 @@ class TestAxMLeaderStyle:
         style.setDescription("axmls_desc")
         assert style.description() == "axmls_desc"
 
+    @pytest.mark.known_failure_BRX
     def test_setLeaderLineType(self):
         style = self._get_style()
         style.setLeaderLineType(Ax.AcMLeaderType.acSplineLeader)
@@ -305,6 +320,7 @@ class TestAxMLeaderStyle:
         style.setBitFlags(1)
         assert style.bitFlags() == 1
 
+    @pytest.mark.known_failure_ZRX
     def test_setTextString(self):
         style = self._get_style()
         style.setTextString("axmls_text")
@@ -325,6 +341,7 @@ class TestAxMLeaderStyle:
         style.setTextAngleType(Ax.AcTextAngleType.acHorizontalAngle)
         assert style.textAngleType() == Ax.AcTextAngleType.acHorizontalAngle
 
+    @pytest.mark.known_failure_BRX
     def test_setTextAttachmentDirection(self):
         style = self._get_style()
         style.setTextAttachmentDirection(Ax.AcTextAttachmentDirection.acAttachmentHorizontal)

@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ap, Ax, Ge
 
@@ -115,6 +116,7 @@ class TestAxMLeader:
         ent.setLeaderLineWeight(Ax.AcLineWeight.acLnWt020)
         assert ent.leaderLineWeight() == Ax.AcLineWeight.acLnWt020
 
+    @pytest.mark.known_failure_BRX
     def test_leaderLinetype(self):
         ent = self._create_mleader()
         assert isinstance(ent.leaderLinetype(), str)
@@ -127,6 +129,7 @@ class TestAxMLeader:
         ent.setScaleFactor(2.0)
         assert ent.scaleFactor() == 2.0
 
+    @pytest.mark.known_failure_ZRX
     def test_textBackgroundFill(self):
         ent = self._create_mleader()
         assert isinstance(ent.textBackgroundFill(), bool)
@@ -149,6 +152,7 @@ class TestAxMLeader:
         ent.setTextHeight(3.5)
         assert ent.textHeight() == 3.5
 
+    @pytest.mark.known_failure_ZRX
     def test_textRotation(self):
         ent = self._create_mleader()
         assert isinstance(ent.textRotation(), float)
@@ -156,6 +160,7 @@ class TestAxMLeader:
         ent.setTextRotation(1.0)
         assert ent.textRotation() == 1.0
 
+    @pytest.mark.known_failure_ZRX
     def test_textString(self):
         ent = self._create_mleader()
         assert isinstance(ent.textString(), str)
@@ -164,22 +169,28 @@ class TestAxMLeader:
         ent = self._create_mleader()
         assert isinstance(ent.textStyleName(), str)
 
+    @pytest.mark.known_failure_ZRX
     def test_textWidth(self):
         ent = self._create_mleader()
         assert isinstance(ent.textWidth(), float)
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_textLineSpacingDistance(self):
         ent = self._create_mleader()
         assert isinstance(ent.textLineSpacingDistance(), float)
 
+    @pytest.mark.known_failure_ZRX
     def test_textLineSpacingFactor(self):
         ent = self._create_mleader()
         assert isinstance(ent.textLineSpacingFactor(), float)
 
+    @pytest.mark.known_failure_ZRX
     def test_textLineSpacingStyle(self):
         ent = self._create_mleader()
         assert isinstance(ent.textLineSpacingStyle(), Ax.AcLineSpacingStyle)
 
+    @pytest.mark.known_failure_ZRX
     def test_textDirection(self):
         ent = self._create_mleader()
         assert isinstance(ent.textDirection(), Ax.AcDrawingDirection)
@@ -188,6 +199,7 @@ class TestAxMLeader:
         ent = self._create_mleader()
         assert isinstance(ent.textAttachmentDirection(), Ax.AcTextAttachmentDirection)
 
+    @pytest.mark.known_failure_ZRX
     def test_textJustify(self):
         ent = self._create_mleader()
         assert isinstance(ent.textJustify(), Ax.AcAttachmentPoint)
@@ -228,6 +240,7 @@ class TestAxMLeader:
         ent = self._create_mleader()
         assert isinstance(ent.styleName(), str)
 
+    @pytest.mark.known_failure_BRX
     def test_addLeaderLineEx(self):
         ent = self._create_mleader()
         before = ent.leaderCount()

@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 
 from pyrx import Ap, Ax
 from tests import MEDIA_DIR
@@ -43,6 +44,7 @@ class TestAxDocuments:
         assert doc.name() == "06457.dwg"
         doc.close(False)
 
+    @pytest.mark.known_failure_ZRX
     def test_close(self):
         doc = self.axDocs.add()
         count = self.axDocs.count()

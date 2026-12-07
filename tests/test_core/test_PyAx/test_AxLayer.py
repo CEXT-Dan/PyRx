@@ -114,6 +114,8 @@ class TestAxLayer:
         assert isinstance(current, str)
         assert current  # should not be empty
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
     def test_setPlotStyleName(self):
         # Fails with "unknown error" from put_PlotStyleName even when PSTYLEMODE = 1
@@ -142,6 +144,8 @@ class TestAxLayer:
 
     # --- used ---
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     def test_used(self):
         # A freshly created layer has no entities on it, so it is not used.
         layer = self._make_layer("axlayer_used")

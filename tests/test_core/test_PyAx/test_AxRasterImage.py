@@ -144,6 +144,7 @@ class TestAxRasterImage:
         ent.setClippingEnabled(False)
         assert ent.clippingEnabled() is False
 
+    @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
     def test_clipBoundary(self):
         ent = self._add_raster()

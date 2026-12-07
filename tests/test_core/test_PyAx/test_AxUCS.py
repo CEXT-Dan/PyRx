@@ -45,6 +45,8 @@ class TestAxUCS:
 
     # --- origin ---
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
     def test_origin(self):
         # Fails with "unknown error" from COM Add (PyIAcadUCSsImpl::Add) when the
@@ -89,6 +91,7 @@ class TestAxUCS:
 
     # --- ucsMatrix ---
 
+    @pytest.mark.known_failure_ZRX
     def test_ucsMatrix(self):
         ucs = self._make_ucs("axucs_matrix")
         mat = ucs.ucsMatrix()
@@ -102,12 +105,15 @@ class TestAxUCS:
 
     # --- activeUCS / setActiveUCS (Document) ---
 
+    @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_ARX
     def test_activeUCS(self):
         # Fails with "unknown error" from COM get_ActiveUCS (PyIAcadDocumentImpl::GetActiveUCS).
         ucs = self.axDoc.activeUCS()
         assert ucs.className() == "AcadUCS"
 
+    @pytest.mark.known_failure_ZRX
+    @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_ARX
     def test_setActiveUCS(self):
         # Fails at the initial activeUCS() call (same root cause as test_activeUCS).
