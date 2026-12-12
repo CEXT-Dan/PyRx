@@ -503,7 +503,7 @@ class PalettePanel(wx.Panel):
         return os_flags
 
 
-# BlockJig
+# BlockJig _watch_win_msg
 _active_jig = None
 
 
