@@ -99,7 +99,6 @@ def xform_block_jig(block_id, point, scale, rotation, flags):
     return True, point, scale, rotation
 
 
-
 def insertBlockTableRecord(sourceDb: Db.Database, blockName, scale, rotation, flags):
     __annotations__lock = Ap.AutoDocLock()
     point = Ge.Point3d()
