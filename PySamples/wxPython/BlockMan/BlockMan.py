@@ -208,10 +208,11 @@ class PalettePanel(wx.Panel):
         # import the .XRC file and init the controls
         __annotations__res = Ap.ResourceOverride()
         wx.ToolTip.Enable(True)
-        self.res = xrc.XmlResource("./BlockMan.xrc")
+        xrcpath = Path(__file__).with_name("BlockMan.xrc")
+        self.res = xrc.XmlResource(str(xrcpath))
         self.childpanel = self.res.LoadPanel(self, "wxID_BLOCKMAN")
         if not self.childpanel:
-            raise Exception("failed to find xrc file")
+            raise Exception(f"Failed to load XRC file: {xrcpath}")
 
         # create a sizer and add the child
         sizer = wx.BoxSizer(wx.VERTICAL)
