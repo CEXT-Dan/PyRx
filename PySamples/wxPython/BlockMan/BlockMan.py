@@ -202,7 +202,7 @@ class PalettePanel(wx.Panel):
         self.previewctrl.Bind(wx.EVT_LEFT_DCLICK, self.OnPreviewLeftDClick)
         self.add_buttonctrl.Bind(wx.EVT_BUTTON, self.OnAddButtonClick)
         self.choicectrl.Bind(wx.EVT_CHOICE, self.OnChoiceSelected)
-        self.choicectrl.Bind(wx.EVT_RIGHT_DOWN, self.OnClearChoice)
+        self.choicectrl.Bind(wx.EVT_RIGHT_DOWN, self.OnChoiceRightClick)
 
     def OnShow(self, event):
         # import the .XRC file and init the controls
@@ -244,16 +244,62 @@ class PalettePanel(wx.Panel):
         selected_path = event.GetString()
         self.NavigateToFolder(selected_path)
 
-    def OnClearChoice(self, event):
-        response = wx.MessageBox(
-            "Clear all favorites?",
-            "Clear Favorites",
-            wx.YES_NO | wx.ICON_QUESTION,
-            self,
-        )
-        if response == wx.YES:
-            self.choicectrl.Clear()
-            self.SaveChoiceSetting()
+    def OnChoiceRightClick(self, event: wx.MouseEvent):
+        _res = Ap.ResourceOverride()
+
+        if not self.choicectrl or self.choicectrl.IsEmpty():
+            return
+
+        id_remove_current = wx.NewIdRef()
+        id_clear_favorites = wx.NewIdRef()
+
+        sel = self.choicectrl.GetSelection()
+
+        menu = wx.Menu()
+        if sel != wx.NOT_FOUND:
+            menu.Append(id_remove_current, "Remove current favorite")
+            menu.AppendSeparator()
+        menu.Append(id_clear_favorites, "Clear all favorites")
+
+        # Prevent wxMenuEvent from bubbling up to a null top-level parent in BricsCAD
+        def swallow_menu_event(e: wx.MenuEvent):
+            pass  # Do not call e.Skip()
+
+        menu.Bind(wx.EVT_MENU_OPEN, swallow_menu_event)
+        menu.Bind(wx.EVT_MENU_CLOSE, swallow_menu_event)
+        menu.Bind(wx.EVT_MENU_HIGHLIGHT, swallow_menu_event)
+
+        def on_menu_select(cmd_event: wx.CommandEvent):
+            cmd_id = cmd_event.GetId()
+
+            if cmd_id == id_remove_current:
+                if sel != wx.NOT_FOUND and sel < self.choicectrl.GetCount():
+                    self.choicectrl.Delete(sel)
+
+                    if self.choicectrl.IsEmpty():
+                        self.SaveChoiceSetting()
+                    else:
+                        # Select the item that took its place, or the last item if we deleted the end
+                        next_sel = min(sel, self.choicectrl.GetCount() - 1)
+                        self.choicectrl.SetSelection(next_sel)
+                        self.NavigateToFolder(self.choicectrl.GetString(next_sel))
+                        self.SaveChoiceSetting()
+
+            elif cmd_id == id_clear_favorites:
+                response = wx.MessageBox(
+                    "Are you sure you want to clear all favorite folders?",
+                    "Clear Favorites",
+                    wx.YES_NO | wx.ICON_QUESTION,
+                    self,
+                )
+
+                if response == wx.YES:
+                    self.choicectrl.Clear()
+                    self.SaveChoiceSetting()
+
+        menu.Bind(wx.EVT_MENU, on_menu_select)
+        self.choicectrl.PopupMenu(menu, event.GetPosition())
+        menu.Destroy()
 
     def NavigateToFolder(self, folder: str):
         if not Path(folder).is_dir():
