@@ -1,11 +1,11 @@
+import math
+import os
+import subprocess
 from configparser import ConfigParser
 from enum import Flag, auto
 from pathlib import Path
 from typing import NamedTuple
-import os
-import subprocess
 
-import math
 import wx
 from wx import xrc
 
