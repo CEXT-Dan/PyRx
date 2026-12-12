@@ -5,10 +5,17 @@ from typing import NamedTuple
 import os
 import subprocess
 
+import math
 import wx
 from wx import xrc
 
 from pyrx import Ap, Db, Ed, Ge, Gs
+
+WM_KEYDOWN = 0x0100
+VK_LEFT = 0x25
+VK_RIGHT = 0x27
+ROTATE_STEP = math.pi / 4.0  # 45 degrees in radians
+
 
 print("added command wxblockman")
 
@@ -77,6 +84,7 @@ def xform_block_jig(block_id, point, scale, rotation, flags):
     jig = BlockJig(block_id, scale, rotation)
     if jig.doit() == Ed.PromptStatus.eOk:
         point = jig.getPoint()
+        rotation = jig.getRotation()
     if flags & OnScreenFlags.SCALE:
         sjig = BlockJigScale(block_id, point, rotation)
         if sjig.doit() != Ed.PromptStatus.eOk:
@@ -449,32 +457,77 @@ class PalettePanel(wx.Panel):
         return os_flags
 
 
+# BlockJig
+_active_jig = None
+
+
+def _watch_win_msg(msg: tuple):
+    # msg = (messageId, hwnd, lParam, wParam, pt.x, pt.y, time)
+    if _active_jig is not None and msg[0] == WM_KEYDOWN and not (msg[2] & 0x40000000):
+        if msg[3] == VK_RIGHT:
+            _active_jig._rotate_by(-ROTATE_STEP)
+        elif msg[3] == VK_LEFT:
+            _active_jig._rotate_by(ROTATE_STEP)
+
+
 class BlockJig(Ed.Jig):
     def __init__(self, blockTableRecordId: Db.ObjectId, scale: float, rotation: float):
         self.ref = Db.BlockReference(Ge.Point3d.kOrigin, blockTableRecordId)
         self.ref.setDatabaseDefaults()
         Ed.Jig.__init__(self, self.ref)
+
         matUcs = Ed.Editor.getCurrentUCS()
         matUcs = matUcs * Ge.Matrix3d.rotation(rotation, matUcs.zAxis(), Ge.Point3d.kOrigin)
         matUcs = matUcs * Ge.Matrix3d.scaling(scale, Ge.Point3d.kOrigin)
         self.ref.transformBy(matUcs)
+
         self.point = Ge.Point3d.kOrigin
+        self._force_update = False
+
+    def _rotate_by(self, angle_rad: float):
+        rot_mat = Ge.Matrix3d.rotation(angle_rad, self.ref.normal(), self.point)
+        self.ref.transformBy(rot_mat)
+        self._force_update = True
+        self.update()
+        Ed.Core.redraw()
 
     def sampler(self) -> Ed.DragStatus:
+        if self._force_update:
+            self._force_update = False
+            return Ed.DragStatus.kNormal
+
         self.setUserInputControls(Ed.UserInputControls.kAccept3dCoordinates)
-        status, self.point = self.acquirePoint()
+        status, temp_pt = self.acquirePoint(self.point)
+
+        if status == Ed.DragStatus.kNormal:
+            if temp_pt.isEqualTo(self.point):
+                return Ed.DragStatus.kNoChange
+            self.point = temp_pt
+
         return status
 
     def update(self) -> bool:
         self.ref.setPosition(self.point)
         return True
 
-    def getPoint(self):
+    def getPoint(self) -> Ge.Point3d:
         return self.point
 
-    def doit(self):
-        self.setDispPrompt("\nInsertion Point: ")
-        stat = self.drag()
+    def getRotation(self) -> float:
+        return self.ref.rotation()
+
+    def doit(self) -> Ed.PromptStatus:
+        global _active_jig
+        self.setDispPrompt("\nInsertion Point (Left/Right arrows to rotate 45°): ")
+        _active_jig = self
+        Ap.Application.registerWatchWinMsg(_watch_win_msg)
+        try:
+            stat = self.drag()
+        finally:
+            Ap.Application.removeWatchWinMsg(_watch_win_msg)
+            if _active_jig is self:
+                _active_jig = None
+
         if stat == Ed.DragStatus.kNormal:
             return Ed.PromptStatus.kNormal
         return Ed.PromptStatus.eFailed
