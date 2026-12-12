@@ -76,15 +76,16 @@ def insertDwg(db: Db.Database, scale: float, rotation: float, flags):
         if insertBlockViaActiveX(blockName, point, scale, rotation):
             return Db.ErrorStatus.eOk
         raise Db.ErrorStatusException(Db.ErrorStatus.eInvalidInput)
-    return Db.ErrorStatus.eOk
+    return Db.ErrorStatus.eInvalidInput
 
 
 def xform_block_jig(block_id, point, scale, rotation, flags):
     __annotations__lock = Ap.AutoDocLock()
     jig = BlockJig(block_id, scale, rotation)
-    if jig.doit() == Ed.PromptStatus.eOk:
-        point = jig.getPoint()
-        rotation = jig.getRotation()
+    if jig.doit() != Ed.PromptStatus.eOk:
+        return False, point, scale, rotation
+    point = jig.getPoint()
+    rotation = jig.getRotation()
     if flags & OnScreenFlags.SCALE:
         sjig = BlockJigScale(block_id, point, rotation)
         if sjig.doit() != Ed.PromptStatus.eOk:
@@ -96,6 +97,7 @@ def xform_block_jig(block_id, point, scale, rotation, flags):
             return False, point, scale, rotation
         rotation = rjig.getRotation()
     return True, point, scale, rotation
+
 
 
 def insertBlockTableRecord(sourceDb: Db.Database, blockName, scale, rotation, flags):
