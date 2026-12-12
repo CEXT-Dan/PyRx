@@ -2,6 +2,8 @@ from configparser import ConfigParser
 from enum import Flag, auto
 from pathlib import Path
 from typing import NamedTuple
+import os
+import subprocess
 
 import wx
 from wx import xrc
@@ -313,31 +315,77 @@ class PalettePanel(wx.Panel):
                 print("\nOops, Something went wrong")
         event.Skip()
 
-    def OnDirCtrlRightClick(self, event):
-        __annotations__res = Ap.ResourceOverride()
-        path = self.dirctrl.GetPath()
-        if path.lower().endswith(".dwg"):
-            self.ClearDatabase()
-            if Ap.DocManager().isApplicationContext():
-                Ap.DocManager().appContextOpenDocument(path)
-            else:
-                print("\n[Error] Failed to acquire main Application Context.\n")
-        else:
-            response = wx.MessageBox(
-                "Add this folder to favorites?",
-                "Add Favorites",
-                wx.YES_NO | wx.ICON_QUESTION,
-                self,
-            )
-            if response == wx.YES:
+    def OnDirCtrlRightClick(self, event: wx.TreeEvent):
+        _res = Ap.ResourceOverride()
+
+        item_id = event.GetItem()
+        if not item_id.IsOk():
+            return
+
+        tree_ctrl = self.dirctrl.GetTreeCtrl()
+        tree_ctrl.SelectItem(item_id)
+
+        path = self.dirctrl.GetPath(item_id)
+        if not path:
+            return
+
+        is_dir = os.path.isdir(path)
+        is_dwg = not is_dir and path.lower().endswith(".dwg")
+        if not is_dir and not is_dwg:
+            return
+
+        id_add_favorite = wx.NewIdRef()
+        id_open_in_cad = wx.NewIdRef()
+        id_open_explorer = wx.NewIdRef()
+
+        menu = wx.Menu()
+
+        if is_dir:
+            folder_name = os.path.basename(os.path.normpath(path)) or path
+            menu.Append(id_add_favorite, f'Add "{folder_name}" folder to favorites')
+            menu.Append(id_open_explorer, "Open folder in Explorer")
+        elif is_dwg:
+            menu.Append(id_open_in_cad, "Open in CAD")
+            menu.Append(id_open_explorer, "Open folder in Explorer")
+
+        def swallow_menu_event(e: wx.MenuEvent):
+            pass  # Do not call e.Skip()
+
+        menu.Bind(wx.EVT_MENU_OPEN, swallow_menu_event)
+        menu.Bind(wx.EVT_MENU_CLOSE, swallow_menu_event)
+        menu.Bind(wx.EVT_MENU_HIGHLIGHT, swallow_menu_event)
+
+        def on_menu_select(cmd_event: wx.CommandEvent):
+            cmd_id = cmd_event.GetId()
+
+            if cmd_id == id_add_favorite:
                 existing_index = self.choicectrl.FindString(path)
                 if existing_index == wx.NOT_FOUND:
                     new_index = self.choicectrl.Append(path)
                     self.choicectrl.SetSelection(new_index)
                 else:
                     self.choicectrl.SetSelection(existing_index)
-        self.NavigateToFolder(path)
-        self.SaveChoiceSetting()
+
+                self.NavigateToFolder(path)
+                self.SaveChoiceSetting()
+
+            elif cmd_id == id_open_in_cad:
+                self.ClearDatabase()
+                if Ap.DocManager().isApplicationContext():
+                    Ap.DocManager().appContextOpenDocument(path)
+                else:
+                    print("\n[Error] Failed to acquire main Application Context.\n")
+
+            elif cmd_id == id_open_explorer:
+                if is_dir:
+                    subprocess.Popen(["explorer.exe", os.path.normpath(path)])
+                else:
+                    subprocess.Popen(["explorer.exe", "/select,", os.path.normpath(path)])
+
+        menu.Bind(wx.EVT_MENU, on_menu_select)
+
+        tree_ctrl.PopupMenu(menu, event.GetPoint())
+        menu.Destroy()
 
     def SaveChoiceSetting(self):
         settings = ConfigParser(interpolation=None)
