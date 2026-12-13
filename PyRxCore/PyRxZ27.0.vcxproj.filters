@@ -1,6 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <ClCompile Include="PyDbDataLink.cpp">
+      <Filter>Source Files\PyDb</Filter>
+    </ClCompile>
     <ClCompile Include="PyAcDb.cpp">
       <Filter>Source Files\PyDb</Filter>
     </ClCompile>
@@ -453,6 +456,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="PyDbDataLink.h">
+      <Filter>Header Files\PyDb</Filter>
+    </ClInclude>
     <ClInclude Include="PyDbDatabase.h">
       <Filter>Header Files\PyDb</Filter>
     </ClInclude>

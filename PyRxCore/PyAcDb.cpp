@@ -55,6 +55,7 @@
 #include "PyDbAssocAction.h"
 #include "PyGeBoundBlock2d.h"
 #include "PyDbViewSymbol.h"
+#include "PyDbDataLink.h"
 
 using namespace boost::python;
 
@@ -589,6 +590,8 @@ static BOOST_PYTHON_MODULE(PyDb)
     makePyDbViewSymbolWrapper();
     makePyDbDetailSymbolWrapper();
     makePyDbSectionSymbolWrapper();
+    makePyDbDataLinkWrapper();
+    makePyDbDataLinkManagerWrapper();
 
     makeDbCoreWrapper();//LAST?
 

@@ -132,6 +132,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="PyDbDataLink.cpp" />
     <ClCompile Include="PyBrxComponentCustomProperties.cpp" />
     <ClCompile Include="PyBrxComponents.cpp" />
     <ClCompile Include="PyBrxConstraints3d.cpp" />
@@ -306,6 +307,7 @@
     <ClCompile Include="Utilities.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="PyDbDataLink.h" />
     <ClInclude Include="concaveman.h" />
     <ClInclude Include="delaunator.h" />
     <ClInclude Include="nanoflann.hpp" />
