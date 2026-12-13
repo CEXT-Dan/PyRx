@@ -536,8 +536,7 @@ class BlockJig(Ed.Jig):
         rot_mat = Ge.Matrix3d.rotation(angle_rad, self.ref.normal(), self.point)
         self.ref.transformBy(rot_mat)
         self._force_update = True
-        self.update()
-        Ed.Core.redraw()
+        #redraw
 
     def sampler(self) -> Ed.DragStatus:
         if self._force_update:
