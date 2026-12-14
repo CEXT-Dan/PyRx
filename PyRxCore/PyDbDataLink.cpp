@@ -266,11 +266,11 @@ PyDbDataLinkManager::PyDbDataLinkManager(AcDbDataLinkManager* ptr)
 }
 
 PyDbObjectId PyDbDataLinkManager::createDataLink(const std::string& adapterId, const std::string& name,
-                                                  const std::string& description, const std::string& connectionString) const
+    const std::string& description, const std::string& connectionString) const
 {
     AcDbObjectId id;
     PyThrowBadEs(impObj()->createDataLink(utf8_to_wstr(adapterId).c_str(), utf8_to_wstr(name).c_str(),
-                                          utf8_to_wstr(description).c_str(), utf8_to_wstr(connectionString).c_str(), id));
+        utf8_to_wstr(description).c_str(), utf8_to_wstr(connectionString).c_str(), id));
     return PyDbObjectId(id);
 }
 

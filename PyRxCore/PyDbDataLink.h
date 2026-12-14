@@ -64,7 +64,7 @@ public:
     virtual ~PyDbDataLinkManager() override = default;
 
     PyDbObjectId        createDataLink(const std::string& adapterId, const std::string& name,
-                                       const std::string& description, const std::string& connectionString) const;
+        const std::string& description, const std::string& connectionString) const;
     PyDbObjectId        getDataLinkId(const std::string& name) const;
     PyDbDataLink        getDataLink(const std::string& name, AcDb::OpenMode mode) const;
     int                 dataLinkCount() const;

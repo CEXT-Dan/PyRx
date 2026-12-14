@@ -7346,6 +7346,8 @@ class Database(PyRx.RxObject):
         AcDb::kPlotStyleNameById, the id argument is set to the plot style name ID stored in the
         database's header. If the type is anything else, id is set to kNull.
         """
+    def getDataLinkDictionary(self, mode: PyDb.OpenMode, /) -> Dictionary: ...
+    def getDataLinkManager(self, /) -> DataLinkManager: ...
     def getDimstyleParentId(self, /) -> ObjectId:
         """
         Given a child dimension style ID, this function returns the parent dimension style ID. If

@@ -13,6 +13,8 @@
 #include "PyAcadApplication.h"
 #include "PyDbGraph.h"
 #include "PyDbSymbolTable.h"
+#include "PyDbDataLink.h"
+#include "PyDbDictionary.h"
 
 using namespace boost::python;
 
@@ -138,6 +140,8 @@ void makePyDbDatabaseWrapper()
         .def("filletrad", &PyDbDatabase::filletrad, DS.ARGS(2944))
         .def("fillmode", &PyDbDatabase::fillmode, DS.ARGS(2945))
         .def("forceWblockDatabaseCopy", &PyDbDatabase::forceWblockDatabaseCopy, DS.ARGS(2946))
+        .def("getDataLinkManager", &PyDbDatabase::getDataLinkManager, DS.ARGS())
+        .def("getDataLinkDictionary", &PyDbDatabase::getDataLinkDictionary, DS.ARGS({"mode:PyDb.OpenMode"}))
         .def("getFingerprintGuid", &PyDbDatabase::getFingerprintGuid, DS.ARGS())
         .def("geoCoordinateSystemId", &PyDbDatabase::geoCoordinateSystemId, DS.ARGS(2947))
         .def("geoMarkerVisibility", &PyDbDatabase::geoMarkerVisibility, DS.ARGS(2948))
@@ -1274,6 +1278,18 @@ PyDbObjectId PyDbDatabase::dimblk2() const
 std::string PyDbDatabase::dimpost() const
 {
     return wstr_to_utf8(impObj()->dimpost());
+}
+
+PyDbDataLinkManager PyDbDatabase::getDataLinkManager() const
+{
+    return PyDbDataLinkManager(impObj()->getDataLinkManager());
+}
+
+PyDbDictionary PyDbDatabase::getDataLinkDictionary(AcDb::OpenMode mode) const
+{
+    AcDbDictionary *dict = nullptr;
+    PyThrowBadEs(impObj()->getDataLinkDictionary(dict,mode));
+    return PyDbDictionary(dict, true);
 }
 
 PyDbObjectId PyDbDatabase::getDimstyleParentId(PyDbObjectId& childStyle) const

@@ -19,6 +19,8 @@ class PyObjectIdGraph;
 class PyDbBlockTableRecord;
 class PyDbBlockTable;
 class PyDbLayerTable;
+class PyDbDataLinkManager;
+class PyDbDictionary;
 
 typedef std::vector<PyDbObjectId> PyDbObjectIdArray;
 
@@ -130,6 +132,8 @@ public:
     PyDbObjectId        dimblk1() const;
     PyDbObjectId        dimblk2() const;
     std::string         dimpost() const;
+    PyDbDataLinkManager getDataLinkManager() const;
+    PyDbDictionary      getDataLinkDictionary(AcDb::OpenMode mode) const;
     PyDbObjectId        getDimstyleParentId(PyDbObjectId& childStyle) const;
     static AcDb::LineWeight getNearestLineWeight(int weight);
     PyDbObjectId        getSectionManagerId() const;
