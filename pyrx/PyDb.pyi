@@ -30628,7 +30628,26 @@ class Table(PyDb.BlockReference):
         Sets the data format of the content at the specified content index. Returns Acad::eOk if
         successful; otherwise, returns an AutoCAD error status.
         """
+    @overload
+    def setDataLink(self, row: int, col: int, id: PyDb.ObjectId, update: bool, /) -> None:
+        """
+        Sets the specified data link in a cell. If the specified cell is top-left cell of an
+        existing linked range this will overwrite the current data link. If it is any other cell in
+        a linked range the function will fail. This function does not automatically update the
+        data; call updateDataLink() to update the data. Returns Acad::eOk if successful; otherwise,
+        returns an AutoCAD error status.
+        """
+    @overload
     def setDataLink(self, range: PyDb.CellRange, id: PyDb.ObjectId, update: bool, /) -> None:
+        """
+        Sets the specified data link in a cell. If the specified cell is top-left cell of an
+        existing linked range this will overwrite the current data link. If it is any other cell in
+        a linked range the function will fail. This function does not automatically update the
+        data; call updateDataLink() to update the data. Returns Acad::eOk if successful; otherwise,
+        returns an AutoCAD error status.
+        """
+    @overload
+    def setDataLink(self, *args) -> None:
         """
         Sets the specified data link in a cell. If the specified cell is top-left cell of an
         existing linked range this will overwrite the current data link. If it is any other cell in

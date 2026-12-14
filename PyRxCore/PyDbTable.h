@@ -295,7 +295,8 @@ public:
 
     bool                isLinked(int nRow, int nCol) const;
     PyDbObjectId        getDataLink(int nRow, int nCol) const;
-    void                setDataLink(const AcCellRange& range, const PyDbObjectId& idDataLink, bool bUpdate) const;
+    void                setDataLink1(int row, int col, const PyDbObjectId& idDataLink, bool bUpdate) const;
+    void                setDataLink2(const AcCellRange& range, const PyDbObjectId& idDataLink, bool bUpdate) const;
     AcCellRange         getDataLinkRange(int nRow, int nCol) const;
 
     void                removeDataLink1(void) const;

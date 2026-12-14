@@ -318,6 +318,10 @@ void makePyDbTableWrapper()
         "- row: int, col: int, content: int, val: PyDb.AcValue, opt: PyDb.ValueParseOption\n"
         "- row: int, col: int, content: int, val: str, opt: PyDb.ValueParseOption\n";
 
+    constexpr const std::string_view setDatalinkOverloads = "Overloads:\n"
+        "- row: int, col: int, id : PyDb.ObjectId ,update : bool\n"
+        "- range: PyDb.CellRange, id : PyDb.ObjectId ,update : bool\n";
+
     constexpr const std::string_view ctords = "Overloads:\n"
         "- None: Any\n"
         "- id: PyDb.ObjectId\n"
@@ -541,7 +545,8 @@ void makePyDbTableWrapper()
         .def("setValue", &PyDbTable::setValue4, DS.OVRL(setValueOverloads, 9428))
         .def("isLinked", &PyDbTable::isLinked, DS.ARGS({ "row: int", "col: int" }, 9343))
         .def("getDataLink", &PyDbTable::getDataLink, DS.ARGS({ "row: int", "col: int" }, 9310))
-        .def("setDataLink", &PyDbTable::setDataLink, DS.ARGS({ "range: PyDb.CellRange","id : PyDb.ObjectId","update : bool"}, 9393))
+        .def("setDataLink", &PyDbTable::setDataLink1)
+        .def("setDataLink", &PyDbTable::setDataLink2, DS.OVRL(setDatalinkOverloads, 9393))
         .def("getDataLinkRange", &PyDbTable::getDataLinkRange, DS.ARGS({ "row: int", "col: int" }, 9311))
         .def("removeDataLink", &PyDbTable::removeDataLink1)
         .def("removeDataLink", &PyDbTable::removeDataLink2, DS.ARGS({ "row: int=-1", "col: int=-1" }, 9361))
@@ -2142,7 +2147,12 @@ PyDbObjectId PyDbTable::getDataLink(int nRow, int nCol) const
     return PyDbObjectId(impObj()->getDataLink(nRow, nCol));
 }
 
-void PyDbTable::setDataLink(const AcCellRange& range, const PyDbObjectId& idDataLink, bool bUpdate) const
+void PyDbTable::setDataLink1(int row, int col, const PyDbObjectId& idDataLink, bool bUpdate) const
+{
+    return PyThrowBadEs(impObj()->setDataLink(row, col, idDataLink.m_id, bUpdate));
+}
+
+void PyDbTable::setDataLink2(const AcCellRange& range, const PyDbObjectId& idDataLink, bool bUpdate) const
 {
     return PyThrowBadEs(impObj()->setDataLink(range, idDataLink.m_id, bUpdate));
 }
