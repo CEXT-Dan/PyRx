@@ -3,6 +3,8 @@ import traceback
 from pyrx import Ap, Db, Ed, Ge
 
 print("added command MAKEDATALINK")
+print("added command CHECKDATALINK")
+
 
 updateflags = Db.UpdateOption(
     Db.UpdateOption.kUpdateOptionUpdateRowHeight
@@ -18,6 +20,8 @@ def updateDataLink(dl_id: Db.ObjectId):
     dl.setOption(Db.DataLinkOption.kDataLinkOptionPersistCache)
     dl.setUpdateOption(Db.UpdateOption.kUpdateOptionAllowSourceUpdate)
     dl.update(Db.UpdateDirection.kUpdateDirSourceToData, updateflags)
+    dl.setCustomData("key", Db.AcValue("oof")) #custom key
+
 
 
 @Ap.Command()
@@ -35,8 +39,8 @@ def MAKEDATALINK():
         _xlsx_path = os.path.join(_script_dir, "..", "dwg", "newcpu.xlsx")
         conn_str = os.path.normpath(_xlsx_path) + "!Sheet1"
 
-        # Remove existing link with the same name to avoid eAlreadyInDb / duplicate errors
         if mgr.hasDatalink(link_name):
+            print("warning {} exists".format(link_name))
             mgr.removeDataLink(link_name)
 
         # Create the DataLink (returns the new Db.ObjectId)
@@ -50,15 +54,37 @@ def MAKEDATALINK():
         db.addToCurrentspace(table)
 
         table.setDataLink(0, 0, dl_id, True)
-        table.updateDataLink(Db.UpdateDirection.kUpdateDirSourceToData, updateflags) #redundant? 
+        table.updateDataLink(Db.UpdateDirection.kUpdateDirSourceToData, updateflags)  # redundant?
         table.generateLayout()
-        
-        dl = Db.DataLink(dl_id)
-        print(dl.getUpdateStatus())
 
         print(
             f"\nDataLink '{link_name}' created ({table.numRows()}x{table.numColumns()}): {dl_id}"
         )
 
+    except Exception:
+        traceback.print_exc()
+
+
+@Ap.Command()
+def CHECKDATALINK():
+    try:
+        db = Db.curDb()
+        mgr = db.getDataLinkManager()
+        mgr.updateAll(Db.UpdateDirection.kUpdateDirSourceToData, updateflags)
+        print(mgr.dataLinkCount())
+        print(mgr.hasDatalink("NewCPU"))
+        for linkId in mgr.getDataLinks():
+            dl = Db.DataLink(linkId)
+            print(dl.getUpdateStatus())
+            print(dl.name())
+            print(dl.dataAdapterId())
+            print(dl.connectionString())
+            print(dl.description())
+            print(dl.getCustomData("key"))
+            print(
+                dl.getSourceFiles(Db.DataLinkGetSourceContext.kDataLinkGetSourceContextFileWatcher)
+            )
+            for targetId in dl.getTargets():
+                print(Db.DbObject(targetId).isA().name())
     except Exception:
         traceback.print_exc()
