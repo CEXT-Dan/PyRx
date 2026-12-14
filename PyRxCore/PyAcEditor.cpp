@@ -488,7 +488,11 @@ bp::tuple PyAcEditor::getInteger2(const std::string& prompt, PromptCondition con
     int val = 0;
     PyAutoLockGIL lock;
     PyEdUserInteraction ui;
+#if defined (_ARXTARGET240) || defined (_BRXTARGET270) || defined(_GRXTARGET250) || defined (_ZRXTARGET240)
     Acad::PromptStatus stat = static_cast<Acad::PromptStatus>(acedGetInt(AsWStr(prompt), &val));
+#else
+    Acad::PromptStatus stat = static_cast<Acad::PromptStatus>(acedGetInt(AsWStr(prompt), val));
+#endif
     if (GETBIT(condition, PromptCondition::eNoZero))
     {
         if (val == 0)
