@@ -2243,7 +2243,32 @@ static BOOST_PYTHON_MODULE(PyDb)
         .export_values()
         ;
 
+    enum_<AcDb::DataLinkGetSourceContext>("DataLinkGetSourceContext")
+        .value("kDataLinkGetSourceContextUnknown", AcDb::DataLinkGetSourceContext::kDataLinkGetSourceContextUnknown)
+        .value("kDataLinkGetSourceContextEtransmit", AcDb::DataLinkGetSourceContext::kDataLinkGetSourceContextEtransmit)
+        .value("kDataLinkGetSourceContextXrefManager", AcDb::DataLinkGetSourceContext::kDataLinkGetSourceContextXrefManager)
+        .value("kDataLinkGetSourceContextFileWatcher", AcDb::DataLinkGetSourceContext::kDataLinkGetSourceContextFileWatcher)
+        .value("kDataLinkGetSourceContextOther", AcDb::DataLinkGetSourceContext::kDataLinkGetSourceContextOther)
+        .value("kDataLinkGetSourceContextOrignalPath", AcDb::DataLinkGetSourceContext::kDataLinkGetSourceContextOrignalPath)
+        .export_values()
+        ;
+
+    enum_<AcDb::PathOption>("PathOption")
+        .value("kNoPath", AcDb::PathOption::kNoPath)
+        .value("kRelativePath", AcDb::PathOption::kRelativePath)
+        .value("kAbsolutePath", AcDb::PathOption::kAbsolutePath)
+        .value("kPathAndFile", AcDb::PathOption::kPathAndFile)
+        .export_values()
+        ;
+
+    enum_<AcDb::DataLinkOption>("DataLinkOption")
+        .value("kDataLinkOptionNone", AcDb::DataLinkOption::kDataLinkOptionNone)
+        .value("kDataLinkOptionAnonymous", AcDb::DataLinkOption::kDataLinkOptionAnonymous)
+        .value("kDataLinkOptionPersistCache", AcDb::DataLinkOption::kDataLinkOptionPersistCache)
+        .export_values()
+        ;
 };
+
 
 void initPyDbModule()
 {
