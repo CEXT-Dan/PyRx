@@ -52,6 +52,9 @@ def MAKEDATALINK():
         table.setDataLink(0, 0, dl_id, True)
         table.updateDataLink(Db.UpdateDirection.kUpdateDirSourceToData, updateflags) #redundant? 
         table.generateLayout()
+        
+        dl = Db.DataLink(dl_id)
+        print(dl.getUpdateStatus())
 
         print(
             f"\nDataLink '{link_name}' created ({table.numRows()}x{table.numColumns()}): {dl_id}"
