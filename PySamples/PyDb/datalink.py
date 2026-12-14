@@ -75,7 +75,7 @@ def CHECKDATALINK():
         print(mgr.hasDatalink("NewCPU"))
         for linkId in mgr.getDataLinks():
             dl = Db.DataLink(linkId)
-            print(dl.getUpdateStatus())
+            print(dl.getUpdateStatus()) #throws in BricsCAD
             print(dl.name())
             print(dl.dataAdapterId())
             print(dl.connectionString())
