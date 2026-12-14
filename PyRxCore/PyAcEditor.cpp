@@ -485,25 +485,33 @@ bp::tuple PyAcEditor::getInteger1(const std::string& prompt)
 
 bp::tuple PyAcEditor::getInteger2(const std::string& prompt, PromptCondition condition)
 {
-    int val = 0;
     PyAutoLockGIL lock;
     PyEdUserInteraction ui;
+
+    acedInitGet(static_cast<int>(condition), nullptr);
+
+    int resval = 0;
+    Acad::PromptStatus stat = Acad::PromptStatus::eError;
+
 #if defined (_ARXTARGET240) || defined (_BRXTARGET270) || defined(_GRXTARGET250) || defined (_ZRXTARGET240)
-    Acad::PromptStatus stat = static_cast<Acad::PromptStatus>(acedGetInt(AsWStr(prompt), &val));
+    double val = 0.0;
+    stat = static_cast<Acad::PromptStatus>(acedGetReal(AsWStr(prompt), &val));
+    if (stat == Acad::PromptStatus::eNormal)
+    {
+        if (val < static_cast<double>(INT_MIN) || val > static_cast<double>(INT_MAX) || std::trunc(val) != val)
+            return bp::make_tuple(Acad::PromptStatus::eRejected, 0);
+
+        resval = static_cast<int>(val);
+
+        // Catch edge case where acedGetReal allows e.g. 0.5 under RSG_NOZERO before truncating to 0
+        if (GETBIT(condition, PromptCondition::eNoZero) && resval == 0)
+            return bp::make_tuple(Acad::PromptStatus::eRejected, 0);
+    }
 #else
-    Acad::PromptStatus stat = static_cast<Acad::PromptStatus>(acedGetInt(AsWStr(prompt), val));
+    stat = static_cast<Acad::PromptStatus>(acedGetInt(AsWStr(prompt), resval));
 #endif
-    if (GETBIT(condition, PromptCondition::eNoZero))
-    {
-        if (val == 0)
-            return bp::make_tuple(Acad::PromptStatus::eRejected, val);
-    }
-    if (GETBIT(condition, PromptCondition::eNoNegative))
-    {
-        if (val < 0)
-            return bp::make_tuple(Acad::PromptStatus::eRejected, val);
-    }
-    return bp::make_tuple(stat, val);
+
+    return bp::make_tuple(stat, resval);
 }
 
 bp::tuple PyAcEditor::getDouble1(const std::string& prompt)
@@ -515,18 +523,12 @@ bp::tuple PyAcEditor::getDouble2(const std::string& prompt, PromptCondition cond
 {
     PyAutoLockGIL lock;
     PyEdUserInteraction ui;
-    double val = 0;
+
+    acedInitGet(static_cast<int>(condition), nullptr);
+
+    double val = 0.0;
     Acad::PromptStatus stat = static_cast<Acad::PromptStatus>(acedGetReal(AsWStr(prompt), &val));
-    if (GETBIT(condition, PromptCondition::eNoZero))
-    {
-        if (std::fabs(val) < AcGeContext::gTol.equalPoint())
-            return bp::make_tuple(Acad::PromptStatus::eRejected, val);
-    }
-    if (GETBIT(condition, PromptCondition::eNoNegative))
-    {
-        if (val < 0)
-            return bp::make_tuple(Acad::PromptStatus::eRejected, val);
-    }
+
     return bp::make_tuple(stat, val);
 }
 

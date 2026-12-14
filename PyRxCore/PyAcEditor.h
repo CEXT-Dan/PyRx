@@ -4,11 +4,10 @@
 enum PromptCondition
 {
     eNone = 0,
-    eNoEmpty = 1,
-    eNoZero = 1,
-    eNoNegative = 2,
+    eNoEmpty = RSG_NONULL, // 1
+    eNoZero = RSG_NOZERO, // 2
+    eNoNegative = RSG_NONEG,  // 4
 };
-
 
 class PyDbObjectId;
 class PyDbDatabase;
