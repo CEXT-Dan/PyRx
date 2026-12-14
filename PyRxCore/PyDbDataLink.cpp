@@ -245,9 +245,9 @@ void makePyDbDataLinkManagerWrapper()
         .def("dataLinkCount", &PyDbDataLinkManager::dataLinkCount, DS.ARGS())
         .def("getDataLinks", &PyDbDataLinkManager::getDataLinks, DS.ARGS())
         .def("addDataLink", &PyDbDataLinkManager::addDataLink, DS.ARGS({ "dataLink: PyDb.DataLink" }))
-        .def("addDataLinkWithId", &PyDbDataLinkManager::addDataLinkWithId, DS.ARGS({ "dataLink: PyDb.DataLink" }))
-        .def("removeDataLink", &PyDbDataLinkManager::removeDataLink, DS.ARGS({ "name: str" }))
-        .def("removeDataLinkById", &PyDbDataLinkManager::removeDataLinkById, DS.ARGS({ "id: PyDb.ObjectId" }))
+        .def("hasDatalink", &PyDbDataLinkManager::hasDatalink, DS.ARGS({ "name: str" }))
+        .def("removeDataLink", &PyDbDataLinkManager::removeDataLink)
+        .def("removeDataLink", &PyDbDataLinkManager::removeDataLinkById, DS.ARGS({ "val: str|PyDb.ObjectId" }))
         .def("update", &PyDbDataLinkManager::update, DS.ARGS({ "dataIds: list[PyDb.ObjectId]","dir: PyDb.UpdateDirection","option: PyDb.UpdateOption" }))
         .def("updateAll", &PyDbDataLinkManager::updateAll, DS.ARGS({ "dir: PyDb.UpdateDirection","option: PyDb.UpdateOption" }))
         .def("desc", &PyDbDataLinkManager::desc, DS.SARGS()).staticmethod("desc")
@@ -272,6 +272,15 @@ PyDbObjectId PyDbDataLinkManager::createDataLink(const std::string& adapterId, c
     PyThrowBadEs(impObj()->createDataLink(utf8_to_wstr(adapterId).c_str(), utf8_to_wstr(name).c_str(),
         utf8_to_wstr(description).c_str(), utf8_to_wstr(connectionString).c_str(), id));
     return PyDbObjectId(id);
+}
+
+bool PyDbDataLinkManager::hasDatalink(const std::string& name) const
+{
+    AcDbObjectId id;
+    auto res = impObj()->getDataLink(utf8_to_wstr(name).c_str(), id);
+    if (res == eOk && !id.isNull())
+        return true;
+    return false;
 }
 
 PyDbObjectId PyDbDataLinkManager::getDataLinkId(const std::string& name) const
@@ -301,12 +310,7 @@ boost::python::list PyDbDataLinkManager::getDataLinks() const
     return ObjectIdArrayToPyList(ids);
 }
 
-void PyDbDataLinkManager::addDataLink(const PyDbDataLink& dataLink) const
-{
-    PyThrowBadEs(impObj()->addDataLink(dataLink.impObj()));
-}
-
-PyDbObjectId PyDbDataLinkManager::addDataLinkWithId(const PyDbDataLink& dataLink) const
+PyDbObjectId PyDbDataLinkManager::addDataLink(const PyDbDataLink& dataLink) const
 {
     AcDbObjectId id;
     PyThrowBadEs(impObj()->addDataLink(dataLink.impObj(), id));

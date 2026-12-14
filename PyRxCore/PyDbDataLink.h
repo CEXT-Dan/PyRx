@@ -63,14 +63,13 @@ public:
     PyDbDataLinkManager(AcDbDataLinkManager* ptr);
     virtual ~PyDbDataLinkManager() override = default;
 
-    PyDbObjectId        createDataLink(const std::string& adapterId, const std::string& name,
-        const std::string& description, const std::string& connectionString) const;
+    PyDbObjectId        createDataLink(const std::string& adapterId, const std::string& name, const std::string& description, const std::string& connectionString) const;
+    bool                hasDatalink(const std::string& name) const;
     PyDbObjectId        getDataLinkId(const std::string& name) const;
     PyDbDataLink        getDataLink(const std::string& name, AcDb::OpenMode mode) const;
     int                 dataLinkCount() const;
     boost::python::list getDataLinks() const;
-    void                addDataLink(const PyDbDataLink& dataLink) const;
-    PyDbObjectId        addDataLinkWithId(const PyDbDataLink& dataLink) const;
+    PyDbObjectId        addDataLink(const PyDbDataLink& dataLink) const;
     PyDbObjectId        removeDataLink(const std::string& name) const;
     void                removeDataLinkById(const PyDbObjectId& id) const;
     void                update(const boost::python::object& dataIds, AcDb::UpdateDirection dir, AcDb::UpdateOption option) const;
