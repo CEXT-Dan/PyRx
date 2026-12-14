@@ -13,10 +13,10 @@ class PyDbDataLink : public PyDbObject
 {
 public:
     PyDbDataLink();
-    PyDbDataLink(AcDbDataLink* ptr, bool autoDelete);
     PyDbDataLink(const PyDbObjectId& id);
     PyDbDataLink(const PyDbObjectId& id, AcDb::OpenMode mode);
     PyDbDataLink(const PyDbObjectId& id, AcDb::OpenMode mode, bool erased);
+    PyDbDataLink(AcDbDataLink* ptr, bool autoDelete);
     virtual ~PyDbDataLink() override = default;
 
     std::string         name() const;

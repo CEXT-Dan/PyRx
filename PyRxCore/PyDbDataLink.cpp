@@ -3,6 +3,7 @@
 #include "PyDbObjectId.h"
 #include "PyDbEval.h"
 #include "DbDataLink.h"
+#include <datetime.h> // Python C API header
 
 using namespace boost::python;
 
@@ -55,13 +56,8 @@ PyDbDataLink::PyDbDataLink()
 {
 }
 
-PyDbDataLink::PyDbDataLink(AcDbDataLink* ptr, bool autoDelete)
-    : PyDbObject(ptr, autoDelete)
-{
-}
-
 PyDbDataLink::PyDbDataLink(const PyDbObjectId& id)
-    : PyDbDataLink(id, AcDb::OpenMode::kForRead)
+    : PyDbDataLink(openAcDbObject<AcDbDataLink>(id), false)
 {
 }
 
@@ -72,6 +68,11 @@ PyDbDataLink::PyDbDataLink(const PyDbObjectId& id, AcDb::OpenMode mode)
 
 PyDbDataLink::PyDbDataLink(const PyDbObjectId& id, AcDb::OpenMode mode, bool erased)
     : PyDbDataLink(openAcDbObject<AcDbDataLink>(id, mode, erased), false)
+{
+}
+
+PyDbDataLink::PyDbDataLink(AcDbDataLink* ptr, bool autoDelete)
+    : PyDbObject(ptr, autoDelete)
 {
 }
 
@@ -153,11 +154,35 @@ void PyDbDataLink::update(AcDb::UpdateDirection dir, AcDb::UpdateOption option) 
 boost::python::tuple PyDbDataLink::getUpdateStatus() const
 {
     PyAutoLockGIL lock;
-    AcDb::UpdateDirection dir;
+
+    if (!PyDateTimeAPI) {
+        PyDateTime_IMPORT;
+    }
+
+    AcDb::UpdateDirection dir = AcDb::kUpdateDirSourceToData;
     std::tm time{};
     AcString errMsg;
     PyThrowBadEs(impObj()->getUpdateStatus(&dir, &time, &errMsg));
-    return boost::python::make_tuple((int)dir, (long long)std::mktime(&time), wstr_to_utf8(errMsg));
+
+    PyObject* pyDt = PyDateTime_FromDateAndTime(
+        time.tm_year + 1900,
+        time.tm_mon + 1,
+        time.tm_mday,
+        time.tm_hour,
+        time.tm_min,
+        time.tm_sec,
+        0
+    );
+    boost::python::object dtObj;
+    if (pyDt) 
+    {
+        dtObj = boost::python::object{ boost::python::handle<>(pyDt) };
+    }
+    else 
+    {
+        PyErr_Clear();
+    }
+    return boost::python::make_tuple(dir,dtObj,wstr_to_utf8(errMsg));
 }
 
 void PyDbDataLink::setUpdateStatus(const std::string& errMessage) const
