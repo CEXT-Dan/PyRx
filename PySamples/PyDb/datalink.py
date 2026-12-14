@@ -1,5 +1,8 @@
+import os
 import traceback
 from pyrx import Ap, Db, Ed, Ge
+
+print("added command MAKEDATALINK")
 
 updateflags = Db.UpdateOption(
     Db.UpdateOption.kUpdateOptionUpdateRowHeight
@@ -18,7 +21,7 @@ def updateDataLink(dl_id: Db.ObjectId):
 
 
 @Ap.Command()
-def doit():
+def MAKEDATALINK():
     try:
         db = Db.curDb()
         mgr = db.getDataLinkManager()
@@ -27,7 +30,10 @@ def doit():
         desc = "CPU data from Excel"
 
         # Append "!Sheet1" (replace with your actual sheet name if different)
-        conn_str = r"C:\Users\Dan\Desktop\newcpu.xlsx!Sheet1"
+        # example conn_str = r"C:\Users\Dan\Desktop\newcpu.xlsx!Sheet1"
+        _script_dir = os.path.dirname(os.path.abspath(__file__))
+        _xlsx_path = os.path.join(_script_dir, "..", "dwg", "newcpu.xlsx")
+        conn_str = os.path.normpath(_xlsx_path) + "!Sheet1"
 
         # Remove existing link with the same name to avoid eAlreadyInDb / duplicate errors
         if mgr.hasDatalink(link_name):
