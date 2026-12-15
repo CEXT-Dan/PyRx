@@ -20,8 +20,7 @@ def updateDataLink(dl_id: Db.ObjectId):
     dl.setOption(Db.DataLinkOption.kDataLinkOptionPersistCache)
     dl.setUpdateOption(Db.UpdateOption.kUpdateOptionAllowSourceUpdate)
     dl.update(Db.UpdateDirection.kUpdateDirSourceToData, updateflags)
-    dl.setCustomData("key", Db.AcValue("oof")) #custom key
-
+    #dl.setCustomData("key", Db.AcValue("oof"))  # custom key
 
 
 @Ap.Command()
@@ -75,12 +74,12 @@ def CHECKDATALINK():
         print(mgr.hasDatalink("NewCPU"))
         for linkId in mgr.getDataLinks():
             dl = Db.DataLink(linkId)
-            print(dl.getUpdateStatus()) #throws in BricsCAD
+            # print(dl.getUpdateStatus()) #throws in BricsCAD
             print(dl.name())
             print(dl.dataAdapterId())
             print(dl.connectionString())
             print(dl.description())
-            print(dl.getCustomData("key"))
+            #print(dl.getCustomData("key"))
             print(
                 dl.getSourceFiles(Db.DataLinkGetSourceContext.kDataLinkGetSourceContextFileWatcher)
             )
