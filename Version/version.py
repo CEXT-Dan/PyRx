@@ -4,8 +4,8 @@ from pathlib import Path
 from setuptools_scm import ScmVersion, get_version
 
 MAJOR = 3
-MINOR = 1
-REVISION= 20
+MINOR = 2
+REVISION= 1
 
 BASE_DIR = Path(__file__).parent
 REPO_DIR = BASE_DIR / ".."

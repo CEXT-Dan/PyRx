@@ -2,9 +2,9 @@
 // auto generated from pyrx_version.tpl 
 
 #define VERSION_MAJOR 3
-#define VERSION_MINOR 1
-#define VERSION_BUILD 20
-#define VERSION_REVISION 6018
+#define VERSION_MINOR 2
+#define VERSION_BUILD 1
+#define VERSION_REVISION 6061
 
 #define VERSION_STRINGIZE_I(x) #x
 #define VERSION_STRINGIZE(x) VERSION_STRINGIZE_I(x)

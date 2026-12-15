@@ -24,7 +24,7 @@ import importlib.util
 import warnings
 from typing import TYPE_CHECKING
 
-__version__ = "3.1.20.6018"
+__version__ = "3.2.1.6061"
 
 try:
     import PyRx as Rx  # isort: skip  # type: ignore

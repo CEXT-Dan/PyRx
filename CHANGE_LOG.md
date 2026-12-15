@@ -1,4 +1,12 @@
-## v3.1.20
+## v3.2.1
+
+* [#561] port to wxPython 4.4.0, based off the sable release wxWidgets 3.4
+* [#560] Wrap AcDbDatalink and AcDbDatalinkManager
+* Improve Ed.Editor.getinteger, some platforms returned a short, now they should all return int32
+* use setup tools 77
+* Lots of fixes in Ax space small issues uncovered via unit tests
+
+## v3.1.2
 
 pip install cad-pyrx
 
