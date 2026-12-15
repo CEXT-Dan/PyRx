@@ -53,7 +53,7 @@ root.
 | `WXWIN`     | wxWidgets 3.4.x install root                |
 | `BOOST`     | Boost 1.92.0 (prebuilt) — see Boost note    |
 | `PYTHON_LIB`| Python 3.14.x (headers + libs)              |
-| `WXPYWIN`   | wxPython 4.3.2 `...\Lib\site-packages\wx`  |
+| `WXPYWIN`   | wxPython 4.4.0 `...\Lib\site-packages\wx`  |
 
 Prebuilt Boost binaries: <https://sourceforge.net/projects/boost/files/boost-binaries/1.92.0/>
 Prebuilt wxWidget: <https://drive.google.com/file/d/1kZhH_fqCkAxFAYx68VAjwWujZpts3CDr/view?usp=sharing>
