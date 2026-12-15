@@ -31,8 +31,8 @@ eKeyword: PromptStatus  # -5005
 eLastPt: PointHistory  # 4
 eModeless: PromptStatus  # 5027
 eNoEmpty: PromptCondition  # 1
-eNoNegative: PromptCondition  # 2
-eNoZero: PromptCondition  # 1
+eNoNegative: PromptCondition  # 4
+eNoZero: PromptCondition  # 2
 eNone: PromptCondition  # 0
 eNormal: PromptStatus  # 5100
 eNotDigitizer: PointHistory  # 2
@@ -2597,9 +2597,9 @@ class PointHistory(_BoostPythonEnum):
 
 class PromptCondition(_BoostPythonEnum):
     eNone: ClassVar[Self]  # 0
-    eNoZero: ClassVar[Self]  # 1
+    eNoZero: ClassVar[Self]  # 2
     eNoEmpty: ClassVar[Self]  # 1
-    eNoNegative: ClassVar[Self]  # 2
+    eNoNegative: ClassVar[Self]  # 4
 
 class PromptStatus(_BoostPythonEnum):
     eNone: ClassVar[Self]  # 5000
