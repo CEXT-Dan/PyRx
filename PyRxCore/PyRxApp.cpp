@@ -261,10 +261,11 @@ static bool initWxApp()
 #else
     HINSTANCE hInst = AfxGetInstanceHandle();
 #endif // BRXAP
+
     // TODO: wxSocketModule of module wxurlmodule doesnt exist 
     // seems to be a new issue in wxPython or wxWidgets 3.4
     // this seems to resolve the issue
-    //wxSocketBase::IsInitialized();
+    wxSocketBase::IsInitialized();
 
     wxApp::SetInstance(new WxRxApp());
     if (hInst == nullptr || !wxEntryStart(hInst))
