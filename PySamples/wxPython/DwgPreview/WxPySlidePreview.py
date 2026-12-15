@@ -1,9 +1,12 @@
 import wx
+import os
+
 from wx import xrc
 
 from pyrx import Ap, Ed, Gs
 
 print("added command = wxsld")
+
 
 @Ap.Command()
 def wxsld():
@@ -44,17 +47,22 @@ class TestDialog(wx.Dialog):
         self.Bind(wx.EVT_SIZE, self.OnSize)
 
     def showPreview(self):
-        sz =  self.m_previewCtrl.GetSize()
-        image : wx.Image = Gs.Core.slideToWxImage(self.m_dwgpath, sz.width, sz.height, [49,56,66])
-        self.m_previewCtrl.SetBitmap(image.ConvertToBitmap())
+        if not self.m_dwgpath or not os.path.isfile(self.m_dwgpath):
+            return
 
+        sz = self.m_previewCtrl.GetSize()
+        if sz.width <= 0 or sz.height <= 0:
+            return
+
+        image: wx.Image = Gs.Core.slideToWxImage(self.m_dwgpath, sz.width, sz.height, [49, 56, 66])
+        if image.IsOk():
+            self.m_previewCtrl.SetBitmap(image.ConvertToBitmap())
 
     def OnSize(self, event):
         event.Skip(True)
         self.showPreview()
 
     def OnInitDialog(self, event):
-        Ap.Application.setTitleThemeDark(self.GetHandle())
         Ap.Application.applyHostIcon(self.GetHandle())
 
     def OnBrowseButton(self, event):

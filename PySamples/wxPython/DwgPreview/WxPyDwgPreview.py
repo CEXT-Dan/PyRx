@@ -64,7 +64,6 @@ class TestDialog(wx.Dialog):
         Db.Core.displayPreviewFromDwg(self.m_dwgpath, self.m_previewCtrl.GetHandle())
 
     def OnInitDialog(self, event):
-        Ap.Application.setTitleThemeDark(self.GetHandle())
         Ap.Application.applyHostIcon(self.GetHandle())
 
     def OnBrowseButton(self, event):
