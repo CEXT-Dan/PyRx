@@ -3,29 +3,29 @@
     "module": "PyAp",
     "class": "Application",
     "shard": "AI/Data/review/PyAp_Application.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "AutoDocLock",
     "shard": "AI/Data/review/PyAp_AutoDocLock.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "CmdFlags",
     "shard": "AI/Data/review/PyAp_CmdFlags.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "DocManager",
     "shard": "AI/Data/review/PyAp_DocManager.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
@@ -38,78 +38,78 @@
     "module": "PyAp",
     "class": "Document",
     "shard": "AI/Data/review/PyAp_Document.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "DocumentIterator",
     "shard": "AI/Data/review/PyAp_DocumentIterator.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "Internal",
     "shard": "AI/Data/review/PyAp_Internal.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "LayerFilter",
     "shard": "AI/Data/review/PyAp_LayerFilter.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "LayerFilterManager",
     "shard": "AI/Data/review/PyAp_LayerFilterManager.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "LayerGroup",
     "shard": "AI/Data/review/PyAp_LayerGroup.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "LayoutManager",
     "shard": "AI/Data/review/PyAp_LayoutManager.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "Palette",
     "shard": "AI/Data/review/PyAp_Palette.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "PaletteSet",
     "shard": "AI/Data/review/PyAp_PaletteSet.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "ResourceOverride",
     "shard": "AI/Data/review/PyAp_ResourceOverride.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAp",
     "class": "TransactionManager",
     "shard": "AI/Data/review/PyAp_TransactionManager.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyAx",
@@ -955,211 +955,211 @@
     "module": "PyBr",
     "class": "Brep",
     "shard": "AI/Data/review/PyBr_Brep.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Complex",
     "shard": "AI/Data/review/PyBr_Complex.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "ComplexShellTraverser",
     "shard": "AI/Data/review/PyBr_ComplexShellTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "ComplexTraverser",
     "shard": "AI/Data/review/PyBr_ComplexTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Edge",
     "shard": "AI/Data/review/PyBr_Edge.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "EdgeLoopTraverser",
     "shard": "AI/Data/review/PyBr_EdgeLoopTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "EdgeTraverser",
     "shard": "AI/Data/review/PyBr_EdgeTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Element",
     "shard": "AI/Data/review/PyBr_Element.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Element2d",
     "shard": "AI/Data/review/PyBr_Element2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Element2dNodeTraverser",
     "shard": "AI/Data/review/PyBr_Element2dNodeTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Entity",
     "shard": "AI/Data/review/PyBr_Entity.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Face",
     "shard": "AI/Data/review/PyBr_Face.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "FaceLoopTraverser",
     "shard": "AI/Data/review/PyBr_FaceLoopTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "FaceTraverser",
     "shard": "AI/Data/review/PyBr_FaceTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Hit",
     "shard": "AI/Data/review/PyBr_Hit.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Loop",
     "shard": "AI/Data/review/PyBr_Loop.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "LoopEdgeTraverser",
     "shard": "AI/Data/review/PyBr_LoopEdgeTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "LoopVertexTraverser",
     "shard": "AI/Data/review/PyBr_LoopVertexTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "MassProps",
     "shard": "AI/Data/review/PyBr_MassProps.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Mesh",
     "shard": "AI/Data/review/PyBr_Mesh.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Mesh2d",
     "shard": "AI/Data/review/PyBr_Mesh2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Mesh2dElement2dTraverser",
     "shard": "AI/Data/review/PyBr_Mesh2dElement2dTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "MeshEntity",
     "shard": "AI/Data/review/PyBr_MeshEntity.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Node",
     "shard": "AI/Data/review/PyBr_Node.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Shell",
     "shard": "AI/Data/review/PyBr_Shell.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "ShellFaceTraverser",
     "shard": "AI/Data/review/PyBr_ShellFaceTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "ShellTraverser",
     "shard": "AI/Data/review/PyBr_ShellTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Traverser",
     "shard": "AI/Data/review/PyBr_Traverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "Vertex",
     "shard": "AI/Data/review/PyBr_Vertex.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
     "class": "VertexEdgeTraverser",
     "shard": "AI/Data/review/PyBr_VertexEdgeTraverser.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBr",
@@ -1179,8 +1179,8 @@
     "module": "PyBrx",
     "class": "BlockParameter",
     "shard": "AI/Data/review/PyBrx_BlockParameter.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrx",
@@ -1193,85 +1193,85 @@
     "module": "PyBrx",
     "class": "ConstraintArgument",
     "shard": "AI/Data/review/PyBrx_ConstraintArgument.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrx",
     "class": "ConstraintsGroup",
     "shard": "AI/Data/review/PyBrx_ConstraintsGroup.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrx",
     "class": "Core",
     "shard": "AI/Data/review/PyBrx_Core.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrx",
     "class": "DbProperties",
     "shard": "AI/Data/review/PyBrx_DbProperties.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrx",
     "class": "DesignTable",
     "shard": "AI/Data/review/PyBrx_DesignTable.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrx",
     "class": "DesignTableConfiguration",
     "shard": "AI/Data/review/PyBrx_DesignTableConfiguration.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrx",
     "class": "DesignTableConfigurationEntry",
     "shard": "AI/Data/review/PyBrx_DesignTableConfigurationEntry.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrx",
     "class": "MechanicalPropertyDefinition",
     "shard": "AI/Data/review/PyBrx_MechanicalPropertyDefinition.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrx",
     "class": "MechanicalPropertySet",
     "shard": "AI/Data/review/PyBrx_MechanicalPropertySet.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrx",
     "class": "PyBrxPanel",
     "shard": "AI/Data/review/PyBrx_PyBrxPanel.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrx",
     "class": "Variable",
     "shard": "AI/Data/review/PyBrx_Variable.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimAssets",
     "shard": "AI/Data/review/PyBrxBim_BimAssets.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
@@ -1284,288 +1284,288 @@
     "module": "PyBrxBim",
     "class": "BimClassification",
     "shard": "AI/Data/review/PyBrxBim_BimClassification.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimComposition",
     "shard": "AI/Data/review/PyBrxBim_BimComposition.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimHatchPattern",
     "shard": "AI/Data/review/PyBrxBim_BimHatchPattern.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimInformationalAssets",
     "shard": "AI/Data/review/PyBrxBim_BimInformationalAssets.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimLinearGeometry",
     "shard": "AI/Data/review/PyBrxBim_BimLinearGeometry.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimMaterial",
     "shard": "AI/Data/review/PyBrxBim_BimMaterial.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimNameSpaces",
     "shard": "AI/Data/review/PyBrxBim_BimNameSpaces.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimObject",
     "shard": "AI/Data/review/PyBrxBim_BimObject.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimPly",
     "shard": "AI/Data/review/PyBrxBim_BimPly.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimPolicies",
     "shard": "AI/Data/review/PyBrxBim_BimPolicies.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimProfile",
     "shard": "AI/Data/review/PyBrxBim_BimProfile.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimRoom",
     "shard": "AI/Data/review/PyBrxBim_BimRoom.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimSpace",
     "shard": "AI/Data/review/PyBrxBim_BimSpace.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimSpatialLocation",
     "shard": "AI/Data/review/PyBrxBim_BimSpatialLocation.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BimStory",
     "shard": "AI/Data/review/PyBrxBim_BimStory.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BrxBimAttributeSet",
     "shard": "AI/Data/review/PyBrxBim_BrxBimAttributeSet.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "BrxBimDialogs",
     "shard": "AI/Data/review/PyBrxBim_BrxBimDialogs.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "Core",
     "shard": "AI/Data/review/PyBrxBim_Core.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcBinary",
     "shard": "AI/Data/review/PyBrxBim_IfcBinary.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcEntity",
     "shard": "AI/Data/review/PyBrxBim_IfcEntity.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcEntityDesc",
     "shard": "AI/Data/review/PyBrxBim_IfcEntityDesc.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcEnumValue",
     "shard": "AI/Data/review/PyBrxBim_IfcEnumValue.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcExportContext",
     "shard": "AI/Data/review/PyBrxBim_IfcExportContext.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcExportOptions",
     "shard": "AI/Data/review/PyBrxBim_IfcExportOptions.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcExportReactor",
     "shard": "AI/Data/review/PyBrxBim_IfcExportReactor.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcGuid",
     "shard": "AI/Data/review/PyBrxBim_IfcGuid.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcHeader",
     "shard": "AI/Data/review/PyBrxBim_IfcHeader.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcImportContext",
     "shard": "AI/Data/review/PyBrxBim_IfcImportContext.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcImportInfo",
     "shard": "AI/Data/review/PyBrxBim_IfcImportInfo.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcImportOptions",
     "shard": "AI/Data/review/PyBrxBim_IfcImportOptions.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcImportReactor",
     "shard": "AI/Data/review/PyBrxBim_IfcImportReactor.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcLogical",
     "shard": "AI/Data/review/PyBrxBim_IfcLogical.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcModel",
     "shard": "AI/Data/review/PyBrxBim_IfcModel.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcProjectData",
     "shard": "AI/Data/review/PyBrxBim_IfcProjectData.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcSelectValue",
     "shard": "AI/Data/review/PyBrxBim_IfcSelectValue.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcSelectorDesc",
     "shard": "AI/Data/review/PyBrxBim_IfcSelectorDesc.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcString",
     "shard": "AI/Data/review/PyBrxBim_IfcString.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcVariant",
     "shard": "AI/Data/review/PyBrxBim_IfcVariant.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcVectorDesc",
     "shard": "AI/Data/review/PyBrxBim_IfcVectorDesc.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "IfcVectorValue",
     "shard": "AI/Data/review/PyBrxBim_IfcVectorValue.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxBim",
     "class": "PyBrxBimPropertySets",
     "shard": "AI/Data/review/PyBrxBim_PyBrxBimPropertySets.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyBrxCv",
@@ -3755,477 +3755,477 @@
     "module": "PyEd",
     "class": "AutoSysVar",
     "shard": "AI/Data/review/PyEd_AutoSysVar.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "Core",
     "shard": "AI/Data/review/PyEd_Core.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "DragEffect",
     "shard": "AI/Data/review/PyEd_DragEffect.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "DragStyle",
     "shard": "AI/Data/review/PyEd_DragStyle.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "DrawJig",
     "shard": "AI/Data/review/PyEd_DrawJig.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "Editor",
     "shard": "AI/Data/review/PyEd_Editor.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "EditorReactor",
     "shard": "AI/Data/review/PyEd_EditorReactor.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "InputPoint",
     "shard": "AI/Data/review/PyEd_InputPoint.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "InputPointFilter",
     "shard": "AI/Data/review/PyEd_InputPointFilter.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "InputPointFilterResult",
     "shard": "AI/Data/review/PyEd_InputPointFilterResult.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "InputPointManager",
     "shard": "AI/Data/review/PyEd_InputPointManager.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "InputPointMonitor",
     "shard": "AI/Data/review/PyEd_InputPointMonitor.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "InputPointMonitorResult",
     "shard": "AI/Data/review/PyEd_InputPointMonitorResult.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "Jig",
     "shard": "AI/Data/review/PyEd_Jig.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "SelectionSet",
     "shard": "AI/Data/review/PyEd_SelectionSet.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "SelectionSetIterator",
     "shard": "AI/Data/review/PyEd_SelectionSetIterator.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "UIContext",
     "shard": "AI/Data/review/PyEd_UIContext.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "UserInteraction",
     "shard": "AI/Data/review/PyEd_UserInteraction.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyEd",
     "class": "Util",
     "shard": "AI/Data/review/PyEd_Util.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "AutoTol",
     "shard": "AI/Data/review/PyGe_AutoTol.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "BoundBlock2d",
     "shard": "AI/Data/review/PyGe_BoundBlock2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "BoundBlock3d",
     "shard": "AI/Data/review/PyGe_BoundBlock3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "BoundedPlane",
     "shard": "AI/Data/review/PyGe_BoundedPlane.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "CDT",
     "shard": "AI/Data/review/PyGe_CDT.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "CircArc2d",
     "shard": "AI/Data/review/PyGe_CircArc2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "CircArc3d",
     "shard": "AI/Data/review/PyGe_CircArc3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "ClipBoundary2d",
     "shard": "AI/Data/review/PyGe_ClipBoundary2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "CompositeCurve2d",
     "shard": "AI/Data/review/PyGe_CompositeCurve2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "CompositeCurve3d",
     "shard": "AI/Data/review/PyGe_CompositeCurve3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Cone",
     "shard": "AI/Data/review/PyGe_Cone.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "CubicSplineCurve2d",
     "shard": "AI/Data/review/PyGe_CubicSplineCurve2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "CubicSplineCurve3d",
     "shard": "AI/Data/review/PyGe_CubicSplineCurve3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Curve2d",
     "shard": "AI/Data/review/PyGe_Curve2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Curve3d",
     "shard": "AI/Data/review/PyGe_Curve3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "CurveCurveInt2d",
     "shard": "AI/Data/review/PyGe_CurveCurveInt2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "CurveCurveInt3d",
     "shard": "AI/Data/review/PyGe_CurveCurveInt3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "CurveSurfInt",
     "shard": "AI/Data/review/PyGe_CurveSurfInt.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Cylinder",
     "shard": "AI/Data/review/PyGe_Cylinder.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Delaunator",
     "shard": "AI/Data/review/PyGe_Delaunator.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "EllipArc2d",
     "shard": "AI/Data/review/PyGe_EllipArc2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "EllipArc3d",
     "shard": "AI/Data/review/PyGe_EllipArc3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Entity2d",
     "shard": "AI/Data/review/PyGe_Entity2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Entity3d",
     "shard": "AI/Data/review/PyGe_Entity3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "ExternalBoundedSurface",
     "shard": "AI/Data/review/PyGe_ExternalBoundedSurface.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "ExternalCurve2d",
     "shard": "AI/Data/review/PyGe_ExternalCurve2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "ExternalCurve3d",
     "shard": "AI/Data/review/PyGe_ExternalCurve3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "ExternalSurface",
     "shard": "AI/Data/review/PyGe_ExternalSurface.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Interval",
     "shard": "AI/Data/review/PyGe_Interval.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "KnotVector",
     "shard": "AI/Data/review/PyGe_KnotVector.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Line2d",
     "shard": "AI/Data/review/PyGe_Line2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Line3d",
     "shard": "AI/Data/review/PyGe_Line3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "LineSeg2d",
     "shard": "AI/Data/review/PyGe_LineSeg2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "LineSeg3d",
     "shard": "AI/Data/review/PyGe_LineSeg3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "LinearEnt2d",
     "shard": "AI/Data/review/PyGe_LinearEnt2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "LinearEnt3d",
     "shard": "AI/Data/review/PyGe_LinearEnt3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Matrix2d",
     "shard": "AI/Data/review/PyGe_Matrix2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Matrix3d",
     "shard": "AI/Data/review/PyGe_Matrix3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "NurbCurve2d",
     "shard": "AI/Data/review/PyGe_NurbCurve2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "NurbCurve3d",
     "shard": "AI/Data/review/PyGe_NurbCurve3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "NurbSurface",
     "shard": "AI/Data/review/PyGe_NurbSurface.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "OffsetCurve2d",
     "shard": "AI/Data/review/PyGe_OffsetCurve2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "OffsetCurve3d",
     "shard": "AI/Data/review/PyGe_OffsetCurve3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "OffsetSurface",
     "shard": "AI/Data/review/PyGe_OffsetSurface.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "PlanarEnt",
     "shard": "AI/Data/review/PyGe_PlanarEnt.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Plane",
     "shard": "AI/Data/review/PyGe_Plane.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Point2d",
     "shard": "AI/Data/review/PyGe_Point2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Point2dArray",
     "shard": "AI/Data/review/PyGe_Point2dArray.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Point2dTree",
     "shard": "AI/Data/review/PyGe_Point2dTree.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
@@ -4245,246 +4245,246 @@
     "module": "PyGe",
     "class": "Point3dTree",
     "shard": "AI/Data/review/PyGe_Point3dTree.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "PointEnt2d",
     "shard": "AI/Data/review/PyGe_PointEnt2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "PointEnt3d",
     "shard": "AI/Data/review/PyGe_PointEnt3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "PointOnCurve2d",
     "shard": "AI/Data/review/PyGe_PointOnCurve2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "PointOnCurve3d",
     "shard": "AI/Data/review/PyGe_PointOnCurve3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "PointOnSurface",
     "shard": "AI/Data/review/PyGe_PointOnSurface.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Polyline2d",
     "shard": "AI/Data/review/PyGe_Polyline2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Polyline3d",
     "shard": "AI/Data/review/PyGe_Polyline3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Position2d",
     "shard": "AI/Data/review/PyGe_Position2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Position3d",
     "shard": "AI/Data/review/PyGe_Position3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Ray2d",
     "shard": "AI/Data/review/PyGe_Ray2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Ray3d",
     "shard": "AI/Data/review/PyGe_Ray3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Scale2d",
     "shard": "AI/Data/review/PyGe_Scale2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Scale3d",
     "shard": "AI/Data/review/PyGe_Scale3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Sphere",
     "shard": "AI/Data/review/PyGe_Sphere.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "SplineEnt2d",
     "shard": "AI/Data/review/PyGe_SplineEnt2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "SplineEnt3d",
     "shard": "AI/Data/review/PyGe_SplineEnt3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "SurfSurfInt",
     "shard": "AI/Data/review/PyGe_SurfSurfInt.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Surface",
     "shard": "AI/Data/review/PyGe_Surface.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Tol",
     "shard": "AI/Data/review/PyGe_Tol.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Torus",
     "shard": "AI/Data/review/PyGe_Torus.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Vector2d",
     "shard": "AI/Data/review/PyGe_Vector2d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGe",
     "class": "Vector3d",
     "shard": "AI/Data/review/PyGe_Vector3d.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "CommonDraw",
     "shard": "AI/Data/review/PyGi_CommonDraw.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "Drawable",
     "shard": "AI/Data/review/PyGi_Drawable.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "DrawableOverrule",
     "shard": "AI/Data/review/PyGi_DrawableOverrule.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "DrawableTraits",
     "shard": "AI/Data/review/PyGi_DrawableTraits.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "EdgeData",
     "shard": "AI/Data/review/PyGi_EdgeData.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "FaceData",
     "shard": "AI/Data/review/PyGi_FaceData.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "Geometry",
     "shard": "AI/Data/review/PyGi_Geometry.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "GiGraphicsKernel",
     "shard": "AI/Data/review/PyGi_GiGraphicsKernel.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "GiKernelDescriptor",
     "shard": "AI/Data/review/PyGi_GiKernelDescriptor.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "Mapper",
     "shard": "AI/Data/review/PyGi_Mapper.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "Parameter",
     "shard": "AI/Data/review/PyGi_Parameter.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "PixelBGRA32Array",
     "shard": "AI/Data/review/PyGi_PixelBGRA32Array.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
@@ -4497,162 +4497,162 @@
     "module": "PyGi",
     "class": "SubEntityTraits",
     "shard": "AI/Data/review/PyGi_SubEntityTraits.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "TextStyle",
     "shard": "AI/Data/review/PyGi_TextStyle.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "TransientManager",
     "shard": "AI/Data/review/PyGi_TransientManager.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "VertexData",
     "shard": "AI/Data/review/PyGi_VertexData.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "ViewportDraw",
     "shard": "AI/Data/review/PyGi_ViewportDraw.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "ViewportGeometry",
     "shard": "AI/Data/review/PyGi_ViewportGeometry.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "WorldDraw",
     "shard": "AI/Data/review/PyGi_WorldDraw.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGi",
     "class": "WorldGeometry",
     "shard": "AI/Data/review/PyGi_WorldGeometry.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGs",
     "class": "Core",
     "shard": "AI/Data/review/PyGs_Core.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGs",
     "class": "GraphicsKernel",
     "shard": "AI/Data/review/PyGs_GraphicsKernel.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGs",
     "class": "GsManager",
     "shard": "AI/Data/review/PyGs_GsManager.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGs",
     "class": "GsView",
     "shard": "AI/Data/review/PyGs_GsView.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyGs",
     "class": "KernelDescriptor",
     "shard": "AI/Data/review/PyGs_KernelDescriptor.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyPl",
     "class": "Core",
     "shard": "AI/Data/review/PyPl_Core.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyPl",
     "class": "DSDData",
     "shard": "AI/Data/review/PyPl_DSDData.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyPl",
     "class": "DSDEntry",
     "shard": "AI/Data/review/PyPl_DSDEntry.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyPl",
     "class": "PlObject",
     "shard": "AI/Data/review/PyPl_PlObject.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyPl",
     "class": "PlotConfig",
     "shard": "AI/Data/review/PyPl_PlotConfig.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyPl",
     "class": "PlotConfigInfo",
     "shard": "AI/Data/review/PyPl_PlotConfigInfo.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyPl",
     "class": "PlotConfigManager",
     "shard": "AI/Data/review/PyPl_PlotConfigManager.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyPl",
     "class": "PlotEngine",
     "shard": "AI/Data/review/PyPl_PlotEngine.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyPl",
     "class": "PlotFactory",
     "shard": "AI/Data/review/PyPl_PlotFactory.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyPl",
     "class": "PlotInfo",
     "shard": "AI/Data/review/PyPl_PlotInfo.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyPl",
@@ -4686,190 +4686,190 @@
     "module": "PyRx",
     "class": "CopyOnWriteObject",
     "shard": "AI/Data/review/PyRx_CopyOnWriteObject.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyRx",
     "class": "Overrule",
     "shard": "AI/Data/review/PyRx_Overrule.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyRx",
     "class": "RxClass",
     "shard": "AI/Data/review/PyRx_RxClass.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyRx",
     "class": "RxObject",
     "shard": "AI/Data/review/PyRx_RxObject.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyRx",
     "class": "stderr",
     "shard": "AI/Data/review/PyRx_stderr.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PyRx",
     "class": "stdout",
     "shard": "AI/Data/review/PyRx_stdout.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "CalloutBlocks",
     "shard": "AI/Data/review/PySm_CalloutBlocks.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "Component",
     "shard": "AI/Data/review/PySm_Component.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "CustomPropertyBag",
     "shard": "AI/Data/review/PySm_CustomPropertyBag.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "CustomPropertyValue",
     "shard": "AI/Data/review/PySm_CustomPropertyValue.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "DbBlockRecordReference",
     "shard": "AI/Data/review/PySm_DbBlockRecordReference.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "DbDatabase",
     "shard": "AI/Data/review/PySm_DbDatabase.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "DbLayoutReference",
     "shard": "AI/Data/review/PySm_DbLayoutReference.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "DbObjectReference",
     "shard": "AI/Data/review/PySm_DbObjectReference.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "DbViewReference",
     "shard": "AI/Data/review/PySm_DbViewReference.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "FileReference",
     "shard": "AI/Data/review/PySm_FileReference.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "NamedDbObjectReference",
     "shard": "AI/Data/review/PySm_NamedDbObjectReference.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "ObjectReference",
     "shard": "AI/Data/review/PySm_ObjectReference.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "Persist",
     "shard": "AI/Data/review/PySm_Persist.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "PersistProxy",
     "shard": "AI/Data/review/PySm_PersistProxy.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "ProjectPointLocation",
     "shard": "AI/Data/review/PySm_ProjectPointLocation.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "ProjectPointLocations",
     "shard": "AI/Data/review/PySm_ProjectPointLocations.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "PublishOptions",
     "shard": "AI/Data/review/PySm_PublishOptions.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "Resources",
     "shard": "AI/Data/review/PySm_Resources.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "Sheet",
     "shard": "AI/Data/review/PySm_Sheet.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "SheetSelSet",
     "shard": "AI/Data/review/PySm_SheetSelSet.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",
     "class": "SheetSelSets",
     "shard": "AI/Data/review/PySm_SheetSelSets.md",
-    "verdict": null,
-    "reviewed_at": null
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
   },
   {
     "module": "PySm",

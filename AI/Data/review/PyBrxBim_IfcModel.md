@@ -1,0 +1,17 @@
+---
+module: PyBrxBim
+class: IfcModel
+verdict: FINDINGS
+pyi: pyrx/PyBrxBim.pyi:3090
+binding: PyRxCore/PyBrxIFC.cpp:6333
+---
+## Findings
+- [BLOCKER] SIG_DEF_VS_CPP — PyRxCore/PyBrxIFC.cpp:6338 (binding side) vs PyRxCore/PyBrxIFC.h:1231 (C++/SDK side)
+  Evidence: The `.def` at PyRxCore/PyBrxIFC.cpp:6338 binds `&PyIfcModel::write` with `DS.SARGS(...)` and `.staticmethod("write")`, and the `.pyi` mirrors it as `@staticmethod def write(fileName: str, header: PyBrxBim.IfcHeader, /) -> bool` at pyrx/PyBrxBim.pyi:3106. But `PyIfcModel::write` is a non-static instance method at PyRxCore/PyBrxIFC.h:1231, implemented at PyRxCore/PyBrxIFC.cpp:6387-6390 by dereferencing `impObj()`, and the SDK `Model::write(const wchar_t* fileName, const Header& header)` is likewise non-static at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\bim\ifc\IfcApi.h:715. A class-level call therefore has no instance/`impObj()` to write through; the argument order and types themselves match.
+  Proposed fix: Remove `.staticmethod("write")` and `.def` it as an instance method (use `DS.ARGS(...)` instead of `DS.SARGS(...)`), and change the `.pyi` entry to a regular `def write(self, fileName: str, header: PyBrxBim.IfcHeader, /) -> bool`.
+- [WARNING] MISSING_BINDING — PyRxCore/PyBrxIFC.cpp:6333-6341 (binding side) vs PyRxCore/PyBrxIFC.h:1233 (C++/SDK side)
+  Evidence: The `class_<PyIfcModel>` chain at PyRxCore/PyBrxIFC.cpp:6333-6341 binds `release`, `getNumEntities`, `get`, `schemaId`, `write`, `read`, and `className`, but not `create`; the `.pyi` slice at pyrx/PyBrxBim.pyi:3090-3106 likewise has no `create`. Yet `static PyIfcModel create(Ice::EIfcSchemaId schemaId)` is declared at PyRxCore/PyBrxIFC.h:1233, implemented at PyRxCore/PyBrxIFC.cpp:6392-6395 via `Ice::IfcApi::Model::create(schemaId)`, and the SDK declares `static Model* create(Ice::EIfcSchemaId schemaId)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\bim\ifc\IfcApi.h:722. The parameter enum is already bound as `IfcSchemaId` at PyRxCore/PyBrxBim.cpp:239-243.
+  Proposed fix: Add `.def("create", &PyIfcModel::create, DS.SARGS({ "schemaId: IfcSchemaId" })).staticmethod("create")` to the chain and a matching `@staticmethod def create(schemaId: IfcSchemaId, /) -> IfcModel` to the `.pyi`.
+- [INFO] TEST_GAP — PyRxCore/PyBrxIFC.cpp:6333 (binding side) vs AI/Data/classes_without_tests.json:718-721 (C++/SDK side)
+  Evidence: `IfcModel` is listed in `AI/Data/classes_without_tests.json:718-721` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. The remaining bindings were otherwise verified: `no_init` at PyRxCore/PyBrxIFC.cpp:6333 matches the non-instantiable `__init__` at pyrx/PyBrxBim.pyi:3091-3095 (`__reduce__` at pyrx/PyBrxBim.pyi:3096 is the generated stub entry, not a separate `.def`); `release`, `getNumEntities`, `get`, `schemaId`, `read`, and `className` at PyRxCore/PyBrxIFC.cpp:6334-6340 match the `.pyi` at pyrx/PyBrxBim.pyi:3098-3104 and the declarations at PyRxCore/PyBrxIFC.h:1227-1234, 1236, with wrapper bodies at PyRxCore/PyBrxIFC.cpp:6367-6405 forwarding in SDK order to `Ice::IfcApi::Model` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\bim\ifc\IfcApi.h:695-729 (including `read` using the SDK default `Header* header = nullptr` at :729). There are no properties, defaults, or overloads in this class's own chain.
+  Proposed fix: Add a CAD test exercising static `className()`, `create` (once bound), `read`, `getNumEntities`, `get`, `schemaId`, instance `write`, and `release`.
