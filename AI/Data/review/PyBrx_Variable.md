@@ -1,0 +1,23 @@
+---
+module: PyBrx
+class: Variable
+verdict: FINDINGS
+pyi: pyrx/PyBrx.pyi:372
+binding: PyRxCore/PyBrxConstraints3d.cpp:82
+---
+## Findings
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyBrxConstraints3d.cpp:165 (binding side) vs M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\AcConstraints3d.h:191 (C++/SDK side)
+  Evidence: `.def("upperBound", &PyBrxVariable::upperBound, ...)` at PyRxCore/PyBrxConstraints3d.cpp:93 and `double upperBound() const` at PyRxCore/PyBrxConstraints3d.h:49 match `upperBound(self, /) -> float` at pyrx/PyBrx.pyi:406, but the body at PyRxCore/PyBrxConstraints3d.cpp:165-168 returns `impObj()->lowerBound()` instead of `impObj()->upperBound()`; the SDK declares distinct `lowerBound()` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\AcConstraints3d.h:190 and `upperBound()` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\AcConstraints3d.h:191.
+  Proposed fix: Change PyRxCore/PyBrxConstraints3d.cpp:167 to `return impObj()->upperBound();`.
+- [BLOCKER] SIG_DEF_VS_CPP — PyRxCore/PyBrxConstraints3d.cpp:95 (binding side) vs PyRxCore/PyBrxConstraints3d.h:53 (C++/SDK side)
+  Evidence: `.def("unsetUpperBound", &PyBrxVariable::unsetUpperBound, DS.ARGS({ "val:float" }))` at PyRxCore/PyBrxConstraints3d.cpp:95 and `unsetUpperBound(self, val: float, /)` at pyrx/PyBrx.pyi:405 claim one required `float` parameter, but the wrapper is `void unsetUpperBound() const` at PyRxCore/PyBrxConstraints3d.h:53, its body at PyRxCore/PyBrxConstraints3d.cpp:185-188 takes no parameter and calls `impObj()->unsetUpperBound()`, and the SDK declares `virtual Acad::ErrorStatus unsetUpperBound() const = 0` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\AcConstraints3d.h:206.
+  Proposed fix: Change the binding at PyRxCore/PyBrxConstraints3d.cpp:95 to `DS.ARGS()` (no arguments) and correct pyrx/PyBrx.pyi:405 to `def unsetUpperBound(self, /) -> None`.
+- [WARNING] MISSING_BINDING — PyRxCore/PyBrxConstraints3d.cpp:82 (binding side) vs PyRxCore/PyBrxConstraints3d.h:51 (C++/SDK side)
+  Evidence: The `class_<PyBrxVariable>` chain at PyRxCore/PyBrxConstraints3d.cpp:82-107 and the `.pyi` slice at pyrx/PyBrx.pyi:372-407 have no `setUpperBound`, but the wrapper is declared at PyRxCore/PyBrxConstraints3d.h:51, implemented at PyRxCore/PyBrxConstraints3d.cpp:175-178 forwarding to `impObj()->setUpperBound(value)`, and the SDK declares `virtual Acad::ErrorStatus setUpperBound(double value) = 0` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\AcConstraints3d.h:199.
+  Proposed fix: Add `.def("setUpperBound", &PyBrxVariable::setUpperBound, DS.ARGS({ "val:float" }))` to the chain and a matching `setUpperBound(self, val: float, /) -> None` entry in the `.pyi`.
+- [WARNING] MISSING_BINDING — PyRxCore/PyBrxConstraints3d.cpp:82 (binding side) vs PyRxCore/PyBrxConstraints3d.h:52 (C++/SDK side)
+  Evidence: The `class_<PyBrxVariable>` chain at PyRxCore/PyBrxConstraints3d.cpp:82-107 and the `.pyi` slice at pyrx/PyBrx.pyi:372-407 have no `unsetLowerBound`, but the wrapper is declared at PyRxCore/PyBrxConstraints3d.h:52, implemented at PyRxCore/PyBrxConstraints3d.cpp:180-183 forwarding to `impObj()->unsetLowerBound()`, and the SDK declares `virtual Acad::ErrorStatus unsetLowerBound() const = 0` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\AcConstraints3d.h:205.
+  Proposed fix: Add `.def("unsetLowerBound", &PyBrxVariable::unsetLowerBound, DS.ARGS())` to the chain and a matching `unsetLowerBound(self, /) -> None` entry in the `.pyi`.
+- [INFO] TEST_GAP — PyRxCore/PyBrxConstraints3d.cpp:82 (binding side) vs AI/Data/classes_without_tests.json:578 (C++/SDK side)
+  Evidence: `Variable` is listed in `AI/Data/classes_without_tests.json:578-581` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. Apart from the findings above, the remaining bindings match across layers: `no_init` at PyRxCore/PyBrxConstraints3d.cpp:82 matches the non-instantiable `__init__` at pyrx/PyBrx.pyi:373-377, the `getByName` overload set (arity 2 at PyRxCore/PyBrxConstraints3d.cpp:103 and arity 3 with `createIfNotExist: bool = False` at PyRxCore/PyBrxConstraints3d.cpp:104) matches the defaulted signature at pyrx/PyBrx.pyi:386-389, `has` via `hasByName` at PyRxCore/PyBrxConstraints3d.cpp:102 forwards `createIfNotExist=false` at PyRxCore/PyBrxConstraints3d.cpp:220-224 against the SDK `getByName(..., bool createIfNotExist = false)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\AcConstraints3d.h:127, and the other wrapper bodies forward to the corresponding SDK members in PyRxCore/PyBrxConstraints3d.cpp:115-218.
+  Proposed fix: Add a CAD test exercising `Variable` bound methods, including `upperBound()`, `setUpperBound()`, `unsetLowerBound()`, and `unsetUpperBound()` with no argument.

@@ -1,0 +1,14 @@
+---
+module: PyBrx
+class: ConstraintsGroup
+verdict: FINDINGS
+pyi: pyrx/PyBrx.pyi:171
+binding: PyRxCore/PyBrxConstraints3d.cpp:427
+---
+## Findings
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyBrxConstraints3d.cpp:430, 457-460 (binding side) vs M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\AcConstraints3d.h:445 (C++/SDK side)
+  Evidence: pyi says `isTransient(self, /) -> bool` at pyrx/PyBrx.pyi:193 and `.def("isTransient", &PyBrxConstraintsGroup::isTransient, ...)` at PyRxCore/PyBrxConstraints3d.cpp:430 binds the wrapper declared at PyRxCore/PyBrxConstraints3d.h:117, but the body at PyRxCore/PyBrxConstraints3d.cpp:457-460 returns `impObj()->hasSketchPlane()` — a copy of the `hasSketchPlane()` body at PyRxCore/PyBrxConstraints3d.cpp:452-455. The SDK declares `isTransient()` as a distinct virtual at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\AcConstraints3d.h:445, separate from `hasSketchPlane()` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\AcConstraints3d.h:438, so `ConstraintsGroup.isTransient()` currently returns the sketch-plane answer instead of the transient answer.
+  Proposed fix: Change PyRxCore/PyBrxConstraints3d.cpp:459 to `return impObj()->isTransient();`.
+- [INFO] TEST_GAP — PyRxCore/PyBrxConstraints3d.cpp:427 (binding side) vs AI/Data/classes_without_tests.json:542-545 (C++/SDK side)
+  Evidence: `PyBrx.ConstraintsGroup` is listed in `AI/Data/classes_without_tests.json:542-545` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. Apart from the `isTransient()` body above, the binding matches across layers: `no_init` at PyRxCore/PyBrxConstraints3d.cpp:427 matches the non-instantiable `__init__` at pyrx/PyBrx.pyi:172-176, and `__reduce__` at pyrx/PyBrx.pyi:177 is the generated stub entry, not a separate `.def`. All 11 `.def` entries at PyRxCore/PyBrxConstraints3d.cpp:428-438 (`getBlockId`, `hasSketchPlane`, `isTransient`, `getSketchPlane`, `constraints`, `getConstraintByNodeId`, `addConstraintSubents`, `addConstraintArgs`, `deleteConstraint`, `evaluate`, static `className`) match the 11 methods at pyrx/PyBrx.pyi:178-193 in name, arity, and return type, with `DS.ARGS` names (`nodeId`, `type`/`paths`, `type`/`args`, `constraint`) matching the pyi. The wrapper declarations at PyRxCore/PyBrxConstraints3d.h:115-125 and bodies at PyRxCore/PyBrxConstraints3d.cpp:447-521 forward correctly to the SDK `AcConstraintsGroup` methods at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\AcConstraints3d.h:431-497 (including both `addConstraint` overloads at :474-484, selected by `AcDbFullSubentPathArray` vs `AcConstraintArgumentArray`), and static `className` returns `"AcConstraintsGroup"` at PyRxCore/PyBrxConstraints3d.cpp:518-521. There are no properties, overloads, or defaults in this class's own chain.
+  Proposed fix: Add a CAD test exercising all 11 methods, including asserting `isTransient()` differs from `hasSketchPlane()` after the fix above.

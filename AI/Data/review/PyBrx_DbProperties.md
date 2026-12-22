@@ -1,0 +1,17 @@
+---
+module: PyBrx
+class: DbProperties
+verdict: FINDINGS
+pyi: pyrx/PyBrx.pyi:241
+binding: PyRxCore/PyBrxDbProperties.cpp:16
+---
+## Findings
+- [WARNING] SIG_PYI_VS_DEF — pyrx/PyBrx.pyi:255 (binding side) vs PyRxCore/PyBrxDbProperties.cpp:45 (C++/SDK side)
+  Evidence: pyi says `isValid(id: PyDb.ObjectId, name: str, /) -> tuple` at pyrx/PyBrx.pyi:255, and the `.def("isValid", ...)` at PyRxCore/PyBrxDbProperties.cpp:19 binds `PyBrxDbProperties::isValid` at PyRxCore/PyBrxDbProperties.cpp:40-45, which returns `boost::python::make_tuple(flag, wstr_to_utf8(name))` — i.e. `(bool, str)`, the SDK return value followed by the in/out `AcString& propertyName` expanded to its fully qualified name. The SDK declares `static bool isValid(const AcDbObjectId& id, AcString& propertyName)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\BrxGenericPropertiesAccess.h:78 (identical in the V25/V26 SDKs checked). The bare `tuple` hides both element types and order.
+  Proposed fix: Change pyrx/PyBrx.pyi:255 to `def isValid(id: PyDb.ObjectId, name: str, /) -> tuple[bool, str]: ...` (add a `PyBrx::DbProperties::isValid` entry to `pyrx/doc_utils/resources/return_types.json` if regenerating).
+- [WARNING] SIG_PYI_VS_DEF — pyrx/PyBrx.pyi:253 (binding side) vs PyRxCore/PyBrxDbProperties.cpp:55 (C++/SDK side)
+  Evidence: pyi says `isReadOnly(id: PyDb.ObjectId, name: str, /) -> tuple` at pyrx/PyBrx.pyi:253, and the `.def("isReadOnly", ...)` at PyRxCore/PyBrxDbProperties.cpp:20 binds `PyBrxDbProperties::isReadOnly` at PyRxCore/PyBrxDbProperties.cpp:48-55, which returns `boost::python::make_tuple(wstr_to_utf8(name), isReadonly)` — i.e. `(str, bool)`, the in/out `AcString& propertyName` followed by the out `bool& isReadonly`, in SDK declaration order (the SDK return value is used only as a success check at PyRxCore/PyBrxDbProperties.cpp:53-54). The SDK declares `static bool isReadOnly(const AcDbObjectId& id, AcString& propertyName, bool& isReadonly)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\BrxGenericPropertiesAccess.h:96 (identical in the V25/V26 SDKs checked). The bare `tuple` hides both element types and order; the order differs from `isValid` above but follows the SDK out-parameter order, so it must not be swapped. The `(name, isReadonly)` order is also confirmed by the sample at PySamples/Brx/Brx/ParametricBlock.py:25.
+  Proposed fix: Change pyrx/PyBrx.pyi:253 to `def isReadOnly(id: PyDb.ObjectId, name: str, /) -> tuple[str, bool]: ...` (add a `PyBrx::DbProperties::isReadOnly` entry to `pyrx/doc_utils/resources/return_types.json` if regenerating).
+- [INFO] TEST_GAP — PyRxCore/PyBrxDbProperties.cpp:16 (binding side) vs AI/Data/classes_without_tests.json:550-553 (C++/SDK side)
+  Evidence: `DbProperties` is listed in AI/Data/classes_without_tests.json:550-553 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself. Apart from the two bare-`tuple` pyi returns above, the `class_<PyBrxDbProperties>` chain at PyRxCore/PyBrxDbProperties.cpp:16-23 (`no_init`, all six methods as `.staticmethod`) matches pyrx/PyBrx.pyi:241-259, the declarations at PyRxCore/PyBrxDbProperties.h:12-17, and the SDK `BrxDbProperties` declarations at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\BrxGenericPropertiesAccess.h:52,61,78,96,112,128.
+  Proposed fix: Add a CAD test covering `dumpAll`, `listAll`, `isValid`, `isReadOnly`, `getValue`, and `setValue`, including the `(bool, str)` and `(str, bool)` tuple orders.
