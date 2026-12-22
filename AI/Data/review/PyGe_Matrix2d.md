@@ -1,0 +1,26 @@
+---
+module: PyGe
+class: Matrix2d
+verdict: FINDINGS
+pyi: pyrx/PyGe.pyi:2807
+binding: PyRxCore/PyAcGe.cpp:1246
+---
+## Findings
+- [BLOCKER] DEFAULT — PyRxCore/PyAcGe.cpp:1270 vs M:\Dev\ArxSdk\ARX2027\inc\gemat2d.h:108-110
+  Evidence: pyi says `setToScaling(self, val: float, pt: PyGe.Point2d = PyGe.Point2d.kOrgin, /)` at pyrx/PyGe.pyi:2872 and the `.def` DS.ARGS at PyRxCore/PyAcGe.cpp:1270 repeats the default, but the `.def` has no `arg()` default (unlike `setToRotation` at PyRxCore/PyAcGe.cpp:1269), so `pt` is required at runtime; the SDK declares `setToScaling(double scaleAll, const AcGePoint2d& center = AcGePoint2d::origin())`. The documented default is also a typo: no `kOrgin` attribute exists — the static property is `kOrigin` at PyRxCore/PyAcGe.cpp:843 (pyrx/PyGe.pyi:3541).
+  Proposed fix: Add `arg("AcGePoint2d") = AcGePoint2dkOrigin()` to the `setToScaling` `.def` at PyRxCore/PyAcGe.cpp:1270, correct the DS.ARGS default to `PyGe.Point2d.kOrigin`, and regenerate pyrx/PyGe.pyi:2872.
+- [WARNING] DEFAULT — PyRxCore/PyAcGe.cpp:1269 vs M:\Dev\ArxSdk\ARX2027\inc\gemat2d.h:105-107
+  Evidence: pyi says `setToRotation(self, val: float, pt: PyGe.Point2d = PyGe.Point2d.kOrgin, /)` at pyrx/PyGe.pyi:2871 and the `.def` DS.ARGS at PyRxCore/PyAcGe.cpp:1269 repeats `kOrgin`, but no `kOrgin` attribute exists — the static property is `kOrigin` at PyRxCore/PyAcGe.cpp:843 (pyrx/PyGe.pyi:3541) and the SDK default is `AcGePoint2d::origin()`. Runtime callability is preserved by `arg("AcGePoint2d") = AcGePoint2dkOrigin()` at PyRxCore/PyAcGe.cpp:1269 (helper at PyRxCore/PyAcGe.cpp:535-537), so this is DS.ARGS/pyi-only drift.
+  Proposed fix: Change the DS.ARGS default at PyRxCore/PyAcGe.cpp:1269 to `PyGe.Point2d.kOrigin` and regenerate pyrx/PyGe.pyi:2871.
+- [WARNING] DEFAULT — PyRxCore/PyAcGe.cpp:1258 vs M:\Dev\ArxSdk\ARX2027\inc\gemat2d.h:69-70
+  Evidence: pyi says `isEqualTo(self, xform: PyGe.Matrix2d, /)` at pyrx/PyGe.pyi:2839 and the `.def` DS.ARGS at PyRxCore/PyAcGe.cpp:1258 lists only `xform`, but the `.def` includes `arg("AcGeTol") = getTol()` and the SDK declares `isEqualTo(const AcGeMatrix2d& mat, const AcGeTol& tol = AcGeContext::gTol)`. The optional `tol` parameter is omitted from both DS.ARGS and the pyi.
+  Proposed fix: Add `"tol: PyGe.Tol = ..."` to the DS.ARGS at PyRxCore/PyAcGe.cpp:1258 and regenerate pyrx/PyGe.pyi:2839 as `isEqualTo(self, xform: PyGe.Matrix2d, tol: PyGe.Tol = ..., /)`.
+- [WARNING] SIG_DEF_VS_CPP — PyRxCore/PyAcGe.cpp:1255,1258-1260,1269 vs M:\Dev\ArxSdk\ARX2027\inc\gemat2d.h:58,69-70,74-75,105-107
+  Evidence: The `.def` calls use `arg("AcGeTol") = getTol()` (PyRxCore/PyAcGe.cpp:1255,1258-1260) and `arg("AcGePoint2d") = AcGePoint2dkOrigin()` (PyRxCore/PyAcGe.cpp:1269), renaming the defaulted last parameter to the type name, while the DS.ARGS/pyi name those parameters `val` (pyrx/PyGe.pyi:2841), `tol` (pyrx/PyGe.pyi:2840,2842), and `pt` (pyrx/PyGe.pyi:2871) respectively, matching the SDK parameter names. Keyword calls using the documented names therefore do not match the runtime argument names.
+  Proposed fix: Use `arg("val")` / `arg("tol")` / `arg("pt")` (matching DS.ARGS/pyi) instead of the type names at PyRxCore/PyAcGe.cpp:1255,1258-1260,1269.
+- [WARNING] DEFAULT — PyRxCore/PyAcGe.cpp:1276-1277 vs M:\Dev\ArxSdk\ARX2027\inc\gemat2d.h:125-129
+  Evidence: pyi says `rotation(val: float, pt: PyGe.Point2d, /)` at pyrx/PyGe.pyi:2850 and `scaling(scaleAll: float, center: PyGe.Point2d, /)` at pyrx/PyGe.pyi:2854, the `.def` DS.SARGS at PyRxCore/PyAcGe.cpp:1276-1277 and the wrapper bodies `AcGeMatrix2drotation` / `AcGeMatrix2scaling` at PyRxCore/PyAcGe.cpp:1172-1180 all require the centre, but the SDK declares static `rotation(double angle, const AcGePoint2d& center = AcGePoint2d::origin())` and `scaling(double scaleAll, const AcGePoint2d& center = AcGePoint2d::origin())`. No `arg()` default is bound for either.
+  Proposed fix: Give the `rotation` and `scaling` `.def`s at PyRxCore/PyAcGe.cpp:1276-1277 a default centre via `arg("AcGePoint2d") = AcGePoint2dkOrigin()` (or default-arg wrapper bodies) and regenerate pyrx/PyGe.pyi:2850,2854 with `pt`/`center: PyGe.Point2d = PyGe.Point2d.kOrigin`.
+- [WARNING] OVERLOAD — PyRxCore/PyAcGe.cpp:1271-1272,1278-1279 vs M:\Dev\ArxSdk\ARX2027\inc\gemat2d.h:111-112,131-133
+  Evidence: The first `setToMirroring` overload (Point2d) at PyRxCore/PyAcGe.cpp:1271 has no DS.ARGS and the second (Line2d) at PyRxCore/PyAcGe.cpp:1272 uses a union DS.ARGS `pt: PyGe.Point2d|PyGe.Line2d`; likewise the first `mirroring` overload (Point2d) at PyRxCore/PyAcGe.cpp:1278 has no DS.SARGS or `.staticmethod(...)`, while the second (Line2d) at PyRxCore/PyAcGe.cpp:1279 uses a union DS.SARGS. The pyi collapses each pair into a single union signature at pyrx/PyGe.pyi:2869 and pyrx/PyGe.pyi:2844-2845, so the first overloads have no per-overload documentation and the second overloads' docs do not distinguish the types. The SDK declares separate Point2d and Line2d overloads.
+  Proposed fix: Give each `setToMirroring` overload its own DS.ARGS with its single type and each `mirroring` overload its own DS.SARGS with its single type, adding `.staticmethod("mirroring")` to the first `mirroring` overload at PyRxCore/PyAcGe.cpp:1278 to match the pyi `@staticmethod`.

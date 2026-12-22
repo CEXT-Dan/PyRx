@@ -9,21 +9,21 @@
   {
     "module": "PyAp",
     "class": "AutoDocLock",
-    "line": 155,
+    "line": 153,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAp",
     "class": "CmdFlags",
-    "line": 173,
+    "line": 171,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAp",
     "class": "DocLockMode",
-    "line": 197,
+    "line": 195,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -32,7 +32,7 @@
   {
     "module": "PyAp",
     "class": "DocManager",
-    "line": 206,
+    "line": 204,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -41,14 +41,14 @@
   {
     "module": "PyAp",
     "class": "DocManagerReactor",
-    "line": 462,
+    "line": 460,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAp",
     "class": "Document",
-    "line": 559,
+    "line": 557,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -57,21 +57,21 @@
   {
     "module": "PyAp",
     "class": "DocumentIterator",
-    "line": 707,
+    "line": 705,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAp",
     "class": "Internal",
-    "line": 717,
+    "line": 715,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAp",
     "class": "LayerFilter",
-    "line": 737,
+    "line": 735,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -80,14 +80,14 @@
   {
     "module": "PyAp",
     "class": "LayerFilterManager",
-    "line": 863,
+    "line": 861,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAp",
     "class": "LayerGroup",
-    "line": 874,
+    "line": 872,
     "bases": [
       "PyAp.LayerFilter"
     ],
@@ -96,7 +96,7 @@
   {
     "module": "PyAp",
     "class": "LayoutManager",
-    "line": 893,
+    "line": 891,
     "bases": [
       "PyDb.LayoutManager"
     ],
@@ -105,14 +105,14 @@
   {
     "module": "PyAp",
     "class": "Palette",
-    "line": 1045,
+    "line": 1043,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAp",
     "class": "PaletteDockStyle",
-    "line": 1054,
+    "line": 1052,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -121,14 +121,14 @@
   {
     "module": "PyAp",
     "class": "PaletteSet",
-    "line": 1062,
+    "line": 1060,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAp",
     "class": "PaletteTitleBarLocation",
-    "line": 1240,
+    "line": 1238,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -137,7 +137,7 @@
   {
     "module": "PyAp",
     "class": "PyRxTestFlags",
-    "line": 1244,
+    "line": 1242,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -146,14 +146,14 @@
   {
     "module": "PyAp",
     "class": "ResourceOverride",
-    "line": 1255,
+    "line": 1253,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAp",
     "class": "SaveFormat",
-    "line": 1276,
+    "line": 1274,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -162,7 +162,7 @@
   {
     "module": "PyAp",
     "class": "TransactionManager",
-    "line": 1311,
+    "line": 1309,
     "bases": [
       "PyDb.TransactionManager"
     ],
@@ -171,7 +171,7 @@
   {
     "module": "PyAx",
     "class": "Ac3DPolylineType",
-    "line": 701,
+    "line": 702,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -180,7 +180,7 @@
   {
     "module": "PyAx",
     "class": "AcActiveSpace",
-    "line": 706,
+    "line": 707,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -189,7 +189,7 @@
   {
     "module": "PyAx",
     "class": "AcAlignment",
-    "line": 710,
+    "line": 711,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -198,7 +198,7 @@
   {
     "module": "PyAx",
     "class": "AcAlignmentPointAcquisition",
-    "line": 727,
+    "line": 728,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -207,7 +207,7 @@
   {
     "module": "PyAx",
     "class": "AcAngleUnits",
-    "line": 731,
+    "line": 732,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -216,7 +216,7 @@
   {
     "module": "PyAx",
     "class": "AcAttachmentPoint",
-    "line": 737,
+    "line": 738,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -225,7 +225,7 @@
   {
     "module": "PyAx",
     "class": "AcAttributeMode",
-    "line": 748,
+    "line": 749,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -234,7 +234,7 @@
   {
     "module": "PyAx",
     "class": "AcBlockConnectionType",
-    "line": 757,
+    "line": 758,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -243,7 +243,7 @@
   {
     "module": "PyAx",
     "class": "AcBlockScaling",
-    "line": 761,
+    "line": 762,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -252,7 +252,7 @@
   {
     "module": "PyAx",
     "class": "AcBooleanType",
-    "line": 765,
+    "line": 766,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -261,7 +261,7 @@
   {
     "module": "PyAx",
     "class": "AcCellAlignment",
-    "line": 770,
+    "line": 771,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -270,7 +270,7 @@
   {
     "module": "PyAx",
     "class": "AcCellContentLayout",
-    "line": 781,
+    "line": 782,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -279,7 +279,7 @@
   {
     "module": "PyAx",
     "class": "AcCellContentType",
-    "line": 786,
+    "line": 787,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -288,7 +288,7 @@
   {
     "module": "PyAx",
     "class": "AcCellEdgeMask",
-    "line": 792,
+    "line": 793,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -297,7 +297,7 @@
   {
     "module": "PyAx",
     "class": "AcCellMargin",
-    "line": 798,
+    "line": 799,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -306,7 +306,7 @@
   {
     "module": "PyAx",
     "class": "AcCellProperty",
-    "line": 806,
+    "line": 807,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -315,7 +315,7 @@
   {
     "module": "PyAx",
     "class": "AcCellState",
-    "line": 832,
+    "line": 833,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -324,7 +324,7 @@
   {
     "module": "PyAx",
     "class": "AcCellType",
-    "line": 842,
+    "line": 843,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -333,7 +333,7 @@
   {
     "module": "PyAx",
     "class": "AcColor",
-    "line": 847,
+    "line": 848,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -342,7 +342,7 @@
   {
     "module": "PyAx",
     "class": "AcColorMethod",
-    "line": 858,
+    "line": 859,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -351,7 +351,7 @@
   {
     "module": "PyAx",
     "class": "AcCoordinateSystem",
-    "line": 865,
+    "line": 866,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -360,7 +360,7 @@
   {
     "module": "PyAx",
     "class": "AcDataLinkUpdateDirection",
-    "line": 872,
+    "line": 873,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -369,7 +369,7 @@
   {
     "module": "PyAx",
     "class": "AcDataLinkUpdateOption",
-    "line": 876,
+    "line": 877,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -378,7 +378,7 @@
   {
     "module": "PyAx",
     "class": "AcDimArcLengthSymbol",
-    "line": 883,
+    "line": 884,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -387,7 +387,7 @@
   {
     "module": "PyAx",
     "class": "AcDimArrowheadType",
-    "line": 888,
+    "line": 889,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -396,7 +396,7 @@
   {
     "module": "PyAx",
     "class": "AcDimCenterType",
-    "line": 911,
+    "line": 912,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -405,7 +405,7 @@
   {
     "module": "PyAx",
     "class": "AcDimFit",
-    "line": 916,
+    "line": 917,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -414,7 +414,7 @@
   {
     "module": "PyAx",
     "class": "AcDimFractionType",
-    "line": 922,
+    "line": 923,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -423,7 +423,7 @@
   {
     "module": "PyAx",
     "class": "AcDimHorizontalJustification",
-    "line": 927,
+    "line": 928,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -432,7 +432,7 @@
   {
     "module": "PyAx",
     "class": "AcDimLUnits",
-    "line": 934,
+    "line": 935,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -441,7 +441,7 @@
   {
     "module": "PyAx",
     "class": "AcDimPrecision",
-    "line": 942,
+    "line": 943,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -450,7 +450,7 @@
   {
     "module": "PyAx",
     "class": "AcDimTextMovement",
-    "line": 953,
+    "line": 954,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -459,7 +459,7 @@
   {
     "module": "PyAx",
     "class": "AcDimToleranceJustify",
-    "line": 958,
+    "line": 959,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -468,7 +468,7 @@
   {
     "module": "PyAx",
     "class": "AcDimToleranceMethod",
-    "line": 963,
+    "line": 964,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -477,7 +477,7 @@
   {
     "module": "PyAx",
     "class": "AcDimUnits",
-    "line": 970,
+    "line": 971,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -486,7 +486,7 @@
   {
     "module": "PyAx",
     "class": "AcDimVerticalJustification",
-    "line": 980,
+    "line": 981,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -495,7 +495,7 @@
   {
     "module": "PyAx",
     "class": "AcDrawLeaderOrderType",
-    "line": 987,
+    "line": 988,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -504,7 +504,7 @@
   {
     "module": "PyAx",
     "class": "AcDrawMLeaderOrderType",
-    "line": 991,
+    "line": 992,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -513,7 +513,7 @@
   {
     "module": "PyAx",
     "class": "AcDrawingAreaSCMCommand",
-    "line": 995,
+    "line": 996,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -522,7 +522,7 @@
   {
     "module": "PyAx",
     "class": "AcDrawingAreaSCMDefault",
-    "line": 1000,
+    "line": 1001,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -531,7 +531,7 @@
   {
     "module": "PyAx",
     "class": "AcDrawingAreaSCMEdit",
-    "line": 1004,
+    "line": 1005,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -540,7 +540,7 @@
   {
     "module": "PyAx",
     "class": "AcDrawingDirection",
-    "line": 1008,
+    "line": 1009,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -549,7 +549,7 @@
   {
     "module": "PyAx",
     "class": "AcDynamicBlockReferencePropertyUnitsType",
-    "line": 1015,
+    "line": 1016,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -558,7 +558,7 @@
   {
     "module": "PyAx",
     "class": "AcEntityName",
-    "line": 1021,
+    "line": 1022,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -567,7 +567,7 @@
   {
     "module": "PyAx",
     "class": "AcExtendOption",
-    "line": 1070,
+    "line": 1072,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -576,7 +576,7 @@
   {
     "module": "PyAx",
     "class": "AcFormatOption",
-    "line": 1076,
+    "line": 1078,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -585,7 +585,7 @@
   {
     "module": "PyAx",
     "class": "AcGridLineStyle",
-    "line": 1083,
+    "line": 1085,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -594,7 +594,7 @@
   {
     "module": "PyAx",
     "class": "AcGridLineType",
-    "line": 1087,
+    "line": 1089,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -603,7 +603,7 @@
   {
     "module": "PyAx",
     "class": "AcHatchObjectType",
-    "line": 1096,
+    "line": 1098,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -612,7 +612,7 @@
   {
     "module": "PyAx",
     "class": "AcHatchStyle",
-    "line": 1100,
+    "line": 1102,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -621,7 +621,7 @@
   {
     "module": "PyAx",
     "class": "AcHorizontalAlignment",
-    "line": 1105,
+    "line": 1107,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -630,7 +630,7 @@
   {
     "module": "PyAx",
     "class": "AcISOPenWidth",
-    "line": 1113,
+    "line": 1115,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -639,7 +639,7 @@
   {
     "module": "PyAx",
     "class": "AcInsertUnits",
-    "line": 1125,
+    "line": 1127,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -648,7 +648,7 @@
   {
     "module": "PyAx",
     "class": "AcKeyboardAccelerator",
-    "line": 1152,
+    "line": 1154,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -657,7 +657,7 @@
   {
     "module": "PyAx",
     "class": "AcKeyboardPriority",
-    "line": 1155,
+    "line": 1157,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -666,7 +666,7 @@
   {
     "module": "PyAx",
     "class": "AcLeaderType",
-    "line": 1160,
+    "line": 1162,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -675,7 +675,7 @@
   {
     "module": "PyAx",
     "class": "AcLineSpacingStyle",
-    "line": 1166,
+    "line": 1168,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -684,7 +684,7 @@
   {
     "module": "PyAx",
     "class": "AcLineWeight",
-    "line": 1170,
+    "line": 1172,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -693,7 +693,7 @@
   {
     "module": "PyAx",
     "class": "AcLoopType",
-    "line": 1199,
+    "line": 1201,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -702,7 +702,7 @@
   {
     "module": "PyAx",
     "class": "AcMLeaderContentType",
-    "line": 1206,
+    "line": 1208,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -711,7 +711,7 @@
   {
     "module": "PyAx",
     "class": "AcMLeaderType",
-    "line": 1211,
+    "line": 1213,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -720,7 +720,7 @@
   {
     "module": "PyAx",
     "class": "AcMLineJustification",
-    "line": 1216,
+    "line": 1218,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -729,7 +729,7 @@
   {
     "module": "PyAx",
     "class": "AcMenuFileType",
-    "line": 1221,
+    "line": 1223,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -738,7 +738,7 @@
   {
     "module": "PyAx",
     "class": "AcMenuGroupType",
-    "line": 1225,
+    "line": 1227,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -747,7 +747,7 @@
   {
     "module": "PyAx",
     "class": "AcMenuItemType",
-    "line": 1229,
+    "line": 1231,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -756,7 +756,7 @@
   {
     "module": "PyAx",
     "class": "AcMergeCellStyleOption",
-    "line": 1234,
+    "line": 1236,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -765,7 +765,7 @@
   {
     "module": "PyAx",
     "class": "AcOleQuality",
-    "line": 1241,
+    "line": 1243,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -774,7 +774,7 @@
   {
     "module": "PyAx",
     "class": "AcParseOption",
-    "line": 1248,
+    "line": 1250,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -783,7 +783,7 @@
   {
     "module": "PyAx",
     "class": "AcPatternType",
-    "line": 1253,
+    "line": 1255,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -792,7 +792,7 @@
   {
     "module": "PyAx",
     "class": "AcPlotPaperUnits",
-    "line": 1258,
+    "line": 1260,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -801,7 +801,7 @@
   {
     "module": "PyAx",
     "class": "AcPlotRotation",
-    "line": 1263,
+    "line": 1265,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -810,7 +810,7 @@
   {
     "module": "PyAx",
     "class": "AcPlotScale",
-    "line": 1269,
+    "line": 1271,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -819,7 +819,7 @@
   {
     "module": "PyAx",
     "class": "AcPlotType",
-    "line": 1304,
+    "line": 1306,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -828,7 +828,7 @@
   {
     "module": "PyAx",
     "class": "AcPolylineType",
-    "line": 1312,
+    "line": 1314,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -837,7 +837,7 @@
   {
     "module": "PyAx",
     "class": "AcPolymeshType",
-    "line": 1318,
+    "line": 1320,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -846,7 +846,7 @@
   {
     "module": "PyAx",
     "class": "AcPredefBlockType",
-    "line": 1324,
+    "line": 1326,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -855,7 +855,7 @@
   {
     "module": "PyAx",
     "class": "AcPreviewMode",
-    "line": 1333,
+    "line": 1335,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -864,7 +864,7 @@
   {
     "module": "PyAx",
     "class": "AcPrinterSpoolAlert",
-    "line": 1337,
+    "line": 1339,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -873,7 +873,7 @@
   {
     "module": "PyAx",
     "class": "AcProxyImage",
-    "line": 1343,
+    "line": 1345,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -882,7 +882,7 @@
   {
     "module": "PyAx",
     "class": "AcRegenType",
-    "line": 1348,
+    "line": 1350,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -891,7 +891,7 @@
   {
     "module": "PyAx",
     "class": "AcRotationAngle",
-    "line": 1352,
+    "line": 1354,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -900,7 +900,7 @@
   {
     "module": "PyAx",
     "class": "AcRowType",
-    "line": 1358,
+    "line": 1360,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -909,7 +909,7 @@
   {
     "module": "PyAx",
     "class": "AcSaveAsType",
-    "line": 1364,
+    "line": 1366,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -918,7 +918,7 @@
   {
     "module": "PyAx",
     "class": "AcSectionGeneration",
-    "line": 1397,
+    "line": 1399,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -927,7 +927,7 @@
   {
     "module": "PyAx",
     "class": "AcSectionState",
-    "line": 1404,
+    "line": 1406,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -936,7 +936,7 @@
   {
     "module": "PyAx",
     "class": "AcSectionSubItem",
-    "line": 1409,
+    "line": 1411,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -945,7 +945,7 @@
   {
     "module": "PyAx",
     "class": "AcSectionType",
-    "line": 1420,
+    "line": 1422,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -954,7 +954,7 @@
   {
     "module": "PyAx",
     "class": "AcSegmentAngleType",
-    "line": 1425,
+    "line": 1427,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -963,7 +963,7 @@
   {
     "module": "PyAx",
     "class": "AcSelect",
-    "line": 1434,
+    "line": 1436,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -972,7 +972,7 @@
   {
     "module": "PyAx",
     "class": "AcSelectType",
-    "line": 1443,
+    "line": 1445,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -981,7 +981,7 @@
   {
     "module": "PyAx",
     "class": "AcSplineFrameType",
-    "line": 1447,
+    "line": 1449,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -990,7 +990,7 @@
   {
     "module": "PyAx",
     "class": "AcSplineKnotParameterizationType",
-    "line": 1451,
+    "line": 1453,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -999,7 +999,7 @@
   {
     "module": "PyAx",
     "class": "AcSplineMethodType",
-    "line": 1457,
+    "line": 1459,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1008,7 +1008,7 @@
   {
     "module": "PyAx",
     "class": "AcTableDirection",
-    "line": 1461,
+    "line": 1463,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1017,7 +1017,7 @@
   {
     "module": "PyAx",
     "class": "AcTableFlowDirection",
-    "line": 1465,
+    "line": 1467,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1026,7 +1026,7 @@
   {
     "module": "PyAx",
     "class": "AcTextAlignmentType",
-    "line": 1470,
+    "line": 1472,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1035,7 +1035,7 @@
   {
     "module": "PyAx",
     "class": "AcTextAngleType",
-    "line": 1475,
+    "line": 1477,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1044,7 +1044,7 @@
   {
     "module": "PyAx",
     "class": "AcTextAttachmentDirection",
-    "line": 1480,
+    "line": 1482,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1053,7 +1053,7 @@
   {
     "module": "PyAx",
     "class": "AcTextAttachmentType",
-    "line": 1484,
+    "line": 1486,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1062,7 +1062,7 @@
   {
     "module": "PyAx",
     "class": "AcTextFontStyle",
-    "line": 1495,
+    "line": 1497,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1071,7 +1071,7 @@
   {
     "module": "PyAx",
     "class": "AcToolbarDockStatus",
-    "line": 1501,
+    "line": 1503,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1080,7 +1080,7 @@
   {
     "module": "PyAx",
     "class": "AcToolbarItemType",
-    "line": 1508,
+    "line": 1510,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1089,7 +1089,7 @@
   {
     "module": "PyAx",
     "class": "AcUnits",
-    "line": 1514,
+    "line": 1516,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1098,7 +1098,7 @@
   {
     "module": "PyAx",
     "class": "AcValueDataType",
-    "line": 1522,
+    "line": 1524,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1107,7 +1107,7 @@
   {
     "module": "PyAx",
     "class": "AcValueUnitType",
-    "line": 1535,
+    "line": 1537,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1116,7 +1116,7 @@
   {
     "module": "PyAx",
     "class": "AcVerticalAlignment",
-    "line": 1542,
+    "line": 1544,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1125,7 +1125,7 @@
   {
     "module": "PyAx",
     "class": "AcVerticalTextAttachmentType",
-    "line": 1548,
+    "line": 1550,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1134,7 +1134,7 @@
   {
     "module": "PyAx",
     "class": "AcViewportScale",
-    "line": 1552,
+    "line": 1554,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1143,7 +1143,7 @@
   {
     "module": "PyAx",
     "class": "AcViewportSplitType",
-    "line": 1589,
+    "line": 1591,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1152,7 +1152,7 @@
   {
     "module": "PyAx",
     "class": "AcWindowState",
-    "line": 1600,
+    "line": 1602,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1161,7 +1161,7 @@
   {
     "module": "PyAx",
     "class": "AcXRefDemandLoad",
-    "line": 1605,
+    "line": 1607,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1170,7 +1170,7 @@
   {
     "module": "PyAx",
     "class": "AcZoomScaleType",
-    "line": 1610,
+    "line": 1612,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -1179,7 +1179,7 @@
   {
     "module": "PyAx",
     "class": "Acad3DFace",
-    "line": 1615,
+    "line": 1617,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1188,7 +1188,7 @@
   {
     "module": "PyAx",
     "class": "Acad3DPolyline",
-    "line": 1635,
+    "line": 1637,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1197,7 +1197,7 @@
   {
     "module": "PyAx",
     "class": "Acad3DSolid",
-    "line": 1658,
+    "line": 1660,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1206,21 +1206,21 @@
   {
     "module": "PyAx",
     "class": "AcadAcCmColor",
-    "line": 1694,
+    "line": 1696,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadApplication",
-    "line": 1726,
+    "line": 1728,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadArc",
-    "line": 1774,
+    "line": 1776,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1229,7 +1229,7 @@
   {
     "module": "PyAx",
     "class": "AcadAttribute",
-    "line": 1804,
+    "line": 1806,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1238,7 +1238,7 @@
   {
     "module": "PyAx",
     "class": "AcadAttributeReference",
-    "line": 1875,
+    "line": 1877,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1247,7 +1247,7 @@
   {
     "module": "PyAx",
     "class": "AcadBlock",
-    "line": 1935,
+    "line": 1937,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1256,7 +1256,7 @@
   {
     "module": "PyAx",
     "class": "AcadBlockReference",
-    "line": 2187,
+    "line": 2191,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1265,7 +1265,7 @@
   {
     "module": "PyAx",
     "class": "AcadBlocks",
-    "line": 2231,
+    "line": 2235,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1274,7 +1274,7 @@
   {
     "module": "PyAx",
     "class": "AcadCircle",
-    "line": 2251,
+    "line": 2255,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1283,21 +1283,21 @@
   {
     "module": "PyAx",
     "class": "AcadDatabase",
-    "line": 2278,
+    "line": 2282,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadDatabasePreferences",
-    "line": 2319,
+    "line": 2323,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadDictionaries",
-    "line": 2367,
+    "line": 2371,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1306,7 +1306,7 @@
   {
     "module": "PyAx",
     "class": "AcadDictionary",
-    "line": 2385,
+    "line": 2389,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1315,7 +1315,7 @@
   {
     "module": "PyAx",
     "class": "AcadDim3PointAngular",
-    "line": 2409,
+    "line": 2413,
     "bases": [
       "PyAx.AcadDimension"
     ],
@@ -1324,7 +1324,7 @@
   {
     "module": "PyAx",
     "class": "AcadDimAligned",
-    "line": 2500,
+    "line": 2504,
     "bases": [
       "PyAx.AcadDimension"
     ],
@@ -1333,7 +1333,7 @@
   {
     "module": "PyAx",
     "class": "AcadDimAngular",
-    "line": 2639,
+    "line": 2643,
     "bases": [
       "PyAx.AcadDimension"
     ],
@@ -1342,7 +1342,7 @@
   {
     "module": "PyAx",
     "class": "AcadDimArcLength",
-    "line": 2732,
+    "line": 2736,
     "bases": [
       "PyAx.AcadDimension"
     ],
@@ -1351,7 +1351,7 @@
   {
     "module": "PyAx",
     "class": "AcadDimDiametric",
-    "line": 2883,
+    "line": 2887,
     "bases": [
       "PyAx.AcadDimension"
     ],
@@ -1360,7 +1360,7 @@
   {
     "module": "PyAx",
     "class": "AcadDimOrdinate",
-    "line": 2991,
+    "line": 2995,
     "bases": [
       "PyAx.AcadDimension"
     ],
@@ -1369,7 +1369,7 @@
   {
     "module": "PyAx",
     "class": "AcadDimRadial",
-    "line": 3074,
+    "line": 3078,
     "bases": [
       "PyAx.AcadDimension"
     ],
@@ -1378,7 +1378,7 @@
   {
     "module": "PyAx",
     "class": "AcadDimRadialLarge",
-    "line": 3184,
+    "line": 3188,
     "bases": [
       "PyAx.AcadDimension"
     ],
@@ -1387,7 +1387,7 @@
   {
     "module": "PyAx",
     "class": "AcadDimRotated",
-    "line": 3285,
+    "line": 3289,
     "bases": [
       "PyAx.AcadDimension"
     ],
@@ -1396,7 +1396,7 @@
   {
     "module": "PyAx",
     "class": "AcadDimStyle",
-    "line": 3426,
+    "line": 3430,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1405,7 +1405,7 @@
   {
     "module": "PyAx",
     "class": "AcadDimStyles",
-    "line": 3441,
+    "line": 3445,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1414,7 +1414,7 @@
   {
     "module": "PyAx",
     "class": "AcadDimension",
-    "line": 3459,
+    "line": 3463,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1423,7 +1423,7 @@
   {
     "module": "PyAx",
     "class": "AcadDocument",
-    "line": 3531,
+    "line": 3535,
     "bases": [
       "PyAx.AcadDatabase"
     ],
@@ -1432,21 +1432,21 @@
   {
     "module": "PyAx",
     "class": "AcadDocuments",
-    "line": 3616,
+    "line": 3620,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadDynamicBlockReferenceProperty",
-    "line": 3632,
+    "line": 3636,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadEllipse",
-    "line": 3650,
+    "line": 3654,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1455,7 +1455,7 @@
   {
     "module": "PyAx",
     "class": "AcadEntity",
-    "line": 3687,
+    "line": 3691,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1464,7 +1464,7 @@
   {
     "module": "PyAx",
     "class": "AcadExternalReference",
-    "line": 3753,
+    "line": 3757,
     "bases": [
       "PyAx.AcadBlockReference"
     ],
@@ -1473,7 +1473,7 @@
   {
     "module": "PyAx",
     "class": "AcadGroup",
-    "line": 3768,
+    "line": 3772,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1482,7 +1482,7 @@
   {
     "module": "PyAx",
     "class": "AcadGroups",
-    "line": 3800,
+    "line": 3804,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1491,7 +1491,7 @@
   {
     "module": "PyAx",
     "class": "AcadHatch",
-    "line": 3818,
+    "line": 3822,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1500,28 +1500,28 @@
   {
     "module": "PyAx",
     "class": "AcadHyperlink",
-    "line": 3876,
+    "line": 3880,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadHyperlinks",
-    "line": 3893,
+    "line": 3897,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadIdPair",
-    "line": 3907,
+    "line": 3911,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadLWPolyline",
-    "line": 3922,
+    "line": 3926,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1530,7 +1530,7 @@
   {
     "module": "PyAx",
     "class": "AcadLayer",
-    "line": 3959,
+    "line": 3963,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1539,7 +1539,7 @@
   {
     "module": "PyAx",
     "class": "AcadLayers",
-    "line": 3998,
+    "line": 4002,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1548,7 +1548,7 @@
   {
     "module": "PyAx",
     "class": "AcadLayout",
-    "line": 4016,
+    "line": 4020,
     "bases": [
       "PyAx.AcadPlotConfiguration"
     ],
@@ -1557,7 +1557,7 @@
   {
     "module": "PyAx",
     "class": "AcadLayouts",
-    "line": 4031,
+    "line": 4035,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1566,7 +1566,7 @@
   {
     "module": "PyAx",
     "class": "AcadLeader",
-    "line": 4049,
+    "line": 4053,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1575,7 +1575,7 @@
   {
     "module": "PyAx",
     "class": "AcadLine",
-    "line": 4089,
+    "line": 4093,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1584,7 +1584,7 @@
   {
     "module": "PyAx",
     "class": "AcadLineType",
-    "line": 4113,
+    "line": 4117,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1593,7 +1593,7 @@
   {
     "module": "PyAx",
     "class": "AcadLineTypes",
-    "line": 4129,
+    "line": 4133,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1602,7 +1602,7 @@
   {
     "module": "PyAx",
     "class": "AcadMInsertBlock",
-    "line": 4147,
+    "line": 4151,
     "bases": [
       "PyAx.AcadBlockReference"
     ],
@@ -1611,7 +1611,7 @@
   {
     "module": "PyAx",
     "class": "AcadMLeader",
-    "line": 4167,
+    "line": 4171,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1620,7 +1620,7 @@
   {
     "module": "PyAx",
     "class": "AcadMLeaderStyle",
-    "line": 4264,
+    "line": 4268,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1629,7 +1629,7 @@
   {
     "module": "PyAx",
     "class": "AcadMLine",
-    "line": 4365,
+    "line": 4369,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1638,7 +1638,7 @@
   {
     "module": "PyAx",
     "class": "AcadMText",
-    "line": 4384,
+    "line": 4388,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1647,7 +1647,7 @@
   {
     "module": "PyAx",
     "class": "AcadMaterial",
-    "line": 4424,
+    "line": 4428,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1656,7 +1656,7 @@
   {
     "module": "PyAx",
     "class": "AcadMaterials",
-    "line": 4440,
+    "line": 4444,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1665,35 +1665,35 @@
   {
     "module": "PyAx",
     "class": "AcadMenuBar",
-    "line": 4458,
+    "line": 4462,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadMenuGroup",
-    "line": 4471,
+    "line": 4475,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadMenuGroups",
-    "line": 4490,
+    "line": 4494,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadObject",
-    "line": 4504,
+    "line": 4508,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPViewport",
-    "line": 4531,
+    "line": 4535,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1702,14 +1702,14 @@
   {
     "module": "PyAx",
     "class": "AcadPlot",
-    "line": 4606,
+    "line": 4610,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPlotConfiguration",
-    "line": 4629,
+    "line": 4633,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1718,7 +1718,7 @@
   {
     "module": "PyAx",
     "class": "AcadPlotConfigurations",
-    "line": 4692,
+    "line": 4696,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1727,7 +1727,7 @@
   {
     "module": "PyAx",
     "class": "AcadPoint",
-    "line": 4710,
+    "line": 4714,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1736,7 +1736,7 @@
   {
     "module": "PyAx",
     "class": "AcadPolyfaceMesh",
-    "line": 4728,
+    "line": 4732,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1745,7 +1745,7 @@
   {
     "module": "PyAx",
     "class": "AcadPolygonMesh",
-    "line": 4747,
+    "line": 4751,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1754,7 +1754,7 @@
   {
     "module": "PyAx",
     "class": "AcadPolyline",
-    "line": 4777,
+    "line": 4781,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1763,98 +1763,98 @@
   {
     "module": "PyAx",
     "class": "AcadPopupMenu",
-    "line": 4813,
+    "line": 4817,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPopupMenuItem",
-    "line": 4838,
+    "line": 4842,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPopupMenus",
-    "line": 4868,
+    "line": 4872,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPreferences",
-    "line": 4885,
+    "line": 4889,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPreferencesDisplay",
-    "line": 4904,
+    "line": 4908,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPreferencesDrafting",
-    "line": 4966,
+    "line": 4970,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPreferencesFiles",
-    "line": 4998,
+    "line": 5002,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPreferencesOpenSave",
-    "line": 5080,
+    "line": 5084,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPreferencesOutput",
-    "line": 5117,
+    "line": 5121,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPreferencesProfiles",
-    "line": 5153,
+    "line": 5157,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPreferencesSelection",
-    "line": 5172,
+    "line": 5176,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPreferencesSystem",
-    "line": 5204,
+    "line": 5208,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadPreferencesUser",
-    "line": 5230,
+    "line": 5234,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadRasterImage",
-    "line": 5262,
+    "line": 5266,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1863,7 +1863,7 @@
   {
     "module": "PyAx",
     "class": "AcadRay",
-    "line": 5305,
+    "line": 5309,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1872,7 +1872,7 @@
   {
     "module": "PyAx",
     "class": "AcadRegion",
-    "line": 5323,
+    "line": 5327,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1881,7 +1881,7 @@
   {
     "module": "PyAx",
     "class": "AcadRegisteredApplication",
-    "line": 5345,
+    "line": 5349,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1890,7 +1890,7 @@
   {
     "module": "PyAx",
     "class": "AcadRegisteredApplications",
-    "line": 5359,
+    "line": 5363,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1899,7 +1899,7 @@
   {
     "module": "PyAx",
     "class": "AcadSection",
-    "line": 5377,
+    "line": 5381,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1908,7 +1908,7 @@
   {
     "module": "PyAx",
     "class": "AcadSectionManager",
-    "line": 5421,
+    "line": 5425,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1917,7 +1917,7 @@
   {
     "module": "PyAx",
     "class": "AcadSectionSettings",
-    "line": 5437,
+    "line": 5441,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1926,35 +1926,35 @@
   {
     "module": "PyAx",
     "class": "AcadSectionTypeSettings",
-    "line": 5452,
+    "line": 5456,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadSecurityParams",
-    "line": 5560,
+    "line": 5564,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadSelectionSet",
-    "line": 5570,
+    "line": 5574,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadSelectionSets",
-    "line": 5613,
+    "line": 5617,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadShape",
-    "line": 5627,
+    "line": 5631,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1963,7 +1963,7 @@
   {
     "module": "PyAx",
     "class": "AcadSolid",
-    "line": 5655,
+    "line": 5659,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1972,7 +1972,7 @@
   {
     "module": "PyAx",
     "class": "AcadSortentsTable",
-    "line": 5673,
+    "line": 5677,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -1981,7 +1981,7 @@
   {
     "module": "PyAx",
     "class": "AcadSpline",
-    "line": 5698,
+    "line": 5702,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -1990,21 +1990,21 @@
   {
     "module": "PyAx",
     "class": "AcadState",
-    "line": 5755,
+    "line": 5759,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadSummaryInfo",
-    "line": 5766,
+    "line": 5770,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadTable",
-    "line": 5801,
+    "line": 5805,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -2013,7 +2013,7 @@
   {
     "module": "PyAx",
     "class": "AcadTableStyle",
-    "line": 6101,
+    "line": 6105,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -2022,7 +2022,7 @@
   {
     "module": "PyAx",
     "class": "AcadText",
-    "line": 6202,
+    "line": 6206,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -2031,7 +2031,7 @@
   {
     "module": "PyAx",
     "class": "AcadTextStyle",
-    "line": 6247,
+    "line": 6251,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -2040,7 +2040,7 @@
   {
     "module": "PyAx",
     "class": "AcadTextStyles",
-    "line": 6278,
+    "line": 6282,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -2049,7 +2049,7 @@
   {
     "module": "PyAx",
     "class": "AcadTolerance",
-    "line": 6296,
+    "line": 6300,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -2058,28 +2058,28 @@
   {
     "module": "PyAx",
     "class": "AcadToolbar",
-    "line": 6328,
+    "line": 6332,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadToolbarItem",
-    "line": 6365,
+    "line": 6369,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadToolbars",
-    "line": 6392,
+    "line": 6396,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadTrace",
-    "line": 6409,
+    "line": 6413,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -2088,7 +2088,7 @@
   {
     "module": "PyAx",
     "class": "AcadUCS",
-    "line": 6427,
+    "line": 6431,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -2097,7 +2097,7 @@
   {
     "module": "PyAx",
     "class": "AcadUCSs",
-    "line": 6448,
+    "line": 6452,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -2106,14 +2106,14 @@
   {
     "module": "PyAx",
     "class": "AcadUtility",
-    "line": 6468,
+    "line": 6472,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyAx",
     "class": "AcadView",
-    "line": 6521,
+    "line": 6525,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -2122,7 +2122,7 @@
   {
     "module": "PyAx",
     "class": "AcadViewport",
-    "line": 6553,
+    "line": 6557,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -2131,7 +2131,7 @@
   {
     "module": "PyAx",
     "class": "AcadViewports",
-    "line": 6601,
+    "line": 6605,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -2140,7 +2140,7 @@
   {
     "module": "PyAx",
     "class": "AcadViews",
-    "line": 6619,
+    "line": 6623,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -2149,7 +2149,7 @@
   {
     "module": "PyAx",
     "class": "AcadXRecord",
-    "line": 6637,
+    "line": 6641,
     "bases": [
       "PyAx.AcadObject"
     ],
@@ -2158,7 +2158,7 @@
   {
     "module": "PyAx",
     "class": "AcadXline",
-    "line": 6655,
+    "line": 6659,
     "bases": [
       "PyAx.AcadEntity"
     ],
@@ -2167,7 +2167,7 @@
   {
     "module": "PyAx",
     "class": "ModelSpace",
-    "line": 6674,
+    "line": 6678,
     "bases": [
       "PyAx.AcadBlock"
     ],
@@ -2176,7 +2176,7 @@
   {
     "module": "PyAx",
     "class": "PaperSpace",
-    "line": 6686,
+    "line": 6690,
     "bases": [
       "PyAx.AcadBlock"
     ],
@@ -4479,7 +4479,7 @@
   {
     "module": "PyDb",
     "class": "ACIcolorMethod",
-    "line": 1908,
+    "line": 1917,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4488,7 +4488,7 @@
   {
     "module": "PyDb",
     "class": "AbstractViewTable",
-    "line": 1919,
+    "line": 1928,
     "bases": [
       "PyDb.SymbolTable"
     ],
@@ -4497,7 +4497,7 @@
   {
     "module": "PyDb",
     "class": "AbstractViewTableRecord",
-    "line": 1953,
+    "line": 1962,
     "bases": [
       "PyDb.SymbolTableRecord"
     ],
@@ -4506,7 +4506,7 @@
   {
     "module": "PyDb",
     "class": "AcCmDialogTabs",
-    "line": 2341,
+    "line": 2350,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4515,7 +4515,7 @@
   {
     "module": "PyDb",
     "class": "AcGeoMapResolution",
-    "line": 2346,
+    "line": 2355,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4524,7 +4524,7 @@
   {
     "module": "PyDb",
     "class": "AcGeoMapType",
-    "line": 2352,
+    "line": 2361,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4533,7 +4533,7 @@
   {
     "module": "PyDb",
     "class": "AcValue",
-    "line": 2366,
+    "line": 2375,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -4542,14 +4542,14 @@
   {
     "module": "PyDb",
     "class": "AdsName",
-    "line": 2421,
+    "line": 2430,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "AdskBoolean",
-    "line": 2427,
+    "line": 2436,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4558,7 +4558,7 @@
   {
     "module": "PyDb",
     "class": "AlignedDimension",
-    "line": 2431,
+    "line": 2440,
     "bases": [
       "PyDb.Dimension"
     ],
@@ -4567,7 +4567,7 @@
   {
     "module": "PyDb",
     "class": "AnnoType",
-    "line": 2623,
+    "line": 2632,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4576,7 +4576,7 @@
   {
     "module": "PyDb",
     "class": "AnnotationScale",
-    "line": 2629,
+    "line": 2638,
     "bases": [
       "PyDb.ObjectContext"
     ],
@@ -4585,7 +4585,7 @@
   {
     "module": "PyDb",
     "class": "AnnotativeStates",
-    "line": 2655,
+    "line": 2664,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4594,7 +4594,7 @@
   {
     "module": "PyDb",
     "class": "Arc",
-    "line": 2660,
+    "line": 2669,
     "bases": [
       "PyDb.Curve"
     ],
@@ -4603,7 +4603,7 @@
   {
     "module": "PyDb",
     "class": "ArcDimension",
-    "line": 2826,
+    "line": 2835,
     "bases": [
       "PyDb.Dimension"
     ],
@@ -4612,7 +4612,7 @@
   {
     "module": "PyDb",
     "class": "AssocAction",
-    "line": 3007,
+    "line": 3016,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -4621,7 +4621,7 @@
   {
     "module": "PyDb",
     "class": "AssocConstraintType",
-    "line": 3177,
+    "line": 3186,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4630,7 +4630,7 @@
   {
     "module": "PyDb",
     "class": "AssocDependency",
-    "line": 3189,
+    "line": 3198,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -4639,7 +4639,7 @@
   {
     "module": "PyDb",
     "class": "AssocDraggingState",
-    "line": 3266,
+    "line": 3275,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4648,24 +4648,6 @@
   {
     "module": "PyDb",
     "class": "AssocEvaluationMode",
-    "line": 3272,
-    "bases": [
-      "_BoostPythonEnum"
-    ],
-    "is_enum": true
-  },
-  {
-    "module": "PyDb",
-    "class": "AssocEvaluationPriority",
-    "line": 3276,
-    "bases": [
-      "_BoostPythonEnum"
-    ],
-    "is_enum": true
-  },
-  {
-    "module": "PyDb",
-    "class": "AssocFlags",
     "line": 3281,
     "bases": [
       "_BoostPythonEnum"
@@ -4674,8 +4656,26 @@
   },
   {
     "module": "PyDb",
+    "class": "AssocEvaluationPriority",
+    "line": 3285,
+    "bases": [
+      "_BoostPythonEnum"
+    ],
+    "is_enum": true
+  },
+  {
+    "module": "PyDb",
+    "class": "AssocFlags",
+    "line": 3290,
+    "bases": [
+      "_BoostPythonEnum"
+    ],
+    "is_enum": true
+  },
+  {
+    "module": "PyDb",
     "class": "AssocNetwork",
-    "line": 3287,
+    "line": 3296,
     "bases": [
       "PyDb.AssocAction"
     ],
@@ -4684,7 +4684,7 @@
   {
     "module": "PyDb",
     "class": "AssocPersSubentIdPE",
-    "line": 3347,
+    "line": 3356,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -4693,7 +4693,7 @@
   {
     "module": "PyDb",
     "class": "AssocStatus",
-    "line": 3421,
+    "line": 3430,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4702,7 +4702,7 @@
   {
     "module": "PyDb",
     "class": "AssocTransformationType",
-    "line": 3431,
+    "line": 3440,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4711,7 +4711,7 @@
   {
     "module": "PyDb",
     "class": "AssocValueDependency",
-    "line": 3437,
+    "line": 3446,
     "bases": [
       "PyDb.AssocDependency"
     ],
@@ -4720,7 +4720,7 @@
   {
     "module": "PyDb",
     "class": "AssocVariable",
-    "line": 3472,
+    "line": 3481,
     "bases": [
       "PyDb.AssocAction"
     ],
@@ -4729,7 +4729,7 @@
   {
     "module": "PyDb",
     "class": "AttributeDefinition",
-    "line": 3549,
+    "line": 3558,
     "bases": [
       "PyDb.Text"
     ],
@@ -4738,7 +4738,7 @@
   {
     "module": "PyDb",
     "class": "AttributeReference",
-    "line": 3752,
+    "line": 3761,
     "bases": [
       "PyDb.Text"
     ],
@@ -4747,14 +4747,14 @@
   {
     "module": "PyDb",
     "class": "AutoWorkingDatabase",
-    "line": 3912,
+    "line": 3921,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "BlockBegin",
-    "line": 3917,
+    "line": 3926,
     "bases": [
       "PyDb.Entity"
     ],
@@ -4763,7 +4763,7 @@
   {
     "module": "PyDb",
     "class": "BlockEnd",
-    "line": 3976,
+    "line": 3985,
     "bases": [
       "PyDb.Entity"
     ],
@@ -4772,7 +4772,7 @@
   {
     "module": "PyDb",
     "class": "BlockReference",
-    "line": 4031,
+    "line": 4040,
     "bases": [
       "PyDb.Entity"
     ],
@@ -4781,7 +4781,7 @@
   {
     "module": "PyDb",
     "class": "BlockScaling",
-    "line": 4387,
+    "line": 4396,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4790,7 +4790,7 @@
   {
     "module": "PyDb",
     "class": "BlockTable",
-    "line": 4391,
+    "line": 4400,
     "bases": [
       "PyDb.SymbolTable"
     ],
@@ -4799,7 +4799,7 @@
   {
     "module": "PyDb",
     "class": "BlockTableRecord",
-    "line": 4425,
+    "line": 4434,
     "bases": [
       "PyDb.SymbolTableRecord"
     ],
@@ -4808,14 +4808,14 @@
   {
     "module": "PyDb",
     "class": "BlockTableRecordIterator",
-    "line": 4808,
+    "line": 4817,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "BlockUserParameter",
-    "line": 4818,
+    "line": 4827,
     "bases": [
       "PyDb.EvalExpr"
     ],
@@ -4824,7 +4824,7 @@
   {
     "module": "PyDb",
     "class": "Body",
-    "line": 4848,
+    "line": 4857,
     "bases": [
       "PyDb.Entity"
     ],
@@ -4833,7 +4833,7 @@
   {
     "module": "PyDb",
     "class": "BoolOperType",
-    "line": 4891,
+    "line": 4900,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4842,14 +4842,14 @@
   {
     "module": "PyDb",
     "class": "Cell",
-    "line": 4896,
+    "line": 4905,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "CellAlignment",
-    "line": 4906,
+    "line": 4915,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4858,7 +4858,7 @@
   {
     "module": "PyDb",
     "class": "CellContentLayout",
-    "line": 4917,
+    "line": 4926,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4867,7 +4867,7 @@
   {
     "module": "PyDb",
     "class": "CellContentType",
-    "line": 4922,
+    "line": 4931,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4876,7 +4876,7 @@
   {
     "module": "PyDb",
     "class": "CellEdgeMask",
-    "line": 4928,
+    "line": 4937,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4885,7 +4885,7 @@
   {
     "module": "PyDb",
     "class": "CellMargin",
-    "line": 4934,
+    "line": 4943,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4894,7 +4894,7 @@
   {
     "module": "PyDb",
     "class": "CellOption",
-    "line": 4942,
+    "line": 4951,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4903,7 +4903,7 @@
   {
     "module": "PyDb",
     "class": "CellProperty",
-    "line": 4946,
+    "line": 4955,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4912,14 +4912,14 @@
   {
     "module": "PyDb",
     "class": "CellRange",
-    "line": 4972,
+    "line": 4981,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "CellState",
-    "line": 4988,
+    "line": 4997,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4928,7 +4928,7 @@
   {
     "module": "PyDb",
     "class": "CellType",
-    "line": 4999,
+    "line": 5008,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4937,7 +4937,7 @@
   {
     "module": "PyDb",
     "class": "CenterMarkType",
-    "line": 5005,
+    "line": 5014,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4946,7 +4946,7 @@
   {
     "module": "PyDb",
     "class": "Circle",
-    "line": 5010,
+    "line": 5019,
     "bases": [
       "PyDb.Curve"
     ],
@@ -4955,7 +4955,7 @@
   {
     "module": "PyDb",
     "class": "ClipBoundaryType",
-    "line": 5124,
+    "line": 5133,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4964,7 +4964,7 @@
   {
     "module": "PyDb",
     "class": "CollisionType",
-    "line": 5129,
+    "line": 5138,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4973,14 +4973,14 @@
   {
     "module": "PyDb",
     "class": "Color",
-    "line": 5133,
+    "line": 5142,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "ColorMethod",
-    "line": 5195,
+    "line": 5204,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4989,7 +4989,7 @@
   {
     "module": "PyDb",
     "class": "ConvertFieldToTextOption",
-    "line": 5206,
+    "line": 5215,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -4998,14 +4998,14 @@
   {
     "module": "PyDb",
     "class": "Core",
-    "line": 5212,
+    "line": 5221,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "Curve",
-    "line": 6253,
+    "line": 6262,
     "bases": [
       "PyDb.Entity"
     ],
@@ -5013,8 +5013,44 @@
   },
   {
     "module": "PyDb",
+    "class": "DataLink",
+    "line": 6758,
+    "bases": [
+      "PyDb.DbObject"
+    ],
+    "is_enum": false
+  },
+  {
+    "module": "PyDb",
+    "class": "DataLinkGetSourceContext",
+    "line": 6802,
+    "bases": [
+      "_BoostPythonEnum"
+    ],
+    "is_enum": true
+  },
+  {
+    "module": "PyDb",
+    "class": "DataLinkManager",
+    "line": 6810,
+    "bases": [
+      "PyRx.RxObject"
+    ],
+    "is_enum": false
+  },
+  {
+    "module": "PyDb",
+    "class": "DataLinkOption",
+    "line": 6832,
+    "bases": [
+      "_BoostPythonEnum"
+    ],
+    "is_enum": true
+  },
+  {
+    "module": "PyDb",
     "class": "Database",
-    "line": 6749,
+    "line": 6837,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -5023,7 +5059,7 @@
   {
     "module": "PyDb",
     "class": "DatabaseOpenMode",
-    "line": 9747,
+    "line": 9837,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5032,7 +5068,7 @@
   {
     "module": "PyDb",
     "class": "DatabaseReactor",
-    "line": 9753,
+    "line": 9843,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -5041,7 +5077,7 @@
   {
     "module": "PyDb",
     "class": "DatabaseSummaryInfo",
-    "line": 9848,
+    "line": 9938,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -5050,21 +5086,21 @@
   {
     "module": "PyDb",
     "class": "DatabaseSummaryInfoIterator",
-    "line": 9908,
+    "line": 9998,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "Date",
-    "line": 9918,
+    "line": 10008,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "DbObject",
-    "line": 10096,
+    "line": 10186,
     "bases": [
       "PyGi.Drawable"
     ],
@@ -5073,14 +5109,14 @@
   {
     "module": "PyDb",
     "class": "DbObjectCloseScope",
-    "line": 10633,
+    "line": 10723,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "DbObjectOverrule",
-    "line": 10645,
+    "line": 10735,
     "bases": [
       "PyRx.Overrule"
     ],
@@ -5089,7 +5125,7 @@
   {
     "module": "PyDb",
     "class": "DbObjectReactor",
-    "line": 10708,
+    "line": 10798,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -5098,7 +5134,7 @@
   {
     "module": "PyDb",
     "class": "DeepCloneType",
-    "line": 10736,
+    "line": 10826,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5107,7 +5143,7 @@
   {
     "module": "PyDb",
     "class": "DetailSymbol",
-    "line": 10749,
+    "line": 10839,
     "bases": [
       "PyDb.ViewSymbol"
     ],
@@ -5116,7 +5152,7 @@
   {
     "module": "PyDb",
     "class": "DetailSymbolBoundaryType",
-    "line": 10796,
+    "line": 10886,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5125,7 +5161,7 @@
   {
     "module": "PyDb",
     "class": "DetailSymbolOverriddenProperty",
-    "line": 10801,
+    "line": 10891,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5134,7 +5170,7 @@
   {
     "module": "PyDb",
     "class": "DiametricDimension",
-    "line": 10805,
+    "line": 10895,
     "bases": [
       "PyDb.Dimension"
     ],
@@ -5143,14 +5179,14 @@
   {
     "module": "PyDb",
     "class": "DictUtil",
-    "line": 10980,
+    "line": 11070,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "Dictionary",
-    "line": 11040,
+    "line": 11130,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -5159,14 +5195,14 @@
   {
     "module": "PyDb",
     "class": "DictionaryIterator",
-    "line": 11238,
+    "line": 11328,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "DictionaryWithDefault",
-    "line": 11248,
+    "line": 11338,
     "bases": [
       "PyDb.Dictionary"
     ],
@@ -5175,7 +5211,7 @@
   {
     "module": "PyDb",
     "class": "DimArrowFlags",
-    "line": 11350,
+    "line": 11440,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5184,7 +5220,7 @@
   {
     "module": "PyDb",
     "class": "DimAssoc",
-    "line": 11354,
+    "line": 11444,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -5193,7 +5229,7 @@
   {
     "module": "PyDb",
     "class": "DimAssocPointType",
-    "line": 11600,
+    "line": 11690,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5202,7 +5238,7 @@
   {
     "module": "PyDb",
     "class": "DimInspect",
-    "line": 11619,
+    "line": 11709,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5211,7 +5247,7 @@
   {
     "module": "PyDb",
     "class": "DimStyleTable",
-    "line": 11627,
+    "line": 11717,
     "bases": [
       "PyDb.SymbolTable"
     ],
@@ -5220,7 +5256,7 @@
   {
     "module": "PyDb",
     "class": "DimStyleTableRecord",
-    "line": 11661,
+    "line": 11751,
     "bases": [
       "PyDb.SymbolTableRecord"
     ],
@@ -5229,7 +5265,7 @@
   {
     "module": "PyDb",
     "class": "Dimension",
-    "line": 11878,
+    "line": 11968,
     "bases": [
       "PyDb.Entity"
     ],
@@ -5238,7 +5274,7 @@
   {
     "module": "PyDb",
     "class": "DragStat",
-    "line": 12579,
+    "line": 12669,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5247,7 +5283,7 @@
   {
     "module": "PyDb",
     "class": "DrawLeaderOrderType",
-    "line": 12584,
+    "line": 12674,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5256,7 +5292,7 @@
   {
     "module": "PyDb",
     "class": "DrawMLeaderOrderType",
-    "line": 12588,
+    "line": 12678,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5265,7 +5301,7 @@
   {
     "module": "PyDb",
     "class": "DuplicateRecordCloning",
-    "line": 12592,
+    "line": 12682,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5274,7 +5310,7 @@
   {
     "module": "PyDb",
     "class": "DwgDataType",
-    "line": 12600,
+    "line": 12690,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5283,7 +5319,7 @@
   {
     "module": "PyDb",
     "class": "DwgVersion",
-    "line": 12617,
+    "line": 12707,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5292,7 +5328,7 @@
   {
     "module": "PyDb",
     "class": "DxfCode",
-    "line": 12657,
+    "line": 12743,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5301,28 +5337,28 @@
   {
     "module": "PyDb",
     "class": "DynBlockReference",
-    "line": 12828,
+    "line": 12914,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "DynBlockReferenceProperty",
-    "line": 12884,
+    "line": 12970,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "DynBlockTableRecord",
-    "line": 12954,
+    "line": 13040,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "DynUnitsType",
-    "line": 12993,
+    "line": 13079,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5331,7 +5367,7 @@
   {
     "module": "PyDb",
     "class": "Ellipse",
-    "line": 12999,
+    "line": 13085,
     "bases": [
       "PyDb.Curve"
     ],
@@ -5340,7 +5376,7 @@
   {
     "module": "PyDb",
     "class": "EndCaps",
-    "line": 13254,
+    "line": 13340,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5349,7 +5385,7 @@
   {
     "module": "PyDb",
     "class": "Entity",
-    "line": 13260,
+    "line": 13346,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -5358,14 +5394,14 @@
   {
     "module": "PyDb",
     "class": "EntityColor",
-    "line": 14163,
+    "line": 14249,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "EntityHyperlinkPE",
-    "line": 14229,
+    "line": 14315,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -5374,7 +5410,7 @@
   {
     "module": "PyDb",
     "class": "EntityReactor",
-    "line": 14280,
+    "line": 14366,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -5383,7 +5419,7 @@
   {
     "module": "PyDb",
     "class": "EraseMask",
-    "line": 14310,
+    "line": 14396,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5392,7 +5428,7 @@
   {
     "module": "PyDb",
     "class": "ErrorStatus",
-    "line": 14315,
+    "line": 14401,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5401,7 +5437,7 @@
   {
     "module": "PyDb",
     "class": "ErrorStatusException",
-    "line": 14828,
+    "line": 14914,
     "bases": [
       "RuntimeError"
     ],
@@ -5410,7 +5446,7 @@
   {
     "module": "PyDb",
     "class": "EvalConnectable",
-    "line": 14833,
+    "line": 14919,
     "bases": [
       "PyDb.EvalExpr"
     ],
@@ -5419,7 +5455,7 @@
   {
     "module": "PyDb",
     "class": "EvalExpr",
-    "line": 14853,
+    "line": 14939,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -5428,7 +5464,7 @@
   {
     "module": "PyDb",
     "class": "EvalGraph",
-    "line": 14877,
+    "line": 14963,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -5437,7 +5473,7 @@
   {
     "module": "PyDb",
     "class": "EvalVariant",
-    "line": 14911,
+    "line": 14997,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -5446,21 +5482,21 @@
   {
     "module": "PyDb",
     "class": "Extents",
-    "line": 15054,
+    "line": 15140,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "Extents2d",
-    "line": 15112,
+    "line": 15198,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "ExtrudedSurface",
-    "line": 15191,
+    "line": 15277,
     "bases": [
       "PyDb.Surface"
     ],
@@ -5469,7 +5505,7 @@
   {
     "module": "PyDb",
     "class": "Face",
-    "line": 15217,
+    "line": 15303,
     "bases": [
       "PyDb.Entity"
     ],
@@ -5478,7 +5514,7 @@
   {
     "module": "PyDb",
     "class": "FaceRecord",
-    "line": 15342,
+    "line": 15428,
     "bases": [
       "PyDb.Vertex"
     ],
@@ -5487,7 +5523,7 @@
   {
     "module": "PyDb",
     "class": "Fcf",
-    "line": 15458,
+    "line": 15544,
     "bases": [
       "PyDb.Entity"
     ],
@@ -5496,7 +5532,7 @@
   {
     "module": "PyDb",
     "class": "Field",
-    "line": 15775,
+    "line": 15861,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -5505,7 +5541,7 @@
   {
     "module": "PyDb",
     "class": "FieldCodeFlag",
-    "line": 16033,
+    "line": 16119,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5514,14 +5550,14 @@
   {
     "module": "PyDb",
     "class": "FieldEngine",
-    "line": 16048,
+    "line": 16134,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "FieldEvalContext",
-    "line": 16067,
+    "line": 16153,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5530,7 +5566,7 @@
   {
     "module": "PyDb",
     "class": "FieldEvalOption",
-    "line": 16077,
+    "line": 16163,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5539,7 +5575,7 @@
   {
     "module": "PyDb",
     "class": "FieldEvalStatus",
-    "line": 16087,
+    "line": 16173,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5548,14 +5584,14 @@
   {
     "module": "PyDb",
     "class": "FieldEvaluator",
-    "line": 16096,
+    "line": 16182,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "FieldState",
-    "line": 16159,
+    "line": 16245,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5564,7 +5600,7 @@
   {
     "module": "PyDb",
     "class": "FilerType",
-    "line": 16167,
+    "line": 16253,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5573,7 +5609,7 @@
   {
     "module": "PyDb",
     "class": "FindFileHint",
-    "line": 16179,
+    "line": 16265,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5582,21 +5618,21 @@
   {
     "module": "PyDb",
     "class": "FullSubentPath",
-    "line": 16198,
+    "line": 16284,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "GeoCoordinateSystem",
-    "line": 16230,
+    "line": 16316,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "GeoCoordinateSystemProjectionCode",
-    "line": 16257,
+    "line": 16343,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5605,14 +5641,14 @@
   {
     "module": "PyDb",
     "class": "GeoCoordinateSystemTransformer",
-    "line": 16331,
+    "line": 16417,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "GeoCoordinateSystemType",
-    "line": 16349,
+    "line": 16435,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5621,7 +5657,7 @@
   {
     "module": "PyDb",
     "class": "GeoCoordinateSystemUnit",
-    "line": 16355,
+    "line": 16441,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5630,7 +5666,7 @@
   {
     "module": "PyDb",
     "class": "GeoData",
-    "line": 16419,
+    "line": 16505,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -5639,7 +5675,7 @@
   {
     "module": "PyDb",
     "class": "GeoMap",
-    "line": 16796,
+    "line": 16882,
     "bases": [
       "PyDb.RasterImage"
     ],
@@ -5648,7 +5684,7 @@
   {
     "module": "PyDb",
     "class": "GeoPositionMarker",
-    "line": 16866,
+    "line": 16952,
     "bases": [
       "PyDb.Entity"
     ],
@@ -5657,7 +5693,7 @@
   {
     "module": "PyDb",
     "class": "GeoScaleEstimationMethod",
-    "line": 16921,
+    "line": 17007,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5666,7 +5702,7 @@
   {
     "module": "PyDb",
     "class": "GeoTextAlignmentType",
-    "line": 16927,
+    "line": 17013,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5675,7 +5711,7 @@
   {
     "module": "PyDb",
     "class": "GeoTypeOfCoordinates",
-    "line": 16932,
+    "line": 17018,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5684,21 +5720,21 @@
   {
     "module": "PyDb",
     "class": "Graph",
-    "line": 16938,
+    "line": 17024,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "GraphNode",
-    "line": 16960,
+    "line": 17046,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "GraphNodeFlags",
-    "line": 16988,
+    "line": 17074,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5707,7 +5743,7 @@
   {
     "module": "PyDb",
     "class": "GridLineStyle",
-    "line": 16999,
+    "line": 17085,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5716,7 +5752,7 @@
   {
     "module": "PyDb",
     "class": "GridLineType",
-    "line": 17003,
+    "line": 17089,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5725,7 +5761,7 @@
   {
     "module": "PyDb",
     "class": "GridProperty",
-    "line": 17017,
+    "line": 17103,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5734,14 +5770,14 @@
   {
     "module": "PyDb",
     "class": "GripData",
-    "line": 17027,
+    "line": 17113,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "GripOverrule",
-    "line": 17057,
+    "line": 17143,
     "bases": [
       "PyRx.Overrule"
     ],
@@ -5750,7 +5786,7 @@
   {
     "module": "PyDb",
     "class": "GripStat",
-    "line": 17092,
+    "line": 17178,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5759,7 +5795,7 @@
   {
     "module": "PyDb",
     "class": "Group",
-    "line": 17097,
+    "line": 17183,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -5768,14 +5804,14 @@
   {
     "module": "PyDb",
     "class": "Handle",
-    "line": 17343,
+    "line": 17429,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "HardOwnershipId",
-    "line": 17370,
+    "line": 17456,
     "bases": [
       "PyDb.ObjectId"
     ],
@@ -5784,7 +5820,7 @@
   {
     "module": "PyDb",
     "class": "HardPointerId",
-    "line": 17374,
+    "line": 17460,
     "bases": [
       "PyDb.ObjectId"
     ],
@@ -5793,7 +5829,7 @@
   {
     "module": "PyDb",
     "class": "Hatch",
-    "line": 17378,
+    "line": 17464,
     "bases": [
       "PyDb.Entity"
     ],
@@ -5802,7 +5838,7 @@
   {
     "module": "PyDb",
     "class": "HatchEdgeType",
-    "line": 18202,
+    "line": 18288,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5811,7 +5847,7 @@
   {
     "module": "PyDb",
     "class": "HatchGradientPatternType",
-    "line": 18208,
+    "line": 18294,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5820,7 +5856,7 @@
   {
     "module": "PyDb",
     "class": "HatchLoopType",
-    "line": 18212,
+    "line": 18298,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5829,7 +5865,7 @@
   {
     "module": "PyDb",
     "class": "HatchObjectType",
-    "line": 18229,
+    "line": 18315,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5838,7 +5874,7 @@
   {
     "module": "PyDb",
     "class": "HatchPatternType",
-    "line": 18233,
+    "line": 18319,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5847,7 +5883,7 @@
   {
     "module": "PyDb",
     "class": "HatchStyle",
-    "line": 18238,
+    "line": 18324,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5856,7 +5892,7 @@
   {
     "module": "PyDb",
     "class": "Helix",
-    "line": 18243,
+    "line": 18329,
     "bases": [
       "PyDb.Spline"
     ],
@@ -5865,7 +5901,7 @@
   {
     "module": "PyDb",
     "class": "HelixConstrainType",
-    "line": 18289,
+    "line": 18375,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5874,42 +5910,42 @@
   {
     "module": "PyDb",
     "class": "HostApplicationServices",
-    "line": 18294,
+    "line": 18380,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "Hyperlink",
-    "line": 18409,
+    "line": 18495,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "HyperlinkCollection",
-    "line": 18430,
+    "line": 18516,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "IdMapping",
-    "line": 18455,
+    "line": 18541,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "IdPair",
-    "line": 18529,
+    "line": 18615,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "Image",
-    "line": 18625,
+    "line": 18711,
     "bases": [
       "PyDb.Entity"
     ],
@@ -5918,7 +5954,7 @@
   {
     "module": "PyDb",
     "class": "ImageDisplayOpt",
-    "line": 18671,
+    "line": 18757,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5927,7 +5963,7 @@
   {
     "module": "PyDb",
     "class": "ImageUnits",
-    "line": 18677,
+    "line": 18763,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5936,14 +5972,14 @@
   {
     "module": "PyDb",
     "class": "IndexFilterManager",
-    "line": 18700,
+    "line": 18786,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "Intersect",
-    "line": 18759,
+    "line": 18845,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5952,7 +5988,7 @@
   {
     "module": "PyDb",
     "class": "JoinEntityPE",
-    "line": 18765,
+    "line": 18851,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -5961,7 +5997,7 @@
   {
     "module": "PyDb",
     "class": "JoinStyle",
-    "line": 18791,
+    "line": 18877,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5970,7 +6006,7 @@
   {
     "module": "PyDb",
     "class": "LayerFilter",
-    "line": 18797,
+    "line": 18883,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -5979,7 +6015,7 @@
   {
     "module": "PyDb",
     "class": "LayerStateManager",
-    "line": 18862,
+    "line": 18948,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -5988,7 +6024,7 @@
   {
     "module": "PyDb",
     "class": "LayerStateMask",
-    "line": 19068,
+    "line": 19154,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -5997,7 +6033,7 @@
   {
     "module": "PyDb",
     "class": "LayerTable",
-    "line": 19086,
+    "line": 19172,
     "bases": [
       "PyDb.SymbolTable"
     ],
@@ -6006,7 +6042,7 @@
   {
     "module": "PyDb",
     "class": "LayerTableRecord",
-    "line": 19121,
+    "line": 19207,
     "bases": [
       "PyDb.SymbolTableRecord"
     ],
@@ -6015,7 +6051,7 @@
   {
     "module": "PyDb",
     "class": "Layout",
-    "line": 19412,
+    "line": 19498,
     "bases": [
       "PyDb.PlotSettings"
     ],
@@ -6024,7 +6060,7 @@
   {
     "module": "PyDb",
     "class": "LayoutManager",
-    "line": 19481,
+    "line": 19567,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -6033,7 +6069,7 @@
   {
     "module": "PyDb",
     "class": "Leader",
-    "line": 19520,
+    "line": 19606,
     "bases": [
       "PyDb.Curve"
     ],
@@ -6042,7 +6078,7 @@
   {
     "module": "PyDb",
     "class": "Line",
-    "line": 19688,
+    "line": 19774,
     "bases": [
       "PyDb.Curve"
     ],
@@ -6051,7 +6087,7 @@
   {
     "module": "PyDb",
     "class": "LineAngularDimension2",
-    "line": 19837,
+    "line": 19923,
     "bases": [
       "PyDb.Dimension"
     ],
@@ -6060,7 +6096,7 @@
   {
     "module": "PyDb",
     "class": "LineSpacingStyle",
-    "line": 20006,
+    "line": 20092,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6069,7 +6105,7 @@
   {
     "module": "PyDb",
     "class": "LineWeight",
-    "line": 20010,
+    "line": 20096,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6078,7 +6114,7 @@
   {
     "module": "PyDb",
     "class": "LinetypeTable",
-    "line": 20039,
+    "line": 20125,
     "bases": [
       "PyDb.SymbolTable"
     ],
@@ -6087,7 +6123,7 @@
   {
     "module": "PyDb",
     "class": "LinetypeTableRecord",
-    "line": 20073,
+    "line": 20159,
     "bases": [
       "PyDb.SymbolTableRecord"
     ],
@@ -6096,7 +6132,7 @@
   {
     "module": "PyDb",
     "class": "LoftedSurface",
-    "line": 20183,
+    "line": 20269,
     "bases": [
       "PyDb.Surface"
     ],
@@ -6105,7 +6141,7 @@
   {
     "module": "PyDb",
     "class": "MInsertBlock",
-    "line": 20209,
+    "line": 20295,
     "bases": [
       "PyDb.BlockReference"
     ],
@@ -6114,7 +6150,7 @@
   {
     "module": "PyDb",
     "class": "MLeader",
-    "line": 20333,
+    "line": 20419,
     "bases": [
       "PyDb.Entity"
     ],
@@ -6123,7 +6159,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderBlockConnectionType",
-    "line": 20537,
+    "line": 20623,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6132,7 +6168,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderContentType",
-    "line": 20541,
+    "line": 20627,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6141,7 +6177,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderGsMarkType",
-    "line": 20547,
+    "line": 20633,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6150,7 +6186,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderLeaderDirectionType",
-    "line": 20558,
+    "line": 20644,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6159,7 +6195,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderLeaderType",
-    "line": 20565,
+    "line": 20651,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6168,7 +6204,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderMoveType",
-    "line": 20570,
+    "line": 20656,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6177,7 +6213,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderPropertyOverrideType",
-    "line": 20575,
+    "line": 20661,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6186,7 +6222,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderSegmentAngleType",
-    "line": 20609,
+    "line": 20695,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6195,7 +6231,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderStyle",
-    "line": 20618,
+    "line": 20704,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -6204,7 +6240,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderTextAlignmentType",
-    "line": 20747,
+    "line": 20833,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6213,7 +6249,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderTextAngleType",
-    "line": 20752,
+    "line": 20838,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6222,7 +6258,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderTextAttachmentDirection",
-    "line": 20757,
+    "line": 20843,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6231,7 +6267,7 @@
   {
     "module": "PyDb",
     "class": "MLeaderTextAttachmentType",
-    "line": 20761,
+    "line": 20847,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6240,7 +6276,7 @@
   {
     "module": "PyDb",
     "class": "MPolygon",
-    "line": 20774,
+    "line": 20860,
     "bases": [
       "PyDb.Entity"
     ],
@@ -6249,7 +6285,7 @@
   {
     "module": "PyDb",
     "class": "MPolygonloopDir",
-    "line": 20887,
+    "line": 20973,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6258,7 +6294,7 @@
   {
     "module": "PyDb",
     "class": "MText",
-    "line": 20892,
+    "line": 20978,
     "bases": [
       "PyDb.Entity"
     ],
@@ -6267,7 +6303,7 @@
   {
     "module": "PyDb",
     "class": "MTextAttachmentPoint",
-    "line": 21348,
+    "line": 21434,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6276,7 +6312,7 @@
   {
     "module": "PyDb",
     "class": "MTextColumnType",
-    "line": 21374,
+    "line": 21460,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6285,7 +6321,7 @@
   {
     "module": "PyDb",
     "class": "MTextFlowDirection",
-    "line": 21379,
+    "line": 21465,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6294,7 +6330,7 @@
   {
     "module": "PyDb",
     "class": "MTextFragmentType",
-    "line": 21384,
+    "line": 21470,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6303,7 +6339,7 @@
   {
     "module": "PyDb",
     "class": "MeasurementValue",
-    "line": 21410,
+    "line": 21496,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6312,7 +6348,7 @@
   {
     "module": "PyDb",
     "class": "MergeCellStyleOption",
-    "line": 21414,
+    "line": 21500,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6321,7 +6357,7 @@
   {
     "module": "PyDb",
     "class": "Mline",
-    "line": 21421,
+    "line": 21507,
     "bases": [
       "PyDb.Entity"
     ],
@@ -6330,7 +6366,7 @@
   {
     "module": "PyDb",
     "class": "MlineJustification",
-    "line": 21514,
+    "line": 21600,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6339,7 +6375,7 @@
   {
     "module": "PyDb",
     "class": "MlineStyle",
-    "line": 21522,
+    "line": 21608,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -6348,7 +6384,7 @@
   {
     "module": "PyDb",
     "class": "NurbSurface",
-    "line": 21588,
+    "line": 21674,
     "bases": [
       "PyDb.Surface"
     ],
@@ -6357,7 +6393,7 @@
   {
     "module": "PyDb",
     "class": "ObjectContext",
-    "line": 21614,
+    "line": 21700,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -6366,7 +6402,7 @@
   {
     "module": "PyDb",
     "class": "ObjectContextCollection",
-    "line": 21638,
+    "line": 21724,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -6375,7 +6411,7 @@
   {
     "module": "PyDb",
     "class": "ObjectContextManager",
-    "line": 21669,
+    "line": 21755,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -6384,21 +6420,21 @@
   {
     "module": "PyDb",
     "class": "ObjectId",
-    "line": 21694,
+    "line": 21780,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "ObjectIdArray",
-    "line": 21814,
+    "line": 21900,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "ObjectIdGraph",
-    "line": 21845,
+    "line": 21931,
     "bases": [
       "PyDb.Graph"
     ],
@@ -6407,7 +6443,7 @@
   {
     "module": "PyDb",
     "class": "ObjectIdGraphNode",
-    "line": 21861,
+    "line": 21947,
     "bases": [
       "PyDb.GraphNode"
     ],
@@ -6416,7 +6452,7 @@
   {
     "module": "PyDb",
     "class": "OpenMode",
-    "line": 21872,
+    "line": 21958,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6425,7 +6461,7 @@
   {
     "module": "PyDb",
     "class": "OrdinateDimension",
-    "line": 21880,
+    "line": 21966,
     "bases": [
       "PyDb.Dimension"
     ],
@@ -6434,7 +6470,7 @@
   {
     "module": "PyDb",
     "class": "OrthographicView",
-    "line": 22072,
+    "line": 22158,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6443,7 +6479,7 @@
   {
     "module": "PyDb",
     "class": "OsnapMask",
-    "line": 22081,
+    "line": 22167,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6452,7 +6488,7 @@
   {
     "module": "PyDb",
     "class": "OsnapMode",
-    "line": 22102,
+    "line": 22188,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6461,7 +6497,7 @@
   {
     "module": "PyDb",
     "class": "OsnapOverrule",
-    "line": 22114,
+    "line": 22200,
     "bases": [
       "PyRx.Overrule"
     ],
@@ -6470,7 +6506,7 @@
   {
     "module": "PyDb",
     "class": "OsnapPointRef",
-    "line": 22175,
+    "line": 22261,
     "bases": [
       "PyDb.PointRef"
     ],
@@ -6479,7 +6515,7 @@
   {
     "module": "PyDb",
     "class": "OsnapType",
-    "line": 22241,
+    "line": 22327,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6488,14 +6524,14 @@
   {
     "module": "PyDb",
     "class": "OutputDisplayService",
-    "line": 22257,
+    "line": 22343,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "OverrulableEntity",
-    "line": 22266,
+    "line": 22352,
     "bases": [
       "PyDb.Entity"
     ],
@@ -6503,8 +6539,17 @@
   },
   {
     "module": "PyDb",
+    "class": "PathOption",
+    "line": 22405,
+    "bases": [
+      "_BoostPythonEnum"
+    ],
+    "is_enum": true
+  },
+  {
+    "module": "PyDb",
     "class": "PdfDefinition",
-    "line": 22319,
+    "line": 22411,
     "bases": [
       "PyDb.UnderlayDefinition"
     ],
@@ -6513,7 +6558,7 @@
   {
     "module": "PyDb",
     "class": "PdfReference",
-    "line": 22343,
+    "line": 22435,
     "bases": [
       "PyDb.UnderlayReference"
     ],
@@ -6522,7 +6567,7 @@
   {
     "module": "PyDb",
     "class": "PlaceHolder",
-    "line": 22367,
+    "line": 22459,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -6531,7 +6576,7 @@
   {
     "module": "PyDb",
     "class": "Planarity",
-    "line": 22389,
+    "line": 22481,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6540,7 +6585,7 @@
   {
     "module": "PyDb",
     "class": "PlaneSurface",
-    "line": 22394,
+    "line": 22486,
     "bases": [
       "PyDb.Surface"
     ],
@@ -6549,7 +6594,7 @@
   {
     "module": "PyDb",
     "class": "PlotPaperUnits",
-    "line": 22420,
+    "line": 22512,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6558,7 +6603,7 @@
   {
     "module": "PyDb",
     "class": "PlotRotation",
-    "line": 22425,
+    "line": 22517,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6567,7 +6612,7 @@
   {
     "module": "PyDb",
     "class": "PlotSettings",
-    "line": 22431,
+    "line": 22523,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -6576,14 +6621,14 @@
   {
     "module": "PyDb",
     "class": "PlotSettingsValidator",
-    "line": 22536,
+    "line": 22628,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "PlotStyleNameType",
-    "line": 22603,
+    "line": 22695,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6592,7 +6637,7 @@
   {
     "module": "PyDb",
     "class": "PlotType",
-    "line": 22609,
+    "line": 22701,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6601,7 +6646,7 @@
   {
     "module": "PyDb",
     "class": "Point",
-    "line": 22617,
+    "line": 22709,
     "bases": [
       "PyDb.Entity"
     ],
@@ -6610,7 +6655,7 @@
   {
     "module": "PyDb",
     "class": "Point3AngularDimension",
-    "line": 22750,
+    "line": 22842,
     "bases": [
       "PyDb.Dimension"
     ],
@@ -6619,14 +6664,14 @@
   {
     "module": "PyDb",
     "class": "PointCloudClassificationColorRamp",
-    "line": 22909,
+    "line": 23001,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "PointCloudColorMap",
-    "line": 22927,
+    "line": 23019,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -6635,21 +6680,21 @@
   {
     "module": "PyDb",
     "class": "PointCloudColorRamp",
-    "line": 22986,
+    "line": 23078,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "PointCloudCrop",
-    "line": 23005,
+    "line": 23097,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "PointCloudCropType",
-    "line": 23030,
+    "line": 23122,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6658,7 +6703,7 @@
   {
     "module": "PyDb",
     "class": "PointCloudDefEx",
-    "line": 23036,
+    "line": 23128,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -6667,7 +6712,7 @@
   {
     "module": "PyDb",
     "class": "PointCloudDispOptionOutOfRange",
-    "line": 23098,
+    "line": 23190,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6676,7 +6721,7 @@
   {
     "module": "PyDb",
     "class": "PointCloudEx",
-    "line": 23103,
+    "line": 23195,
     "bases": [
       "PyDb.Entity"
     ],
@@ -6685,7 +6730,7 @@
   {
     "module": "PyDb",
     "class": "PointCloudOSnapMode",
-    "line": 23252,
+    "line": 23344,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6694,7 +6739,7 @@
   {
     "module": "PyDb",
     "class": "PointCloudProperty",
-    "line": 23262,
+    "line": 23354,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6703,7 +6748,7 @@
   {
     "module": "PyDb",
     "class": "PointCloudPropertyState",
-    "line": 23270,
+    "line": 23362,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6712,7 +6757,7 @@
   {
     "module": "PyDb",
     "class": "PointCloudStylizationType",
-    "line": 23275,
+    "line": 23367,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6721,7 +6766,7 @@
   {
     "module": "PyDb",
     "class": "PointRef",
-    "line": 23283,
+    "line": 23375,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -6730,7 +6775,7 @@
   {
     "module": "PyDb",
     "class": "Poly2dType",
-    "line": 23303,
+    "line": 23395,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6739,7 +6784,7 @@
   {
     "module": "PyDb",
     "class": "Poly3dType",
-    "line": 23309,
+    "line": 23401,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6748,7 +6793,7 @@
   {
     "module": "PyDb",
     "class": "PolyFaceMeshVertex",
-    "line": 23314,
+    "line": 23406,
     "bases": [
       "PyDb.Vertex"
     ],
@@ -6757,7 +6802,7 @@
   {
     "module": "PyDb",
     "class": "PolygonMeshVertex",
-    "line": 23380,
+    "line": 23472,
     "bases": [
       "PyDb.Vertex"
     ],
@@ -6766,7 +6811,7 @@
   {
     "module": "PyDb",
     "class": "Polyline",
-    "line": 23449,
+    "line": 23541,
     "bases": [
       "PyDb.Curve"
     ],
@@ -6775,7 +6820,7 @@
   {
     "module": "PyDb",
     "class": "Polyline2d",
-    "line": 23906,
+    "line": 23998,
     "bases": [
       "PyDb.Curve"
     ],
@@ -6784,7 +6829,7 @@
   {
     "module": "PyDb",
     "class": "Polyline3d",
-    "line": 24276,
+    "line": 24368,
     "bases": [
       "PyDb.Curve"
     ],
@@ -6793,7 +6838,7 @@
   {
     "module": "PyDb",
     "class": "Polyline3dVertex",
-    "line": 24538,
+    "line": 24630,
     "bases": [
       "PyDb.Vertex"
     ],
@@ -6802,7 +6847,7 @@
   {
     "module": "PyDb",
     "class": "Profile3d",
-    "line": 24607,
+    "line": 24699,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -6811,7 +6856,7 @@
   {
     "module": "PyDb",
     "class": "ProxyEntity",
-    "line": 24652,
+    "line": 24744,
     "bases": [
       "PyDb.Entity"
     ],
@@ -6820,7 +6865,7 @@
   {
     "module": "PyDb",
     "class": "ProxyObject",
-    "line": 24676,
+    "line": 24768,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -6829,7 +6874,7 @@
   {
     "module": "PyDb",
     "class": "RadialDimension",
-    "line": 24700,
+    "line": 24792,
     "bases": [
       "PyDb.Dimension"
     ],
@@ -6838,7 +6883,7 @@
   {
     "module": "PyDb",
     "class": "RadialDimensionLarge",
-    "line": 24859,
+    "line": 24951,
     "bases": [
       "PyDb.Dimension"
     ],
@@ -6847,7 +6892,7 @@
   {
     "module": "PyDb",
     "class": "RasterImage",
-    "line": 25015,
+    "line": 25107,
     "bases": [
       "PyDb.Image"
     ],
@@ -6856,7 +6901,7 @@
   {
     "module": "PyDb",
     "class": "RasterImageDef",
-    "line": 25083,
+    "line": 25175,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -6865,7 +6910,7 @@
   {
     "module": "PyDb",
     "class": "RasterImageDefReactor",
-    "line": 25231,
+    "line": 25323,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -6874,7 +6919,7 @@
   {
     "module": "PyDb",
     "class": "Ray",
-    "line": 25300,
+    "line": 25392,
     "bases": [
       "PyDb.Curve"
     ],
@@ -6883,7 +6928,7 @@
   {
     "module": "PyDb",
     "class": "RegAppTable",
-    "line": 25355,
+    "line": 25447,
     "bases": [
       "PyDb.SymbolTable"
     ],
@@ -6892,7 +6937,7 @@
   {
     "module": "PyDb",
     "class": "RegAppTableRecord",
-    "line": 25388,
+    "line": 25480,
     "bases": [
       "PyDb.SymbolTableRecord"
     ],
@@ -6901,7 +6946,7 @@
   {
     "module": "PyDb",
     "class": "Region",
-    "line": 25442,
+    "line": 25534,
     "bases": [
       "PyDb.Entity"
     ],
@@ -6910,7 +6955,7 @@
   {
     "module": "PyDb",
     "class": "RemapFileContext",
-    "line": 25545,
+    "line": 25637,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6919,7 +6964,7 @@
   {
     "module": "PyDb",
     "class": "ReservedStringEnumType",
-    "line": 25551,
+    "line": 25643,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6928,14 +6973,14 @@
   {
     "module": "PyDb",
     "class": "RevolveOptions",
-    "line": 25579,
+    "line": 25671,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "RevolvedSurface",
-    "line": 25635,
+    "line": 25727,
     "bases": [
       "PyDb.Surface"
     ],
@@ -6944,7 +6989,7 @@
   {
     "module": "PyDb",
     "class": "RotatedDimType",
-    "line": 25661,
+    "line": 25753,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6953,7 +6998,7 @@
   {
     "module": "PyDb",
     "class": "RotatedDimension",
-    "line": 25666,
+    "line": 25758,
     "bases": [
       "PyDb.Dimension"
     ],
@@ -6962,7 +7007,7 @@
   {
     "module": "PyDb",
     "class": "RotationAngle",
-    "line": 25900,
+    "line": 25992,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6971,7 +7016,7 @@
   {
     "module": "PyDb",
     "class": "RowType",
-    "line": 25907,
+    "line": 25999,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6980,7 +7025,7 @@
   {
     "module": "PyDb",
     "class": "Section",
-    "line": 25914,
+    "line": 26006,
     "bases": [
       "PyDb.Entity"
     ],
@@ -6989,7 +7034,7 @@
   {
     "module": "PyDb",
     "class": "SectionGeneration",
-    "line": 26014,
+    "line": 26106,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -6998,7 +7043,7 @@
   {
     "module": "PyDb",
     "class": "SectionGeometry",
-    "line": 26021,
+    "line": 26113,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7007,7 +7052,7 @@
   {
     "module": "PyDb",
     "class": "SectionHeight",
-    "line": 26028,
+    "line": 26120,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7016,7 +7061,7 @@
   {
     "module": "PyDb",
     "class": "SectionManager",
-    "line": 26032,
+    "line": 26124,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -7025,7 +7070,7 @@
   {
     "module": "PyDb",
     "class": "SectionSettings",
-    "line": 26086,
+    "line": 26178,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -7034,7 +7079,7 @@
   {
     "module": "PyDb",
     "class": "SectionState",
-    "line": 26230,
+    "line": 26322,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7043,7 +7088,7 @@
   {
     "module": "PyDb",
     "class": "SectionSubItem",
-    "line": 26235,
+    "line": 26327,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7052,7 +7097,7 @@
   {
     "module": "PyDb",
     "class": "SectionSymbol",
-    "line": 26246,
+    "line": 26338,
     "bases": [
       "PyDb.ViewSymbol"
     ],
@@ -7061,7 +7106,7 @@
   {
     "module": "PyDb",
     "class": "SectionType",
-    "line": 26289,
+    "line": 26381,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7070,7 +7115,7 @@
   {
     "module": "PyDb",
     "class": "SegType",
-    "line": 26294,
+    "line": 26386,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7079,7 +7124,7 @@
   {
     "module": "PyDb",
     "class": "SequenceEnd",
-    "line": 26301,
+    "line": 26393,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7088,7 +7133,7 @@
   {
     "module": "PyDb",
     "class": "ShadePlotResLevel",
-    "line": 26360,
+    "line": 26452,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7097,7 +7142,7 @@
   {
     "module": "PyDb",
     "class": "ShadePlotType",
-    "line": 26368,
+    "line": 26460,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7106,7 +7151,7 @@
   {
     "module": "PyDb",
     "class": "Shape",
-    "line": 26376,
+    "line": 26468,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7115,21 +7160,21 @@
   {
     "module": "PyDb",
     "class": "SnoopDwgFiler",
-    "line": 26566,
+    "line": 26658,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "SnoopDxfFiler",
-    "line": 26572,
+    "line": 26664,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "SoftOwnershipId",
-    "line": 26578,
+    "line": 26670,
     "bases": [
       "PyDb.ObjectId"
     ],
@@ -7138,7 +7183,7 @@
   {
     "module": "PyDb",
     "class": "SoftPointerId",
-    "line": 26582,
+    "line": 26674,
     "bases": [
       "PyDb.ObjectId"
     ],
@@ -7147,7 +7192,7 @@
   {
     "module": "PyDb",
     "class": "Solid",
-    "line": 26586,
+    "line": 26678,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7156,7 +7201,7 @@
   {
     "module": "PyDb",
     "class": "Solid3d",
-    "line": 26701,
+    "line": 26793,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7165,7 +7210,7 @@
   {
     "module": "PyDb",
     "class": "SortentsTable",
-    "line": 27309,
+    "line": 27401,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -7174,7 +7219,7 @@
   {
     "module": "PyDb",
     "class": "SpatialFilter",
-    "line": 27582,
+    "line": 27674,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -7183,7 +7228,7 @@
   {
     "module": "PyDb",
     "class": "Spline",
-    "line": 27712,
+    "line": 27804,
     "bases": [
       "PyDb.Curve"
     ],
@@ -7192,7 +7237,7 @@
   {
     "module": "PyDb",
     "class": "SplineType",
-    "line": 28406,
+    "line": 28498,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7201,7 +7246,7 @@
   {
     "module": "PyDb",
     "class": "StandardScaleType",
-    "line": 28410,
+    "line": 28502,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7210,7 +7255,7 @@
   {
     "module": "PyDb",
     "class": "StdScaleType",
-    "line": 28447,
+    "line": 28539,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7219,7 +7264,7 @@
   {
     "module": "PyDb",
     "class": "SubDMesh",
-    "line": 28484,
+    "line": 28576,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7228,14 +7273,14 @@
   {
     "module": "PyDb",
     "class": "SubentId",
-    "line": 28890,
+    "line": 28982,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "SubentType",
-    "line": 28931,
+    "line": 29023,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7244,7 +7289,7 @@
   {
     "module": "PyDb",
     "class": "Surface",
-    "line": 28941,
+    "line": 29033,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7253,7 +7298,7 @@
   {
     "module": "PyDb",
     "class": "SurfaceEdgeExtensionType",
-    "line": 29042,
+    "line": 29134,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7262,7 +7307,7 @@
   {
     "module": "PyDb",
     "class": "SurfaceWireframeType",
-    "line": 29046,
+    "line": 29138,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7271,7 +7316,7 @@
   {
     "module": "PyDb",
     "class": "SweepAlignOption",
-    "line": 29050,
+    "line": 29142,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7280,7 +7325,7 @@
   {
     "module": "PyDb",
     "class": "SweepMiterOption",
-    "line": 29056,
+    "line": 29148,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7289,14 +7334,14 @@
   {
     "module": "PyDb",
     "class": "SweepOptions",
-    "line": 29063,
+    "line": 29155,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "SweptSurface",
-    "line": 29249,
+    "line": 29341,
     "bases": [
       "PyDb.Surface"
     ],
@@ -7305,14 +7350,14 @@
   {
     "module": "PyDb",
     "class": "SymUtilServices",
-    "line": 29275,
+    "line": 29367,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "SymbolTable",
-    "line": 29326,
+    "line": 29418,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -7321,14 +7366,14 @@
   {
     "module": "PyDb",
     "class": "SymbolTableIterator",
-    "line": 29379,
+    "line": 29471,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "SymbolTableRecord",
-    "line": 29389,
+    "line": 29481,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -7337,7 +7382,7 @@
   {
     "module": "PyDb",
     "class": "Table",
-    "line": 29453,
+    "line": 29545,
     "bases": [
       "PyDb.BlockReference"
     ],
@@ -7346,7 +7391,7 @@
   {
     "module": "PyDb",
     "class": "TableBreakFlowDirection",
-    "line": 31157,
+    "line": 31268,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7355,7 +7400,7 @@
   {
     "module": "PyDb",
     "class": "TableBreakOption",
-    "line": 31162,
+    "line": 31273,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7364,7 +7409,7 @@
   {
     "module": "PyDb",
     "class": "TableFlowDirection",
-    "line": 31170,
+    "line": 31281,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7373,7 +7418,7 @@
   {
     "module": "PyDb",
     "class": "TableHitItem",
-    "line": 31174,
+    "line": 31285,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7382,7 +7427,7 @@
   {
     "module": "PyDb",
     "class": "TableIteratorOption",
-    "line": 31181,
+    "line": 31292,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7391,7 +7436,7 @@
   {
     "module": "PyDb",
     "class": "TableStyle",
-    "line": 31192,
+    "line": 31303,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -7400,7 +7445,7 @@
   {
     "module": "PyDb",
     "class": "Text",
-    "line": 31990,
+    "line": 32101,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7409,7 +7454,7 @@
   {
     "module": "PyDb",
     "class": "TextAlignment",
-    "line": 32328,
+    "line": 32439,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7418,7 +7463,7 @@
   {
     "module": "PyDb",
     "class": "TextFindOptions",
-    "line": 32345,
+    "line": 32456,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7427,7 +7472,7 @@
   {
     "module": "PyDb",
     "class": "TextHorzMode",
-    "line": 32355,
+    "line": 32466,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7436,7 +7481,7 @@
   {
     "module": "PyDb",
     "class": "TextStyleTable",
-    "line": 32363,
+    "line": 32474,
     "bases": [
       "PyDb.SymbolTable"
     ],
@@ -7445,7 +7490,7 @@
   {
     "module": "PyDb",
     "class": "TextStyleTableRecord",
-    "line": 32396,
+    "line": 32507,
     "bases": [
       "PyDb.SymbolTableRecord"
     ],
@@ -7454,7 +7499,7 @@
   {
     "module": "PyDb",
     "class": "TextVertMode",
-    "line": 32615,
+    "line": 32726,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7463,7 +7508,7 @@
   {
     "module": "PyDb",
     "class": "TimeZone",
-    "line": 32621,
+    "line": 32732,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7472,7 +7517,7 @@
   {
     "module": "PyDb",
     "class": "Trace",
-    "line": 32699,
+    "line": 32810,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7481,7 +7526,7 @@
   {
     "module": "PyDb",
     "class": "Transaction",
-    "line": 32790,
+    "line": 32901,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -7490,7 +7535,7 @@
   {
     "module": "PyDb",
     "class": "TransactionManager",
-    "line": 32815,
+    "line": 32926,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -7499,14 +7544,14 @@
   {
     "module": "PyDb",
     "class": "Transparency",
-    "line": 32851,
+    "line": 32962,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "TransparencyMethod",
-    "line": 32866,
+    "line": 32977,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7515,7 +7560,7 @@
   {
     "module": "PyDb",
     "class": "UCSTable",
-    "line": 32872,
+    "line": 32983,
     "bases": [
       "PyDb.SymbolTable"
     ],
@@ -7524,7 +7569,7 @@
   {
     "module": "PyDb",
     "class": "UCSTableRecord",
-    "line": 32905,
+    "line": 33016,
     "bases": [
       "PyDb.SymbolTableRecord"
     ],
@@ -7533,7 +7578,7 @@
   {
     "module": "PyDb",
     "class": "UnderlayDefinition",
-    "line": 33008,
+    "line": 33119,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -7542,14 +7587,14 @@
   {
     "module": "PyDb",
     "class": "UnderlayLayer",
-    "line": 33088,
+    "line": 33199,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "UnderlayReference",
-    "line": 33117,
+    "line": 33228,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7558,7 +7603,7 @@
   {
     "module": "PyDb",
     "class": "UnitsValue",
-    "line": 33394,
+    "line": 33505,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7567,7 +7612,7 @@
   {
     "module": "PyDb",
     "class": "UpdateDirection",
-    "line": 33422,
+    "line": 33533,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7576,7 +7621,7 @@
   {
     "module": "PyDb",
     "class": "UpdateOption",
-    "line": 33426,
+    "line": 33537,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7585,7 +7630,7 @@
   {
     "module": "PyDb",
     "class": "UserParameterType",
-    "line": 33439,
+    "line": 33550,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7594,7 +7639,7 @@
   {
     "module": "PyDb",
     "class": "ValueDataType",
-    "line": 33447,
+    "line": 33558,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7603,7 +7648,7 @@
   {
     "module": "PyDb",
     "class": "ValueFormatOption",
-    "line": 33461,
+    "line": 33572,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7612,7 +7657,7 @@
   {
     "module": "PyDb",
     "class": "ValueParseOption",
-    "line": 33468,
+    "line": 33579,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7621,7 +7666,7 @@
   {
     "module": "PyDb",
     "class": "ValueUnitType",
-    "line": 33476,
+    "line": 33587,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7630,7 +7675,7 @@
   {
     "module": "PyDb",
     "class": "Vertex",
-    "line": 33486,
+    "line": 33597,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7639,7 +7684,7 @@
   {
     "module": "PyDb",
     "class": "Vertex2d",
-    "line": 33550,
+    "line": 33661,
     "bases": [
       "PyDb.Vertex"
     ],
@@ -7648,7 +7693,7 @@
   {
     "module": "PyDb",
     "class": "Vertex2dType",
-    "line": 33733,
+    "line": 33844,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7657,7 +7702,7 @@
   {
     "module": "PyDb",
     "class": "ViewSymbol",
-    "line": 33739,
+    "line": 33850,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7666,7 +7711,7 @@
   {
     "module": "PyDb",
     "class": "ViewTable",
-    "line": 33770,
+    "line": 33881,
     "bases": [
       "PyDb.AbstractViewTable"
     ],
@@ -7675,7 +7720,7 @@
   {
     "module": "PyDb",
     "class": "ViewTableRecord",
-    "line": 33803,
+    "line": 33914,
     "bases": [
       "PyDb.AbstractViewTableRecord"
     ],
@@ -7684,7 +7729,7 @@
   {
     "module": "PyDb",
     "class": "Viewport",
-    "line": 34003,
+    "line": 34114,
     "bases": [
       "PyDb.Entity"
     ],
@@ -7693,7 +7738,7 @@
   {
     "module": "PyDb",
     "class": "ViewportTable",
-    "line": 35164,
+    "line": 35275,
     "bases": [
       "PyDb.AbstractViewTable"
     ],
@@ -7702,7 +7747,7 @@
   {
     "module": "PyDb",
     "class": "ViewportTableRecord",
-    "line": 35197,
+    "line": 35308,
     "bases": [
       "PyDb.AbstractViewTableRecord"
     ],
@@ -7711,7 +7756,7 @@
   {
     "module": "PyDb",
     "class": "Visibility",
-    "line": 35622,
+    "line": 35733,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7720,7 +7765,7 @@
   {
     "module": "PyDb",
     "class": "VpFreezeOps",
-    "line": 35626,
+    "line": 35737,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7729,7 +7774,7 @@
   {
     "module": "PyDb",
     "class": "VpShadePlotType",
-    "line": 35631,
+    "line": 35742,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7738,7 +7783,7 @@
   {
     "module": "PyDb",
     "class": "Wipeout",
-    "line": 35639,
+    "line": 35750,
     "bases": [
       "PyDb.RasterImage"
     ],
@@ -7747,14 +7792,14 @@
   {
     "module": "PyDb",
     "class": "XRefLayerPropertyOverride",
-    "line": 35708,
+    "line": 35819,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "XRefLayerPropertyOverrideType",
-    "line": 35766,
+    "line": 35877,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7763,7 +7808,7 @@
   {
     "module": "PyDb",
     "class": "Xline",
-    "line": 35779,
+    "line": 35890,
     "bases": [
       "PyDb.Curve"
     ],
@@ -7772,7 +7817,7 @@
   {
     "module": "PyDb",
     "class": "Xrecord",
-    "line": 35834,
+    "line": 35945,
     "bases": [
       "PyDb.DbObject"
     ],
@@ -7781,7 +7826,7 @@
   {
     "module": "PyDb",
     "class": "XrefGraph",
-    "line": 35982,
+    "line": 36093,
     "bases": [
       "PyDb.Graph"
     ],
@@ -7790,7 +7835,7 @@
   {
     "module": "PyDb",
     "class": "XrefGraphNode",
-    "line": 36011,
+    "line": 36122,
     "bases": [
       "PyDb.GraphNode"
     ],
@@ -7799,14 +7844,14 @@
   {
     "module": "PyDb",
     "class": "XrefObjectId",
-    "line": 36040,
+    "line": 36151,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyDb",
     "class": "XrefStatus",
-    "line": 36053,
+    "line": 36164,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7900,56 +7945,56 @@
   {
     "module": "PyEd",
     "class": "InputPoint",
-    "line": 2450,
+    "line": 2456,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyEd",
     "class": "InputPointFilter",
-    "line": 2478,
+    "line": 2484,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyEd",
     "class": "InputPointFilterResult",
-    "line": 2485,
+    "line": 2491,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyEd",
     "class": "InputPointManager",
-    "line": 2501,
+    "line": 2507,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyEd",
     "class": "InputPointMonitor",
-    "line": 2523,
+    "line": 2529,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyEd",
     "class": "InputPointMonitorResult",
-    "line": 2530,
+    "line": 2536,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyEd",
     "class": "Jig",
-    "line": 2541,
+    "line": 2547,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyEd",
     "class": "PointHistory",
-    "line": 2565,
+    "line": 2571,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -7958,15 +8003,6 @@
   {
     "module": "PyEd",
     "class": "PromptCondition",
-    "line": 2592,
-    "bases": [
-      "_BoostPythonEnum"
-    ],
-    "is_enum": true
-  },
-  {
-    "module": "PyEd",
-    "class": "PromptStatus",
     "line": 2598,
     "bases": [
       "_BoostPythonEnum"
@@ -7975,29 +8011,38 @@
   },
   {
     "module": "PyEd",
+    "class": "PromptStatus",
+    "line": 2604,
+    "bases": [
+      "_BoostPythonEnum"
+    ],
+    "is_enum": true
+  },
+  {
+    "module": "PyEd",
     "class": "SelectionSet",
-    "line": 2611,
+    "line": 2617,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyEd",
     "class": "SelectionSetIterator",
-    "line": 2645,
+    "line": 2651,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyEd",
     "class": "UIContext",
-    "line": 2655,
+    "line": 2661,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyEd",
     "class": "UserInputControls",
-    "line": 2671,
+    "line": 2677,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8006,14 +8051,14 @@
   {
     "module": "PyEd",
     "class": "UserInteraction",
-    "line": 2690,
+    "line": 2696,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyEd",
     "class": "Util",
-    "line": 2694,
+    "line": 2700,
     "bases": [],
     "is_enum": false
   },
@@ -8754,7 +8799,7 @@
   {
     "module": "PyGi",
     "class": "ArcType",
-    "line": 161,
+    "line": 160,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8763,7 +8808,7 @@
   {
     "module": "PyGi",
     "class": "Charset",
-    "line": 166,
+    "line": 165,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8772,7 +8817,7 @@
   {
     "module": "PyGi",
     "class": "CommonDraw",
-    "line": 206,
+    "line": 205,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -8781,7 +8826,7 @@
   {
     "module": "PyGi",
     "class": "DefaultLightingType",
-    "line": 259,
+    "line": 258,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8790,7 +8835,7 @@
   {
     "module": "PyGi",
     "class": "DrawFlags",
-    "line": 264,
+    "line": 263,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8799,7 +8844,7 @@
   {
     "module": "PyGi",
     "class": "Drawable",
-    "line": 280,
+    "line": 279,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -8808,7 +8853,7 @@
   {
     "module": "PyGi",
     "class": "DrawableOverrule",
-    "line": 367,
+    "line": 366,
     "bases": [
       "PyRx.Overrule"
     ],
@@ -8817,7 +8862,7 @@
   {
     "module": "PyGi",
     "class": "DrawableTraits",
-    "line": 383,
+    "line": 382,
     "bases": [
       "PyGi.SubEntityTraits"
     ],
@@ -8826,7 +8871,7 @@
   {
     "module": "PyGi",
     "class": "EdgeData",
-    "line": 411,
+    "line": 410,
     "bases": [
       "PyGi.Parameter"
     ],
@@ -8835,7 +8880,7 @@
   {
     "module": "PyGi",
     "class": "FaceData",
-    "line": 421,
+    "line": 420,
     "bases": [
       "PyGi.Parameter"
     ],
@@ -8844,7 +8889,7 @@
   {
     "module": "PyGi",
     "class": "FillType",
-    "line": 431,
+    "line": 430,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8853,7 +8898,7 @@
   {
     "module": "PyGi",
     "class": "FontFamily",
-    "line": 435,
+    "line": 434,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8862,7 +8907,7 @@
   {
     "module": "PyGi",
     "class": "FontPitch",
-    "line": 444,
+    "line": 443,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8871,7 +8916,7 @@
   {
     "module": "PyGi",
     "class": "Geometry",
-    "line": 449,
+    "line": 448,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -8880,7 +8925,7 @@
   {
     "module": "PyGi",
     "class": "GiAttributesFlags",
-    "line": 761,
+    "line": 760,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8889,7 +8934,7 @@
   {
     "module": "PyGi",
     "class": "GiDrawableType",
-    "line": 782,
+    "line": 780,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8898,21 +8943,21 @@
   {
     "module": "PyGi",
     "class": "GiGraphicsKernel",
-    "line": 797,
+    "line": 795,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyGi",
     "class": "GiKernelDescriptor",
-    "line": 812,
+    "line": 810,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyGi",
     "class": "HighlightStyle",
-    "line": 827,
+    "line": 825,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8921,7 +8966,7 @@
   {
     "module": "PyGi",
     "class": "Mapper",
-    "line": 835,
+    "line": 833,
     "bases": [
       "PyGi.Parameter"
     ],
@@ -8930,7 +8975,7 @@
   {
     "module": "PyGi",
     "class": "OrientationTransformBehavior",
-    "line": 845,
+    "line": 843,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8939,7 +8984,7 @@
   {
     "module": "PyGi",
     "class": "OrientationType",
-    "line": 850,
+    "line": 848,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8948,7 +8993,7 @@
   {
     "module": "PyGi",
     "class": "Parameter",
-    "line": 855,
+    "line": 853,
     "bases": [
       "PyRx.CopyOnWriteObject"
     ],
@@ -8957,14 +9002,14 @@
   {
     "module": "PyGi",
     "class": "PixelBGRA32Array",
-    "line": 869,
+    "line": 867,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyGi",
     "class": "Polyline",
-    "line": 888,
+    "line": 886,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -8973,7 +9018,7 @@
   {
     "module": "PyGi",
     "class": "PositionTransformBehavior",
-    "line": 898,
+    "line": 896,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8982,7 +9027,7 @@
   {
     "module": "PyGi",
     "class": "RegenType",
-    "line": 905,
+    "line": 903,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -8991,7 +9036,7 @@
   {
     "module": "PyGi",
     "class": "ScaleTransformBehavior",
-    "line": 913,
+    "line": 911,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -9000,7 +9045,7 @@
   {
     "module": "PyGi",
     "class": "SelectionFlags",
-    "line": 920,
+    "line": 918,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -9009,7 +9054,7 @@
   {
     "module": "PyGi",
     "class": "ShadowFlags",
-    "line": 924,
+    "line": 922,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -9018,7 +9063,7 @@
   {
     "module": "PyGi",
     "class": "SubEntityTraits",
-    "line": 930,
+    "line": 928,
     "bases": [
       "PyRx.RxObject"
     ],
@@ -9027,7 +9072,7 @@
   {
     "module": "PyGi",
     "class": "TextStyle",
-    "line": 985,
+    "line": 983,
     "bases": [
       "PyGi.Parameter"
     ],
@@ -9036,7 +9081,7 @@
   {
     "module": "PyGi",
     "class": "TransientDrawingMode",
-    "line": 1077,
+    "line": 1075,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -9045,14 +9090,14 @@
   {
     "module": "PyGi",
     "class": "TransientManager",
-    "line": 1086,
+    "line": 1084,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyGi",
     "class": "TransparencyMode",
-    "line": 1149,
+    "line": 1147,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -9061,7 +9106,7 @@
   {
     "module": "PyGi",
     "class": "VertexData",
-    "line": 1154,
+    "line": 1152,
     "bases": [
       "PyGi.Parameter"
     ],
@@ -9070,7 +9115,7 @@
   {
     "module": "PyGi",
     "class": "ViewportDraw",
-    "line": 1164,
+    "line": 1162,
     "bases": [
       "PyGi.CommonDraw"
     ],
@@ -9079,7 +9124,7 @@
   {
     "module": "PyGi",
     "class": "ViewportGeometry",
-    "line": 1190,
+    "line": 1188,
     "bases": [
       "PyGi.Geometry"
     ],
@@ -9088,7 +9133,7 @@
   {
     "module": "PyGi",
     "class": "Visibility",
-    "line": 1210,
+    "line": 1208,
     "bases": [
       "_BoostPythonEnum"
     ],
@@ -9097,7 +9142,7 @@
   {
     "module": "PyGi",
     "class": "WorldDraw",
-    "line": 1215,
+    "line": 1213,
     "bases": [
       "PyGi.CommonDraw"
     ],
@@ -9106,7 +9151,7 @@
   {
     "module": "PyGi",
     "class": "WorldGeometry",
-    "line": 1241,
+    "line": 1239,
     "bases": [
       "PyGi.Geometry"
     ],
@@ -9122,35 +9167,35 @@
   {
     "module": "PyGs",
     "class": "GraphicsKernel",
-    "line": 41,
+    "line": 47,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyGs",
     "class": "GsManager",
-    "line": 53,
-    "bases": [],
-    "is_enum": false
-  },
-  {
-    "module": "PyGs",
-    "class": "GsView",
     "line": 59,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyGs",
+    "class": "GsView",
+    "line": 65,
+    "bases": [],
+    "is_enum": false
+  },
+  {
+    "module": "PyGs",
     "class": "KernelDescriptor",
-    "line": 104,
+    "line": 110,
     "bases": [],
     "is_enum": false
   },
   {
     "module": "PyGs",
     "class": "ViewProjection",
-    "line": 115,
+    "line": 121,
     "bases": [
       "_BoostPythonEnum"
     ],

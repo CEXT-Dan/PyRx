@@ -1,0 +1,11 @@
+---
+module: PyGi
+class: Parameter
+verdict: FINDINGS
+pyi: pyrx/PyGi.pyi:853
+binding: PyRxCore/PyGiParameter.cpp:12
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyGiParameter.cpp:12 (binding side) vs AI/Data/classes_without_tests.json:2154-2157 (C++/SDK side)
+  Evidence: `PyGi` / `Parameter` is listed in `classes_without_tests.json:2154-2157` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. The binding itself matches across layers: `bases<PyRxCopyOnWriteObject>` with `no_init` at PyRxCore/PyGiParameter.cpp:12 matches the header base at PyRxCore/PyGiParameter.h:9, the `.pyi` base `PyRx.CopyOnWriteObject` at pyrx/PyGi.pyi:853, and the SDK `class AcGiParameter : public AcRxCopyOnWriteObject` at M:\Dev\ArxSdk\ARX2028\inc\acgiparameter.h:23; `no_init` matches the non-instantiable `__init__` at pyrx/PyGi.pyi:854-858 and the pointer-only constructor at PyRxCore/PyGiParameter.h:12, whose body delegates to `PyRxCopyOnWriteObject(ptr, autoDelete)` at PyRxCore/PyGiParameter.cpp:19-22; `cast` at PyRxCore/PyGiParameter.cpp:13 takes one `otherObject: PyRx.RxObject` argument (matching the `.pyi` at pyrx/PyGi.pyi:860-861 and the header signature at PyRxCore/PyGiParameter.h:17) and returns `PyRxCopyOnWriteObjectCast<PyGiParameter>` at PyRxCore/PyGiParameter.cpp:34-37; `className` at PyRxCore/PyGiParameter.cpp:14 returns `"AcGiParameter"` at PyRxCore/PyGiParameter.cpp:29-32, matching the header signature at PyRxCore/PyGiParameter.h:16 and the `.pyi` at pyrx/PyGi.pyi:862-863; `desc` at PyRxCore/PyGiParameter.cpp:15 forwards to `AcGiParameter::desc()` at PyRxCore/PyGiParameter.cpp:24-27 (declared via `ACRX_DECLARE_MEMBERS_READWRITE_EXPIMP` at M:\Dev\ArxSdk\ARX2028\inc\acgiparameter.h:28), matching the header signature at PyRxCore/PyGiParameter.h:15 and the `.pyi` at pyrx/PyGi.pyi:864-865; the SDK class declares no other bindable instance methods beyond its constructors/copy/assignment at M:\Dev\ArxSdk\ARX2028\inc\acgiparameter.h:30-32, and `impObj` at PyRxCore/PyGiParameter.cpp:39-45 correctly `static_cast`s to `AcGiParameter*`.
+  Proposed fix: Add a CAD test exercising `cast`/`className`/`desc` via a concrete subclass (e.g. `PyGi.EdgeData` or `PyGi.FaceData`), since `Parameter` itself is non-instantiable.

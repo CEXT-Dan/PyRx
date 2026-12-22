@@ -1,0 +1,26 @@
+---
+module: PyGe
+class: Vector3d
+verdict: FINDINGS
+pyi: pyrx/PyGe.pyi:4649
+binding: PyRxCore/PyAcGe.cpp:2103
+---
+## Findings
+- [BLOCKER] DEFAULT — PyRxCore/PyAcGe.cpp:2137 vs M:\Dev\ArxSdk\ARX2027\inc\gevec3d.h:131-132
+  Evidence: pyi says `rotateTo(self, vec: PyGe.Vector3d, axis: PyGe.Vector3d = PyGe.Vector3d.kIdentity, /) -> Matrix3d:` at pyrx/PyGe.pyi:4796-4798 and the `.def` DS.ARGS at PyRxCore/PyAcGe.cpp:2137 advertises the same default, but the `.def` supplies no `arg()` default for `axis`. The SDK declares `rotateTo(const AcGeVector3d& vec, const AcGeVector3d& axis = AcGeVector3d::identity()) const` (identity is the zero vector, matching the pyi doc at pyrx/PyGe.pyi:4803-4805), so calling `rotateTo(vec)` alone fails at runtime despite the stub.
+  Proposed fix: Add `arg("axis") = AcGeVector3dkIdentity()` (helper at PyRxCore/PyAcGe.cpp:1986-1989) to the `.def` at PyRxCore/PyAcGe.cpp:2137, then regenerate the `.pyi`.
+- [BLOCKER] SIG_DEF_VS_CPP — PyRxCore/PyAcGe.cpp:2139 vs M:\Dev\ArxSdk\ARX2027\inc\gevec3d.h:136-140
+  Evidence: pyi says `project(self, pln: PyGe.Vector3d, dir: PyGe.Vector3d, tol: PyGe.Tol = ..., /) -> Vector3d:` at pyrx/PyGe.pyi:4784, but the tol overload bound at PyRxCore/PyAcGe.cpp:2139 is `AcGeVector3d(AcGeVector3d::*)(const AcGeVector3d&, const AcGeVector3d&, const AcGeTol&, AcGeError&) const`, matching the SDK `project(const AcGeVector3d& planeNormal, const AcGeVector3d& projectDirection, const AcGeTol& tol, AcGeError& flag) const` at M:\Dev\ArxSdk\ARX2027\inc\gevec3d.h:138-140. The binding gives no default for the trailing `AcGeError&`, and neither DS.ARGS nor the pyi exposes a flag parameter, so the documented 3-argument call has no matching overload at runtime (only the 2-argument overload at PyRxCore/PyAcGe.cpp:2138 is callable).
+  Proposed fix: Wrap the 4-argument SDK overload in a helper that takes only `(planeNormal, dir, tol)` (with `tol` defaulted via `arg("tol") = getTol()`) and returns the `AcGeVector3d`, or bind a 3-argument helper supplying a local `AcGeError`; then regenerate the `.pyi`.
+- [BLOCKER] SIG_DEF_VS_CPP — PyRxCore/PyAcGe.cpp:2141 vs M:\Dev\ArxSdk\ARX2027\inc\gevec3d.h:143-145
+  Evidence: pyi says `orthoProject(self, planeNormal: PyGe.Vector3d, tol: PyGe.Tol = ..., /) -> Vector3d:` at pyrx/PyGe.pyi:4774, but the tol overload bound at PyRxCore/PyAcGe.cpp:2141 is `AcGeVector3d(AcGeVector3d::*)(const AcGeVector3d&, const AcGeTol&, AcGeError&) const`, matching the SDK `orthoProject(const AcGeVector3d& planeNormal, const AcGeTol& tol, AcGeError& flag) const` at M:\Dev\ArxSdk\ARX2027\inc\gevec3d.h:144-145. The binding gives no default for the trailing `AcGeError&`, and neither DS.ARGS nor the pyi exposes a flag parameter, so the documented 2-argument call has no matching overload at runtime (only the 1-argument overload at PyRxCore/PyAcGe.cpp:2140 is callable).
+  Proposed fix: Wrap the 3-argument SDK overload in a helper that takes only `(planeNormal, tol)` (with `tol` defaulted via `arg("tol") = getTol()`) and returns the `AcGeVector3d`; then regenerate the `.pyi`.
+- [WARNING] SIG_PYI_VS_DEF — PyRxCore/PyAcGe.cpp:2125 vs M:\Dev\ArxSdk\ARX2027\inc\gevec3d.h:94-95
+  Evidence: The `.def` at PyRxCore/PyAcGe.cpp:2125 binds `normalize` as `AcGeVector3d& (AcGeVector3d::*)(const AcGeTol& tol)` with `arg("AcGeTol") = getTol()`, matching the SDK `normalize(const AcGeTol& tol = AcGeContext::gTol)` at M:\Dev\ArxSdk\ARX2027\inc\gevec3d.h:94-95, but the pyi declares `def normalize(self, /) -> Vector3d:` at pyrx/PyGe.pyi:4767 with no `tol` parameter, so the optional tolerance accepted at runtime is invisible in the stub.
+  Proposed fix: Regenerate the `.pyi` (and give the `.def` a named `arg("tol") = getTol()`) so `normalize` is declared as `normalize(self, tol: PyGe.Tol = ..., /) -> Vector3d:`.
+- [WARNING] SIG_DEF_VS_CPP — PyRxCore/PyAcGe.cpp:2125,2127,2130,2131,2132,2133,2134,2142 vs M:\Dev\ArxSdk\ARX2027\inc\gevec3d.h:94,100,101,105-106,111-112,117-118,153-154
+  Evidence: The `.def` calls for `normalize`, `normal`, `isUnitLength`, `isZeroLength`, `isParallelTo`, `isCodirectionalTo`, `isPerpendicularTo` and `isEqualTo` use `arg("AcGeTol") = getTol()`, renaming the defaulted tolerance parameter to the C++ type name, while DS.ARGS and the pyi name it `tol` (e.g. pyrx/PyGe.pyi:4761, 4726, 4731, 4712, 4699, 4719, 4706), matching the SDK parameter name `tol` (e.g. M:\Dev\ArxSdk\ARX2027\inc\gevec3d.h:94, 153-154). Keyword calls using `tol=` therefore do not match the runtime argument name.
+  Proposed fix: Use `arg("tol") = getTol()` instead of `arg("AcGeTol") = getTol()` at PyRxCore/PyAcGe.cpp:2125,2127,2130,2131,2132,2133,2134,2142.
+- [WARNING] SIG_DEF_VS_CPP — PyRxCore/PyAcGe.cpp:2139 vs M:\Dev\ArxSdk\ARX2027\inc\gevec3d.h:136-140
+  Evidence: The DS.ARGS at PyRxCore/PyAcGe.cpp:2139 names the first `project` parameter `"pln: PyGe.Vector3d"` and the pyi repeats it as `pln: PyGe.Vector3d` at pyrx/PyGe.pyi:4784, but the SDK parameter is `const AcGeVector3d& planeNormal` at M:\Dev\ArxSdk\ARX2027\inc\gevec3d.h:136-137 (and the pyi doc at pyrx/PyGe.pyi:4786-4789 itself says "plane with normal planeNormal"). The misleading `pln` name suggests a `PlanarEnt`, which is not accepted.
+  Proposed fix: Rename the first DS.ARGS parameter to `"planeNormal: PyGe.Vector3d"` at PyRxCore/PyAcGe.cpp:2139 and regenerate the `.pyi`.

@@ -1,0 +1,4930 @@
+[
+  {
+    "module": "PyAp",
+    "class": "Application",
+    "shard": "AI/Data/review/PyAp_Application.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "AutoDocLock",
+    "shard": "AI/Data/review/PyAp_AutoDocLock.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "CmdFlags",
+    "shard": "AI/Data/review/PyAp_CmdFlags.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "DocManager",
+    "shard": "AI/Data/review/PyAp_DocManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "DocManagerReactor",
+    "shard": "AI/Data/review/PyAp_DocManagerReactor.md",
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
+  },
+  {
+    "module": "PyAp",
+    "class": "Document",
+    "shard": "AI/Data/review/PyAp_Document.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "DocumentIterator",
+    "shard": "AI/Data/review/PyAp_DocumentIterator.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "Internal",
+    "shard": "AI/Data/review/PyAp_Internal.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "LayerFilter",
+    "shard": "AI/Data/review/PyAp_LayerFilter.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "LayerFilterManager",
+    "shard": "AI/Data/review/PyAp_LayerFilterManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "LayerGroup",
+    "shard": "AI/Data/review/PyAp_LayerGroup.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "LayoutManager",
+    "shard": "AI/Data/review/PyAp_LayoutManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "Palette",
+    "shard": "AI/Data/review/PyAp_Palette.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "PaletteSet",
+    "shard": "AI/Data/review/PyAp_PaletteSet.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "ResourceOverride",
+    "shard": "AI/Data/review/PyAp_ResourceOverride.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAp",
+    "class": "TransactionManager",
+    "shard": "AI/Data/review/PyAp_TransactionManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "Acad3DFace",
+    "shard": "AI/Data/review/PyAx_Acad3DFace.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "Acad3DPolyline",
+    "shard": "AI/Data/review/PyAx_Acad3DPolyline.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "Acad3DSolid",
+    "shard": "AI/Data/review/PyAx_Acad3DSolid.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadAcCmColor",
+    "shard": "AI/Data/review/PyAx_AcadAcCmColor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadApplication",
+    "shard": "AI/Data/review/PyAx_AcadApplication.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadArc",
+    "shard": "AI/Data/review/PyAx_AcadArc.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadAttribute",
+    "shard": "AI/Data/review/PyAx_AcadAttribute.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadAttributeReference",
+    "shard": "AI/Data/review/PyAx_AcadAttributeReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadBlock",
+    "shard": "AI/Data/review/PyAx_AcadBlock.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadBlockReference",
+    "shard": "AI/Data/review/PyAx_AcadBlockReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadBlocks",
+    "shard": "AI/Data/review/PyAx_AcadBlocks.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadCircle",
+    "shard": "AI/Data/review/PyAx_AcadCircle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDatabase",
+    "shard": "AI/Data/review/PyAx_AcadDatabase.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDatabasePreferences",
+    "shard": "AI/Data/review/PyAx_AcadDatabasePreferences.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDictionaries",
+    "shard": "AI/Data/review/PyAx_AcadDictionaries.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDictionary",
+    "shard": "AI/Data/review/PyAx_AcadDictionary.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDim3PointAngular",
+    "shard": "AI/Data/review/PyAx_AcadDim3PointAngular.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDimAligned",
+    "shard": "AI/Data/review/PyAx_AcadDimAligned.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDimAngular",
+    "shard": "AI/Data/review/PyAx_AcadDimAngular.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDimArcLength",
+    "shard": "AI/Data/review/PyAx_AcadDimArcLength.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDimDiametric",
+    "shard": "AI/Data/review/PyAx_AcadDimDiametric.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDimOrdinate",
+    "shard": "AI/Data/review/PyAx_AcadDimOrdinate.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDimRadial",
+    "shard": "AI/Data/review/PyAx_AcadDimRadial.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDimRadialLarge",
+    "shard": "AI/Data/review/PyAx_AcadDimRadialLarge.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDimRotated",
+    "shard": "AI/Data/review/PyAx_AcadDimRotated.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDimStyle",
+    "shard": "AI/Data/review/PyAx_AcadDimStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDimStyles",
+    "shard": "AI/Data/review/PyAx_AcadDimStyles.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDimension",
+    "shard": "AI/Data/review/PyAx_AcadDimension.md",
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDocument",
+    "shard": "AI/Data/review/PyAx_AcadDocument.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDocuments",
+    "shard": "AI/Data/review/PyAx_AcadDocuments.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadDynamicBlockReferenceProperty",
+    "shard": "AI/Data/review/PyAx_AcadDynamicBlockReferenceProperty.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadEllipse",
+    "shard": "AI/Data/review/PyAx_AcadEllipse.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadEntity",
+    "shard": "AI/Data/review/PyAx_AcadEntity.md",
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadExternalReference",
+    "shard": "AI/Data/review/PyAx_AcadExternalReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadGroup",
+    "shard": "AI/Data/review/PyAx_AcadGroup.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadGroups",
+    "shard": "AI/Data/review/PyAx_AcadGroups.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadHatch",
+    "shard": "AI/Data/review/PyAx_AcadHatch.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadHyperlink",
+    "shard": "AI/Data/review/PyAx_AcadHyperlink.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadHyperlinks",
+    "shard": "AI/Data/review/PyAx_AcadHyperlinks.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadIdPair",
+    "shard": "AI/Data/review/PyAx_AcadIdPair.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadLWPolyline",
+    "shard": "AI/Data/review/PyAx_AcadLWPolyline.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadLayer",
+    "shard": "AI/Data/review/PyAx_AcadLayer.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadLayers",
+    "shard": "AI/Data/review/PyAx_AcadLayers.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadLayout",
+    "shard": "AI/Data/review/PyAx_AcadLayout.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadLayouts",
+    "shard": "AI/Data/review/PyAx_AcadLayouts.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadLeader",
+    "shard": "AI/Data/review/PyAx_AcadLeader.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadLine",
+    "shard": "AI/Data/review/PyAx_AcadLine.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadLineType",
+    "shard": "AI/Data/review/PyAx_AcadLineType.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadLineTypes",
+    "shard": "AI/Data/review/PyAx_AcadLineTypes.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadMInsertBlock",
+    "shard": "AI/Data/review/PyAx_AcadMInsertBlock.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadMLeader",
+    "shard": "AI/Data/review/PyAx_AcadMLeader.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadMLeaderStyle",
+    "shard": "AI/Data/review/PyAx_AcadMLeaderStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadMLine",
+    "shard": "AI/Data/review/PyAx_AcadMLine.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadMText",
+    "shard": "AI/Data/review/PyAx_AcadMText.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadMaterial",
+    "shard": "AI/Data/review/PyAx_AcadMaterial.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadMaterials",
+    "shard": "AI/Data/review/PyAx_AcadMaterials.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadMenuBar",
+    "shard": "AI/Data/review/PyAx_AcadMenuBar.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadMenuGroup",
+    "shard": "AI/Data/review/PyAx_AcadMenuGroup.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadMenuGroups",
+    "shard": "AI/Data/review/PyAx_AcadMenuGroups.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadObject",
+    "shard": "AI/Data/review/PyAx_AcadObject.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPViewport",
+    "shard": "AI/Data/review/PyAx_AcadPViewport.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPlot",
+    "shard": "AI/Data/review/PyAx_AcadPlot.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPlotConfiguration",
+    "shard": "AI/Data/review/PyAx_AcadPlotConfiguration.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPlotConfigurations",
+    "shard": "AI/Data/review/PyAx_AcadPlotConfigurations.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPoint",
+    "shard": "AI/Data/review/PyAx_AcadPoint.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPolyfaceMesh",
+    "shard": "AI/Data/review/PyAx_AcadPolyfaceMesh.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPolygonMesh",
+    "shard": "AI/Data/review/PyAx_AcadPolygonMesh.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPolyline",
+    "shard": "AI/Data/review/PyAx_AcadPolyline.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPopupMenu",
+    "shard": "AI/Data/review/PyAx_AcadPopupMenu.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPopupMenuItem",
+    "shard": "AI/Data/review/PyAx_AcadPopupMenuItem.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPopupMenus",
+    "shard": "AI/Data/review/PyAx_AcadPopupMenus.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPreferences",
+    "shard": "AI/Data/review/PyAx_AcadPreferences.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPreferencesDisplay",
+    "shard": "AI/Data/review/PyAx_AcadPreferencesDisplay.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPreferencesDrafting",
+    "shard": "AI/Data/review/PyAx_AcadPreferencesDrafting.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPreferencesFiles",
+    "shard": "AI/Data/review/PyAx_AcadPreferencesFiles.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPreferencesOpenSave",
+    "shard": "AI/Data/review/PyAx_AcadPreferencesOpenSave.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPreferencesOutput",
+    "shard": "AI/Data/review/PyAx_AcadPreferencesOutput.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPreferencesProfiles",
+    "shard": "AI/Data/review/PyAx_AcadPreferencesProfiles.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPreferencesSelection",
+    "shard": "AI/Data/review/PyAx_AcadPreferencesSelection.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPreferencesSystem",
+    "shard": "AI/Data/review/PyAx_AcadPreferencesSystem.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadPreferencesUser",
+    "shard": "AI/Data/review/PyAx_AcadPreferencesUser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadRasterImage",
+    "shard": "AI/Data/review/PyAx_AcadRasterImage.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadRay",
+    "shard": "AI/Data/review/PyAx_AcadRay.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadRegion",
+    "shard": "AI/Data/review/PyAx_AcadRegion.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadRegisteredApplication",
+    "shard": "AI/Data/review/PyAx_AcadRegisteredApplication.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadRegisteredApplications",
+    "shard": "AI/Data/review/PyAx_AcadRegisteredApplications.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadSection",
+    "shard": "AI/Data/review/PyAx_AcadSection.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadSectionManager",
+    "shard": "AI/Data/review/PyAx_AcadSectionManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadSectionSettings",
+    "shard": "AI/Data/review/PyAx_AcadSectionSettings.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadSectionTypeSettings",
+    "shard": "AI/Data/review/PyAx_AcadSectionTypeSettings.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadSecurityParams",
+    "shard": "AI/Data/review/PyAx_AcadSecurityParams.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadSelectionSet",
+    "shard": "AI/Data/review/PyAx_AcadSelectionSet.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadSelectionSets",
+    "shard": "AI/Data/review/PyAx_AcadSelectionSets.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadShape",
+    "shard": "AI/Data/review/PyAx_AcadShape.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadSolid",
+    "shard": "AI/Data/review/PyAx_AcadSolid.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadSortentsTable",
+    "shard": "AI/Data/review/PyAx_AcadSortentsTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadSpline",
+    "shard": "AI/Data/review/PyAx_AcadSpline.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadState",
+    "shard": "AI/Data/review/PyAx_AcadState.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadSummaryInfo",
+    "shard": "AI/Data/review/PyAx_AcadSummaryInfo.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadTable",
+    "shard": "AI/Data/review/PyAx_AcadTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadTableStyle",
+    "shard": "AI/Data/review/PyAx_AcadTableStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadText",
+    "shard": "AI/Data/review/PyAx_AcadText.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadTextStyle",
+    "shard": "AI/Data/review/PyAx_AcadTextStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadTextStyles",
+    "shard": "AI/Data/review/PyAx_AcadTextStyles.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadTolerance",
+    "shard": "AI/Data/review/PyAx_AcadTolerance.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadToolbar",
+    "shard": "AI/Data/review/PyAx_AcadToolbar.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadToolbarItem",
+    "shard": "AI/Data/review/PyAx_AcadToolbarItem.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadToolbars",
+    "shard": "AI/Data/review/PyAx_AcadToolbars.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadTrace",
+    "shard": "AI/Data/review/PyAx_AcadTrace.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadUCS",
+    "shard": "AI/Data/review/PyAx_AcadUCS.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadUCSs",
+    "shard": "AI/Data/review/PyAx_AcadUCSs.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadUtility",
+    "shard": "AI/Data/review/PyAx_AcadUtility.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadView",
+    "shard": "AI/Data/review/PyAx_AcadView.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadViewport",
+    "shard": "AI/Data/review/PyAx_AcadViewport.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadViewports",
+    "shard": "AI/Data/review/PyAx_AcadViewports.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadViews",
+    "shard": "AI/Data/review/PyAx_AcadViews.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadXRecord",
+    "shard": "AI/Data/review/PyAx_AcadXRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "AcadXline",
+    "shard": "AI/Data/review/PyAx_AcadXline.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "ModelSpace",
+    "shard": "AI/Data/review/PyAx_ModelSpace.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyAx",
+    "class": "PaperSpace",
+    "shard": "AI/Data/review/PyAx_PaperSpace.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Brep",
+    "shard": "AI/Data/review/PyBr_Brep.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Complex",
+    "shard": "AI/Data/review/PyBr_Complex.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "ComplexShellTraverser",
+    "shard": "AI/Data/review/PyBr_ComplexShellTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "ComplexTraverser",
+    "shard": "AI/Data/review/PyBr_ComplexTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Edge",
+    "shard": "AI/Data/review/PyBr_Edge.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "EdgeLoopTraverser",
+    "shard": "AI/Data/review/PyBr_EdgeLoopTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "EdgeTraverser",
+    "shard": "AI/Data/review/PyBr_EdgeTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Element",
+    "shard": "AI/Data/review/PyBr_Element.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Element2d",
+    "shard": "AI/Data/review/PyBr_Element2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Element2dNodeTraverser",
+    "shard": "AI/Data/review/PyBr_Element2dNodeTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Entity",
+    "shard": "AI/Data/review/PyBr_Entity.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Face",
+    "shard": "AI/Data/review/PyBr_Face.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "FaceLoopTraverser",
+    "shard": "AI/Data/review/PyBr_FaceLoopTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "FaceTraverser",
+    "shard": "AI/Data/review/PyBr_FaceTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Hit",
+    "shard": "AI/Data/review/PyBr_Hit.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Loop",
+    "shard": "AI/Data/review/PyBr_Loop.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "LoopEdgeTraverser",
+    "shard": "AI/Data/review/PyBr_LoopEdgeTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "LoopVertexTraverser",
+    "shard": "AI/Data/review/PyBr_LoopVertexTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "MassProps",
+    "shard": "AI/Data/review/PyBr_MassProps.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Mesh",
+    "shard": "AI/Data/review/PyBr_Mesh.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Mesh2d",
+    "shard": "AI/Data/review/PyBr_Mesh2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Mesh2dElement2dTraverser",
+    "shard": "AI/Data/review/PyBr_Mesh2dElement2dTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "MeshEntity",
+    "shard": "AI/Data/review/PyBr_MeshEntity.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Node",
+    "shard": "AI/Data/review/PyBr_Node.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Shell",
+    "shard": "AI/Data/review/PyBr_Shell.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "ShellFaceTraverser",
+    "shard": "AI/Data/review/PyBr_ShellFaceTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "ShellTraverser",
+    "shard": "AI/Data/review/PyBr_ShellTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Traverser",
+    "shard": "AI/Data/review/PyBr_Traverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "Vertex",
+    "shard": "AI/Data/review/PyBr_Vertex.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "VertexEdgeTraverser",
+    "shard": "AI/Data/review/PyBr_VertexEdgeTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "VertexLoopTraverser",
+    "shard": "AI/Data/review/PyBr_VertexLoopTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBr",
+    "class": "VertexTraverser",
+    "shard": "AI/Data/review/PyBr_VertexTraverser.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "BlockParameter",
+    "shard": "AI/Data/review/PyBrx_BlockParameter.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "Constraint",
+    "shard": "AI/Data/review/PyBrx_Constraint.md",
+    "verdict": "CLEAN",
+    "reviewed_at": "2026-12-21"
+  },
+  {
+    "module": "PyBrx",
+    "class": "ConstraintArgument",
+    "shard": "AI/Data/review/PyBrx_ConstraintArgument.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "ConstraintsGroup",
+    "shard": "AI/Data/review/PyBrx_ConstraintsGroup.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "Core",
+    "shard": "AI/Data/review/PyBrx_Core.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "DbProperties",
+    "shard": "AI/Data/review/PyBrx_DbProperties.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "DesignTable",
+    "shard": "AI/Data/review/PyBrx_DesignTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "DesignTableConfiguration",
+    "shard": "AI/Data/review/PyBrx_DesignTableConfiguration.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "DesignTableConfigurationEntry",
+    "shard": "AI/Data/review/PyBrx_DesignTableConfigurationEntry.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "MechanicalPropertyDefinition",
+    "shard": "AI/Data/review/PyBrx_MechanicalPropertyDefinition.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "MechanicalPropertySet",
+    "shard": "AI/Data/review/PyBrx_MechanicalPropertySet.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "PyBrxPanel",
+    "shard": "AI/Data/review/PyBrx_PyBrxPanel.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrx",
+    "class": "Variable",
+    "shard": "AI/Data/review/PyBrx_Variable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimAssets",
+    "shard": "AI/Data/review/PyBrxBim_BimAssets.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimBuilding",
+    "shard": "AI/Data/review/PyBrxBim_BimBuilding.md",
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimClassification",
+    "shard": "AI/Data/review/PyBrxBim_BimClassification.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimComposition",
+    "shard": "AI/Data/review/PyBrxBim_BimComposition.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimHatchPattern",
+    "shard": "AI/Data/review/PyBrxBim_BimHatchPattern.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimInformationalAssets",
+    "shard": "AI/Data/review/PyBrxBim_BimInformationalAssets.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimLinearGeometry",
+    "shard": "AI/Data/review/PyBrxBim_BimLinearGeometry.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimMaterial",
+    "shard": "AI/Data/review/PyBrxBim_BimMaterial.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimNameSpaces",
+    "shard": "AI/Data/review/PyBrxBim_BimNameSpaces.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimObject",
+    "shard": "AI/Data/review/PyBrxBim_BimObject.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimPly",
+    "shard": "AI/Data/review/PyBrxBim_BimPly.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimPolicies",
+    "shard": "AI/Data/review/PyBrxBim_BimPolicies.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimProfile",
+    "shard": "AI/Data/review/PyBrxBim_BimProfile.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimRoom",
+    "shard": "AI/Data/review/PyBrxBim_BimRoom.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimSpace",
+    "shard": "AI/Data/review/PyBrxBim_BimSpace.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimSpatialLocation",
+    "shard": "AI/Data/review/PyBrxBim_BimSpatialLocation.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BimStory",
+    "shard": "AI/Data/review/PyBrxBim_BimStory.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BrxBimAttributeSet",
+    "shard": "AI/Data/review/PyBrxBim_BrxBimAttributeSet.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "BrxBimDialogs",
+    "shard": "AI/Data/review/PyBrxBim_BrxBimDialogs.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "Core",
+    "shard": "AI/Data/review/PyBrxBim_Core.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcBinary",
+    "shard": "AI/Data/review/PyBrxBim_IfcBinary.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcEntity",
+    "shard": "AI/Data/review/PyBrxBim_IfcEntity.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcEntityDesc",
+    "shard": "AI/Data/review/PyBrxBim_IfcEntityDesc.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcEnumValue",
+    "shard": "AI/Data/review/PyBrxBim_IfcEnumValue.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcExportContext",
+    "shard": "AI/Data/review/PyBrxBim_IfcExportContext.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcExportOptions",
+    "shard": "AI/Data/review/PyBrxBim_IfcExportOptions.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcExportReactor",
+    "shard": "AI/Data/review/PyBrxBim_IfcExportReactor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcGuid",
+    "shard": "AI/Data/review/PyBrxBim_IfcGuid.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcHeader",
+    "shard": "AI/Data/review/PyBrxBim_IfcHeader.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcImportContext",
+    "shard": "AI/Data/review/PyBrxBim_IfcImportContext.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcImportInfo",
+    "shard": "AI/Data/review/PyBrxBim_IfcImportInfo.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcImportOptions",
+    "shard": "AI/Data/review/PyBrxBim_IfcImportOptions.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcImportReactor",
+    "shard": "AI/Data/review/PyBrxBim_IfcImportReactor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcLogical",
+    "shard": "AI/Data/review/PyBrxBim_IfcLogical.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcModel",
+    "shard": "AI/Data/review/PyBrxBim_IfcModel.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcProjectData",
+    "shard": "AI/Data/review/PyBrxBim_IfcProjectData.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcSelectValue",
+    "shard": "AI/Data/review/PyBrxBim_IfcSelectValue.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcSelectorDesc",
+    "shard": "AI/Data/review/PyBrxBim_IfcSelectorDesc.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcString",
+    "shard": "AI/Data/review/PyBrxBim_IfcString.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcVariant",
+    "shard": "AI/Data/review/PyBrxBim_IfcVariant.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcVectorDesc",
+    "shard": "AI/Data/review/PyBrxBim_IfcVectorDesc.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "IfcVectorValue",
+    "shard": "AI/Data/review/PyBrxBim_IfcVectorValue.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxBim",
+    "class": "PyBrxBimPropertySets",
+    "shard": "AI/Data/review/PyBrxBim_PyBrxBimPropertySets.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvAttribVariant",
+    "shard": "AI/Data/review/PyBrxCv_CvAttribVariant.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvCivil3dConverter",
+    "shard": "AI/Data/review/PyBrxCv_CvCivil3dConverter.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvCivil3dEntityInfo",
+    "shard": "AI/Data/review/PyBrxCv_CvCivil3dEntityInfo.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDb3dAlignment",
+    "shard": "AI/Data/review/PyBrxCv_CvDb3dAlignment.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbCurve",
+    "shard": "AI/Data/review/PyBrxCv_CvDbCurve.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbCurveLabelStyleManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbCurveLabelStyleManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbEntity",
+    "shard": "AI/Data/review/PyBrxCv_CvDbEntity.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbFileFormatManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbFileFormatManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbGrading",
+    "shard": "AI/Data/review/PyBrxCv_CvDbGrading.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbHAlignment",
+    "shard": "AI/Data/review/PyBrxCv_CvDbHAlignment.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbHAlignmentArc",
+    "shard": "AI/Data/review/PyBrxCv_CvDbHAlignmentArc.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbHAlignmentCurve",
+    "shard": "AI/Data/review/PyBrxCv_CvDbHAlignmentCurve.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbHAlignmentElement",
+    "shard": "AI/Data/review/PyBrxCv_CvDbHAlignmentElement.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbHAlignmentLine",
+    "shard": "AI/Data/review/PyBrxCv_CvDbHAlignmentLine.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbHAlignmentPI",
+    "shard": "AI/Data/review/PyBrxCv_CvDbHAlignmentPI.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbHAlignmentSCS",
+    "shard": "AI/Data/review/PyBrxCv_CvDbHAlignmentSCS.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbHAlignmentSSCSS",
+    "shard": "AI/Data/review/PyBrxCv_CvDbHAlignmentSSCSS.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbHAlignmentSTS",
+    "shard": "AI/Data/review/PyBrxCv_CvDbHAlignmentSTS.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbHAlignmentSpiral",
+    "shard": "AI/Data/review/PyBrxCv_CvDbHAlignmentSpiral.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbLabelStyle",
+    "shard": "AI/Data/review/PyBrxCv_CvDbLabelStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbLabelStyleArrow",
+    "shard": "AI/Data/review/PyBrxCv_CvDbLabelStyleArrow.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbLabelStyleBlock",
+    "shard": "AI/Data/review/PyBrxCv_CvDbLabelStyleBlock.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbLabelStyleComponent",
+    "shard": "AI/Data/review/PyBrxCv_CvDbLabelStyleComponent.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbLabelStyleLine",
+    "shard": "AI/Data/review/PyBrxCv_CvDbLabelStyleLine.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbLabelStyleText",
+    "shard": "AI/Data/review/PyBrxCv_CvDbLabelStyleText.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbLineLabelStyleManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbLineLabelStyleManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbObject",
+    "shard": "AI/Data/review/PyBrxCv_CvDbObject.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbObjectManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbObjectManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbPoint",
+    "shard": "AI/Data/review/PyBrxCv_CvDbPoint.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbPointGroup",
+    "shard": "AI/Data/review/PyBrxCv_CvDbPointGroup.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbPointGroupManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbPointGroupManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbPointLabelStyleManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbPointLabelStyleManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbPointReferencedEntity",
+    "shard": "AI/Data/review/PyBrxCv_CvDbPointReferencedEntity.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbStringLine",
+    "shard": "AI/Data/review/PyBrxCv_CvDbStringLine.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbStringLineManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbStringLineManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbStyle",
+    "shard": "AI/Data/review/PyBrxCv_CvDbStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbStyleManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbStyleManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbStylePartDisplaySettings",
+    "shard": "AI/Data/review/PyBrxCv_CvDbStylePartDisplaySettings.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbSubObject",
+    "shard": "AI/Data/review/PyBrxCv_CvDbSubObject.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbSurfaceContourLabelStyleManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbSurfaceContourLabelStyleManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbSurfaceElevationLabelStyleManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbSurfaceElevationLabelStyleManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbSurfaceSlopeLabelStyleManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbSurfaceSlopeLabelStyleManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbSymbolStyle",
+    "shard": "AI/Data/review/PyBrxCv_CvDbSymbolStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbSymbolStyleManager",
+    "shard": "AI/Data/review/PyBrxCv_CvDbSymbolStyleManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurface",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceBoundary",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceBoundary.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceBreakline",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceBreakline.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceConstraint",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceConstraint.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinition",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinition.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionAddDrawingObjects",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionAddDrawingObjects.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionAddFromFiles",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionAddFromFiles.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionAddFromPointClouds",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionAddFromPointClouds.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionAddLine",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionAddLine.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionAddLines",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionAddLines.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionAddPoint",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionAddPoint.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionAddPointGroups",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionAddPointGroups.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionAddPoints",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionAddPoints.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionCreateFromC3D",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionCreateFromC3D.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionCreateFromFaces",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionCreateFromFaces.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionCreateFromLandXML",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionCreateFromLandXML.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionDeleteEdge",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionDeleteEdge.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionDeleteEdges",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionDeleteEdges.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionDeletePoint",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionDeletePoint.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionGroupDefs",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionGroupDefs.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionModifyPointElevation",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionModifyPointElevation.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionModifyPointsElevation",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionModifyPointsElevation.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionModifyPointsElevations",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionModifyPointsElevations.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionMovePoint",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionMovePoint.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionMovePoints",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionMovePoints.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionRemoveElevations",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionRemoveElevations.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionRemoveOuterEdges",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionRemoveOuterEdges.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionRiseLower",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionRiseLower.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionSwapEdge",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionSwapEdge.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionTransform",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionTransform.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceDefinitionTrianglesVisibility",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceDefinitionTrianglesVisibility.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbTinSurfaceWall",
+    "shard": "AI/Data/review/PyBrxCv_CvDbTinSurfaceWall.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbVAlignment",
+    "shard": "AI/Data/review/PyBrxCv_CvDbVAlignment.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbVAlignmentArc",
+    "shard": "AI/Data/review/PyBrxCv_CvDbVAlignmentArc.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbVAlignmentCurve",
+    "shard": "AI/Data/review/PyBrxCv_CvDbVAlignmentCurve.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbVAlignmentElement",
+    "shard": "AI/Data/review/PyBrxCv_CvDbVAlignmentElement.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbVAlignmentPVI",
+    "shard": "AI/Data/review/PyBrxCv_CvDbVAlignmentPVI.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbVAlignmentParabola",
+    "shard": "AI/Data/review/PyBrxCv_CvDbVAlignmentParabola.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbVAlignmentTangent",
+    "shard": "AI/Data/review/PyBrxCv_CvDbVAlignmentTangent.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbVAlignmentView",
+    "shard": "AI/Data/review/PyBrxCv_CvDbVAlignmentView.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbView",
+    "shard": "AI/Data/review/PyBrxCv_CvDbView.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvDbVolumeSurface",
+    "shard": "AI/Data/review/PyBrxCv_CvDbVolumeSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvGradingRule",
+    "shard": "AI/Data/review/PyBrxCv_CvGradingRule.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvGradingSlopeOffsetRule",
+    "shard": "AI/Data/review/PyBrxCv_CvGradingSlopeOffsetRule.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvGradingSlopeSurfaceRule",
+    "shard": "AI/Data/review/PyBrxCv_CvGradingSlopeSurfaceRule.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvStationEquation",
+    "shard": "AI/Data/review/PyBrxCv_CvStationEquation.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvStationEquations",
+    "shard": "AI/Data/review/PyBrxCv_CvStationEquations.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvTinPoint",
+    "shard": "AI/Data/review/PyBrxCv_CvTinPoint.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyBrxCv",
+    "class": "CvTinTriangle",
+    "shard": "AI/Data/review/PyBrxCv_CvTinTriangle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AbstractViewTable",
+    "shard": "AI/Data/review/PyDb_AbstractViewTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AbstractViewTableRecord",
+    "shard": "AI/Data/review/PyDb_AbstractViewTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AcValue",
+    "shard": "AI/Data/review/PyDb_AcValue.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AdsName",
+    "shard": "AI/Data/review/PyDb_AdsName.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AlignedDimension",
+    "shard": "AI/Data/review/PyDb_AlignedDimension.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AnnotationScale",
+    "shard": "AI/Data/review/PyDb_AnnotationScale.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Arc",
+    "shard": "AI/Data/review/PyDb_Arc.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ArcDimension",
+    "shard": "AI/Data/review/PyDb_ArcDimension.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AssocAction",
+    "shard": "AI/Data/review/PyDb_AssocAction.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AssocDependency",
+    "shard": "AI/Data/review/PyDb_AssocDependency.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AssocNetwork",
+    "shard": "AI/Data/review/PyDb_AssocNetwork.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AssocPersSubentIdPE",
+    "shard": "AI/Data/review/PyDb_AssocPersSubentIdPE.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AssocValueDependency",
+    "shard": "AI/Data/review/PyDb_AssocValueDependency.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AssocVariable",
+    "shard": "AI/Data/review/PyDb_AssocVariable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AttributeDefinition",
+    "shard": "AI/Data/review/PyDb_AttributeDefinition.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AttributeReference",
+    "shard": "AI/Data/review/PyDb_AttributeReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "AutoWorkingDatabase",
+    "shard": "AI/Data/review/PyDb_AutoWorkingDatabase.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "BlockBegin",
+    "shard": "AI/Data/review/PyDb_BlockBegin.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "BlockEnd",
+    "shard": "AI/Data/review/PyDb_BlockEnd.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "BlockReference",
+    "shard": "AI/Data/review/PyDb_BlockReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "BlockTable",
+    "shard": "AI/Data/review/PyDb_BlockTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "BlockTableRecord",
+    "shard": "AI/Data/review/PyDb_BlockTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "BlockTableRecordIterator",
+    "shard": "AI/Data/review/PyDb_BlockTableRecordIterator.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "BlockUserParameter",
+    "shard": "AI/Data/review/PyDb_BlockUserParameter.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Body",
+    "shard": "AI/Data/review/PyDb_Body.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Cell",
+    "shard": "AI/Data/review/PyDb_Cell.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "CellRange",
+    "shard": "AI/Data/review/PyDb_CellRange.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Circle",
+    "shard": "AI/Data/review/PyDb_Circle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Color",
+    "shard": "AI/Data/review/PyDb_Color.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Core",
+    "shard": "AI/Data/review/PyDb_Core.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Curve",
+    "shard": "AI/Data/review/PyDb_Curve.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DataLink",
+    "shard": "AI/Data/review/PyDb_DataLink.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DataLinkManager",
+    "shard": "AI/Data/review/PyDb_DataLinkManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Database",
+    "shard": "AI/Data/review/PyDb_Database.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DatabaseReactor",
+    "shard": "AI/Data/review/PyDb_DatabaseReactor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DatabaseSummaryInfo",
+    "shard": "AI/Data/review/PyDb_DatabaseSummaryInfo.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DatabaseSummaryInfoIterator",
+    "shard": "AI/Data/review/PyDb_DatabaseSummaryInfoIterator.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Date",
+    "shard": "AI/Data/review/PyDb_Date.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DbObject",
+    "shard": "AI/Data/review/PyDb_DbObject.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DbObjectCloseScope",
+    "shard": "AI/Data/review/PyDb_DbObjectCloseScope.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DbObjectOverrule",
+    "shard": "AI/Data/review/PyDb_DbObjectOverrule.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DbObjectReactor",
+    "shard": "AI/Data/review/PyDb_DbObjectReactor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DetailSymbol",
+    "shard": "AI/Data/review/PyDb_DetailSymbol.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DiametricDimension",
+    "shard": "AI/Data/review/PyDb_DiametricDimension.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DictUtil",
+    "shard": "AI/Data/review/PyDb_DictUtil.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Dictionary",
+    "shard": "AI/Data/review/PyDb_Dictionary.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DictionaryIterator",
+    "shard": "AI/Data/review/PyDb_DictionaryIterator.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DictionaryWithDefault",
+    "shard": "AI/Data/review/PyDb_DictionaryWithDefault.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DimAssoc",
+    "shard": "AI/Data/review/PyDb_DimAssoc.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DimStyleTable",
+    "shard": "AI/Data/review/PyDb_DimStyleTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DimStyleTableRecord",
+    "shard": "AI/Data/review/PyDb_DimStyleTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Dimension",
+    "shard": "AI/Data/review/PyDb_Dimension.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DynBlockReference",
+    "shard": "AI/Data/review/PyDb_DynBlockReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DynBlockReferenceProperty",
+    "shard": "AI/Data/review/PyDb_DynBlockReferenceProperty.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "DynBlockTableRecord",
+    "shard": "AI/Data/review/PyDb_DynBlockTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Ellipse",
+    "shard": "AI/Data/review/PyDb_Ellipse.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Entity",
+    "shard": "AI/Data/review/PyDb_Entity.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "EntityColor",
+    "shard": "AI/Data/review/PyDb_EntityColor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "EntityHyperlinkPE",
+    "shard": "AI/Data/review/PyDb_EntityHyperlinkPE.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "EntityReactor",
+    "shard": "AI/Data/review/PyDb_EntityReactor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ErrorStatusException",
+    "shard": "AI/Data/review/PyDb_ErrorStatusException.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "EvalConnectable",
+    "shard": "AI/Data/review/PyDb_EvalConnectable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "EvalExpr",
+    "shard": "AI/Data/review/PyDb_EvalExpr.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "EvalGraph",
+    "shard": "AI/Data/review/PyDb_EvalGraph.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "EvalVariant",
+    "shard": "AI/Data/review/PyDb_EvalVariant.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Extents",
+    "shard": "AI/Data/review/PyDb_Extents.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Extents2d",
+    "shard": "AI/Data/review/PyDb_Extents2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ExtrudedSurface",
+    "shard": "AI/Data/review/PyDb_ExtrudedSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Face",
+    "shard": "AI/Data/review/PyDb_Face.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "FaceRecord",
+    "shard": "AI/Data/review/PyDb_FaceRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Fcf",
+    "shard": "AI/Data/review/PyDb_Fcf.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Field",
+    "shard": "AI/Data/review/PyDb_Field.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "FieldEngine",
+    "shard": "AI/Data/review/PyDb_FieldEngine.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "FieldEvaluator",
+    "shard": "AI/Data/review/PyDb_FieldEvaluator.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "FullSubentPath",
+    "shard": "AI/Data/review/PyDb_FullSubentPath.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "GeoCoordinateSystem",
+    "shard": "AI/Data/review/PyDb_GeoCoordinateSystem.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "GeoCoordinateSystemTransformer",
+    "shard": "AI/Data/review/PyDb_GeoCoordinateSystemTransformer.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "GeoData",
+    "shard": "AI/Data/review/PyDb_GeoData.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "GeoMap",
+    "shard": "AI/Data/review/PyDb_GeoMap.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "GeoPositionMarker",
+    "shard": "AI/Data/review/PyDb_GeoPositionMarker.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Graph",
+    "shard": "AI/Data/review/PyDb_Graph.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "GraphNode",
+    "shard": "AI/Data/review/PyDb_GraphNode.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "GripData",
+    "shard": "AI/Data/review/PyDb_GripData.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "GripOverrule",
+    "shard": "AI/Data/review/PyDb_GripOverrule.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Group",
+    "shard": "AI/Data/review/PyDb_Group.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Handle",
+    "shard": "AI/Data/review/PyDb_Handle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "HardOwnershipId",
+    "shard": "AI/Data/review/PyDb_HardOwnershipId.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "HardPointerId",
+    "shard": "AI/Data/review/PyDb_HardPointerId.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Hatch",
+    "shard": "AI/Data/review/PyDb_Hatch.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Helix",
+    "shard": "AI/Data/review/PyDb_Helix.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "HostApplicationServices",
+    "shard": "AI/Data/review/PyDb_HostApplicationServices.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Hyperlink",
+    "shard": "AI/Data/review/PyDb_Hyperlink.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "HyperlinkCollection",
+    "shard": "AI/Data/review/PyDb_HyperlinkCollection.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "IdMapping",
+    "shard": "AI/Data/review/PyDb_IdMapping.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "IdPair",
+    "shard": "AI/Data/review/PyDb_IdPair.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Image",
+    "shard": "AI/Data/review/PyDb_Image.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "IndexFilterManager",
+    "shard": "AI/Data/review/PyDb_IndexFilterManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "JoinEntityPE",
+    "shard": "AI/Data/review/PyDb_JoinEntityPE.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "LayerFilter",
+    "shard": "AI/Data/review/PyDb_LayerFilter.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "LayerStateManager",
+    "shard": "AI/Data/review/PyDb_LayerStateManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "LayerTable",
+    "shard": "AI/Data/review/PyDb_LayerTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "LayerTableRecord",
+    "shard": "AI/Data/review/PyDb_LayerTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Layout",
+    "shard": "AI/Data/review/PyDb_Layout.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "LayoutManager",
+    "shard": "AI/Data/review/PyDb_LayoutManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Leader",
+    "shard": "AI/Data/review/PyDb_Leader.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Line",
+    "shard": "AI/Data/review/PyDb_Line.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "LineAngularDimension2",
+    "shard": "AI/Data/review/PyDb_LineAngularDimension2.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "LinetypeTable",
+    "shard": "AI/Data/review/PyDb_LinetypeTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "LinetypeTableRecord",
+    "shard": "AI/Data/review/PyDb_LinetypeTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "LoftedSurface",
+    "shard": "AI/Data/review/PyDb_LoftedSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "MInsertBlock",
+    "shard": "AI/Data/review/PyDb_MInsertBlock.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "MLeader",
+    "shard": "AI/Data/review/PyDb_MLeader.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "MLeaderStyle",
+    "shard": "AI/Data/review/PyDb_MLeaderStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "MPolygon",
+    "shard": "AI/Data/review/PyDb_MPolygon.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "MText",
+    "shard": "AI/Data/review/PyDb_MText.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Mline",
+    "shard": "AI/Data/review/PyDb_Mline.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "MlineStyle",
+    "shard": "AI/Data/review/PyDb_MlineStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "NurbSurface",
+    "shard": "AI/Data/review/PyDb_NurbSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ObjectContext",
+    "shard": "AI/Data/review/PyDb_ObjectContext.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ObjectContextCollection",
+    "shard": "AI/Data/review/PyDb_ObjectContextCollection.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ObjectContextManager",
+    "shard": "AI/Data/review/PyDb_ObjectContextManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ObjectId",
+    "shard": "AI/Data/review/PyDb_ObjectId.md",
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
+  },
+  {
+    "module": "PyDb",
+    "class": "ObjectIdArray",
+    "shard": "AI/Data/review/PyDb_ObjectIdArray.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ObjectIdGraph",
+    "shard": "AI/Data/review/PyDb_ObjectIdGraph.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ObjectIdGraphNode",
+    "shard": "AI/Data/review/PyDb_ObjectIdGraphNode.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "OrdinateDimension",
+    "shard": "AI/Data/review/PyDb_OrdinateDimension.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "OsnapOverrule",
+    "shard": "AI/Data/review/PyDb_OsnapOverrule.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "OsnapPointRef",
+    "shard": "AI/Data/review/PyDb_OsnapPointRef.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "OutputDisplayService",
+    "shard": "AI/Data/review/PyDb_OutputDisplayService.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "OverrulableEntity",
+    "shard": "AI/Data/review/PyDb_OverrulableEntity.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PdfDefinition",
+    "shard": "AI/Data/review/PyDb_PdfDefinition.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PdfReference",
+    "shard": "AI/Data/review/PyDb_PdfReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PlaceHolder",
+    "shard": "AI/Data/review/PyDb_PlaceHolder.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PlaneSurface",
+    "shard": "AI/Data/review/PyDb_PlaneSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PlotSettings",
+    "shard": "AI/Data/review/PyDb_PlotSettings.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PlotSettingsValidator",
+    "shard": "AI/Data/review/PyDb_PlotSettingsValidator.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Point",
+    "shard": "AI/Data/review/PyDb_Point.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Point3AngularDimension",
+    "shard": "AI/Data/review/PyDb_Point3AngularDimension.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PointCloudClassificationColorRamp",
+    "shard": "AI/Data/review/PyDb_PointCloudClassificationColorRamp.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PointCloudColorMap",
+    "shard": "AI/Data/review/PyDb_PointCloudColorMap.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PointCloudColorRamp",
+    "shard": "AI/Data/review/PyDb_PointCloudColorRamp.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PointCloudCrop",
+    "shard": "AI/Data/review/PyDb_PointCloudCrop.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PointCloudDefEx",
+    "shard": "AI/Data/review/PyDb_PointCloudDefEx.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PointCloudEx",
+    "shard": "AI/Data/review/PyDb_PointCloudEx.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PointRef",
+    "shard": "AI/Data/review/PyDb_PointRef.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PolyFaceMeshVertex",
+    "shard": "AI/Data/review/PyDb_PolyFaceMeshVertex.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "PolygonMeshVertex",
+    "shard": "AI/Data/review/PyDb_PolygonMeshVertex.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Polyline",
+    "shard": "AI/Data/review/PyDb_Polyline.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Polyline2d",
+    "shard": "AI/Data/review/PyDb_Polyline2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Polyline3d",
+    "shard": "AI/Data/review/PyDb_Polyline3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Polyline3dVertex",
+    "shard": "AI/Data/review/PyDb_Polyline3dVertex.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Profile3d",
+    "shard": "AI/Data/review/PyDb_Profile3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ProxyEntity",
+    "shard": "AI/Data/review/PyDb_ProxyEntity.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ProxyObject",
+    "shard": "AI/Data/review/PyDb_ProxyObject.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "RadialDimension",
+    "shard": "AI/Data/review/PyDb_RadialDimension.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "RadialDimensionLarge",
+    "shard": "AI/Data/review/PyDb_RadialDimensionLarge.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "RasterImage",
+    "shard": "AI/Data/review/PyDb_RasterImage.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "RasterImageDef",
+    "shard": "AI/Data/review/PyDb_RasterImageDef.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "RasterImageDefReactor",
+    "shard": "AI/Data/review/PyDb_RasterImageDefReactor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Ray",
+    "shard": "AI/Data/review/PyDb_Ray.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "RegAppTable",
+    "shard": "AI/Data/review/PyDb_RegAppTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "RegAppTableRecord",
+    "shard": "AI/Data/review/PyDb_RegAppTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Region",
+    "shard": "AI/Data/review/PyDb_Region.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "RevolveOptions",
+    "shard": "AI/Data/review/PyDb_RevolveOptions.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "RevolvedSurface",
+    "shard": "AI/Data/review/PyDb_RevolvedSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "RotatedDimension",
+    "shard": "AI/Data/review/PyDb_RotatedDimension.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Section",
+    "shard": "AI/Data/review/PyDb_Section.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SectionManager",
+    "shard": "AI/Data/review/PyDb_SectionManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SectionSettings",
+    "shard": "AI/Data/review/PyDb_SectionSettings.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SectionSymbol",
+    "shard": "AI/Data/review/PyDb_SectionSymbol.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SequenceEnd",
+    "shard": "AI/Data/review/PyDb_SequenceEnd.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Shape",
+    "shard": "AI/Data/review/PyDb_Shape.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SnoopDwgFiler",
+    "shard": "AI/Data/review/PyDb_SnoopDwgFiler.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SnoopDxfFiler",
+    "shard": "AI/Data/review/PyDb_SnoopDxfFiler.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SoftOwnershipId",
+    "shard": "AI/Data/review/PyDb_SoftOwnershipId.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SoftPointerId",
+    "shard": "AI/Data/review/PyDb_SoftPointerId.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Solid",
+    "shard": "AI/Data/review/PyDb_Solid.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Solid3d",
+    "shard": "AI/Data/review/PyDb_Solid3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SortentsTable",
+    "shard": "AI/Data/review/PyDb_SortentsTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SpatialFilter",
+    "shard": "AI/Data/review/PyDb_SpatialFilter.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Spline",
+    "shard": "AI/Data/review/PyDb_Spline.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SubDMesh",
+    "shard": "AI/Data/review/PyDb_SubDMesh.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SubentId",
+    "shard": "AI/Data/review/PyDb_SubentId.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Surface",
+    "shard": "AI/Data/review/PyDb_Surface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SweepOptions",
+    "shard": "AI/Data/review/PyDb_SweepOptions.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SweptSurface",
+    "shard": "AI/Data/review/PyDb_SweptSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SymUtilServices",
+    "shard": "AI/Data/review/PyDb_SymUtilServices.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SymbolTable",
+    "shard": "AI/Data/review/PyDb_SymbolTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SymbolTableIterator",
+    "shard": "AI/Data/review/PyDb_SymbolTableIterator.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "SymbolTableRecord",
+    "shard": "AI/Data/review/PyDb_SymbolTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Table",
+    "shard": "AI/Data/review/PyDb_Table.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "TableStyle",
+    "shard": "AI/Data/review/PyDb_TableStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Text",
+    "shard": "AI/Data/review/PyDb_Text.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "TextStyleTable",
+    "shard": "AI/Data/review/PyDb_TextStyleTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "TextStyleTableRecord",
+    "shard": "AI/Data/review/PyDb_TextStyleTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Trace",
+    "shard": "AI/Data/review/PyDb_Trace.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Transaction",
+    "shard": "AI/Data/review/PyDb_Transaction.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "TransactionManager",
+    "shard": "AI/Data/review/PyDb_TransactionManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Transparency",
+    "shard": "AI/Data/review/PyDb_Transparency.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "UCSTable",
+    "shard": "AI/Data/review/PyDb_UCSTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "UCSTableRecord",
+    "shard": "AI/Data/review/PyDb_UCSTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "UnderlayDefinition",
+    "shard": "AI/Data/review/PyDb_UnderlayDefinition.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "UnderlayLayer",
+    "shard": "AI/Data/review/PyDb_UnderlayLayer.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "UnderlayReference",
+    "shard": "AI/Data/review/PyDb_UnderlayReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Vertex",
+    "shard": "AI/Data/review/PyDb_Vertex.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Vertex2d",
+    "shard": "AI/Data/review/PyDb_Vertex2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ViewSymbol",
+    "shard": "AI/Data/review/PyDb_ViewSymbol.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ViewTable",
+    "shard": "AI/Data/review/PyDb_ViewTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ViewTableRecord",
+    "shard": "AI/Data/review/PyDb_ViewTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Viewport",
+    "shard": "AI/Data/review/PyDb_Viewport.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ViewportTable",
+    "shard": "AI/Data/review/PyDb_ViewportTable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "ViewportTableRecord",
+    "shard": "AI/Data/review/PyDb_ViewportTableRecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Wipeout",
+    "shard": "AI/Data/review/PyDb_Wipeout.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "XRefLayerPropertyOverride",
+    "shard": "AI/Data/review/PyDb_XRefLayerPropertyOverride.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Xline",
+    "shard": "AI/Data/review/PyDb_Xline.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "Xrecord",
+    "shard": "AI/Data/review/PyDb_Xrecord.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "XrefGraph",
+    "shard": "AI/Data/review/PyDb_XrefGraph.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "XrefGraphNode",
+    "shard": "AI/Data/review/PyDb_XrefGraphNode.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyDb",
+    "class": "XrefObjectId",
+    "shard": "AI/Data/review/PyDb_XrefObjectId.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "AutoSysVar",
+    "shard": "AI/Data/review/PyEd_AutoSysVar.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "Core",
+    "shard": "AI/Data/review/PyEd_Core.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "DragEffect",
+    "shard": "AI/Data/review/PyEd_DragEffect.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "DragStyle",
+    "shard": "AI/Data/review/PyEd_DragStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "DrawJig",
+    "shard": "AI/Data/review/PyEd_DrawJig.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "Editor",
+    "shard": "AI/Data/review/PyEd_Editor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "EditorReactor",
+    "shard": "AI/Data/review/PyEd_EditorReactor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "InputPoint",
+    "shard": "AI/Data/review/PyEd_InputPoint.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "InputPointFilter",
+    "shard": "AI/Data/review/PyEd_InputPointFilter.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "InputPointFilterResult",
+    "shard": "AI/Data/review/PyEd_InputPointFilterResult.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "InputPointManager",
+    "shard": "AI/Data/review/PyEd_InputPointManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "InputPointMonitor",
+    "shard": "AI/Data/review/PyEd_InputPointMonitor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "InputPointMonitorResult",
+    "shard": "AI/Data/review/PyEd_InputPointMonitorResult.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "Jig",
+    "shard": "AI/Data/review/PyEd_Jig.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "SelectionSet",
+    "shard": "AI/Data/review/PyEd_SelectionSet.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "SelectionSetIterator",
+    "shard": "AI/Data/review/PyEd_SelectionSetIterator.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "UIContext",
+    "shard": "AI/Data/review/PyEd_UIContext.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "UserInteraction",
+    "shard": "AI/Data/review/PyEd_UserInteraction.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyEd",
+    "class": "Util",
+    "shard": "AI/Data/review/PyEd_Util.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "AutoTol",
+    "shard": "AI/Data/review/PyGe_AutoTol.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "BoundBlock2d",
+    "shard": "AI/Data/review/PyGe_BoundBlock2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "BoundBlock3d",
+    "shard": "AI/Data/review/PyGe_BoundBlock3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "BoundedPlane",
+    "shard": "AI/Data/review/PyGe_BoundedPlane.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "CDT",
+    "shard": "AI/Data/review/PyGe_CDT.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "CircArc2d",
+    "shard": "AI/Data/review/PyGe_CircArc2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "CircArc3d",
+    "shard": "AI/Data/review/PyGe_CircArc3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "ClipBoundary2d",
+    "shard": "AI/Data/review/PyGe_ClipBoundary2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "CompositeCurve2d",
+    "shard": "AI/Data/review/PyGe_CompositeCurve2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "CompositeCurve3d",
+    "shard": "AI/Data/review/PyGe_CompositeCurve3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Cone",
+    "shard": "AI/Data/review/PyGe_Cone.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "CubicSplineCurve2d",
+    "shard": "AI/Data/review/PyGe_CubicSplineCurve2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "CubicSplineCurve3d",
+    "shard": "AI/Data/review/PyGe_CubicSplineCurve3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Curve2d",
+    "shard": "AI/Data/review/PyGe_Curve2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Curve3d",
+    "shard": "AI/Data/review/PyGe_Curve3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "CurveCurveInt2d",
+    "shard": "AI/Data/review/PyGe_CurveCurveInt2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "CurveCurveInt3d",
+    "shard": "AI/Data/review/PyGe_CurveCurveInt3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "CurveSurfInt",
+    "shard": "AI/Data/review/PyGe_CurveSurfInt.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Cylinder",
+    "shard": "AI/Data/review/PyGe_Cylinder.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Delaunator",
+    "shard": "AI/Data/review/PyGe_Delaunator.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "EllipArc2d",
+    "shard": "AI/Data/review/PyGe_EllipArc2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "EllipArc3d",
+    "shard": "AI/Data/review/PyGe_EllipArc3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Entity2d",
+    "shard": "AI/Data/review/PyGe_Entity2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Entity3d",
+    "shard": "AI/Data/review/PyGe_Entity3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "ExternalBoundedSurface",
+    "shard": "AI/Data/review/PyGe_ExternalBoundedSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "ExternalCurve2d",
+    "shard": "AI/Data/review/PyGe_ExternalCurve2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "ExternalCurve3d",
+    "shard": "AI/Data/review/PyGe_ExternalCurve3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "ExternalSurface",
+    "shard": "AI/Data/review/PyGe_ExternalSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Interval",
+    "shard": "AI/Data/review/PyGe_Interval.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "KnotVector",
+    "shard": "AI/Data/review/PyGe_KnotVector.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Line2d",
+    "shard": "AI/Data/review/PyGe_Line2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Line3d",
+    "shard": "AI/Data/review/PyGe_Line3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "LineSeg2d",
+    "shard": "AI/Data/review/PyGe_LineSeg2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "LineSeg3d",
+    "shard": "AI/Data/review/PyGe_LineSeg3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "LinearEnt2d",
+    "shard": "AI/Data/review/PyGe_LinearEnt2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "LinearEnt3d",
+    "shard": "AI/Data/review/PyGe_LinearEnt3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Matrix2d",
+    "shard": "AI/Data/review/PyGe_Matrix2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Matrix3d",
+    "shard": "AI/Data/review/PyGe_Matrix3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "NurbCurve2d",
+    "shard": "AI/Data/review/PyGe_NurbCurve2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "NurbCurve3d",
+    "shard": "AI/Data/review/PyGe_NurbCurve3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "NurbSurface",
+    "shard": "AI/Data/review/PyGe_NurbSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "OffsetCurve2d",
+    "shard": "AI/Data/review/PyGe_OffsetCurve2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "OffsetCurve3d",
+    "shard": "AI/Data/review/PyGe_OffsetCurve3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "OffsetSurface",
+    "shard": "AI/Data/review/PyGe_OffsetSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "PlanarEnt",
+    "shard": "AI/Data/review/PyGe_PlanarEnt.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Plane",
+    "shard": "AI/Data/review/PyGe_Plane.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Point2d",
+    "shard": "AI/Data/review/PyGe_Point2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Point2dArray",
+    "shard": "AI/Data/review/PyGe_Point2dArray.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Point2dTree",
+    "shard": "AI/Data/review/PyGe_Point2dTree.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Point3d",
+    "shard": "AI/Data/review/PyGe_Point3d.md",
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
+  },
+  {
+    "module": "PyGe",
+    "class": "Point3dArray",
+    "shard": "AI/Data/review/PyGe_Point3dArray.md",
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
+  },
+  {
+    "module": "PyGe",
+    "class": "Point3dTree",
+    "shard": "AI/Data/review/PyGe_Point3dTree.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "PointEnt2d",
+    "shard": "AI/Data/review/PyGe_PointEnt2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "PointEnt3d",
+    "shard": "AI/Data/review/PyGe_PointEnt3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "PointOnCurve2d",
+    "shard": "AI/Data/review/PyGe_PointOnCurve2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "PointOnCurve3d",
+    "shard": "AI/Data/review/PyGe_PointOnCurve3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "PointOnSurface",
+    "shard": "AI/Data/review/PyGe_PointOnSurface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Polyline2d",
+    "shard": "AI/Data/review/PyGe_Polyline2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Polyline3d",
+    "shard": "AI/Data/review/PyGe_Polyline3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Position2d",
+    "shard": "AI/Data/review/PyGe_Position2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Position3d",
+    "shard": "AI/Data/review/PyGe_Position3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Ray2d",
+    "shard": "AI/Data/review/PyGe_Ray2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Ray3d",
+    "shard": "AI/Data/review/PyGe_Ray3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Scale2d",
+    "shard": "AI/Data/review/PyGe_Scale2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Scale3d",
+    "shard": "AI/Data/review/PyGe_Scale3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Sphere",
+    "shard": "AI/Data/review/PyGe_Sphere.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "SplineEnt2d",
+    "shard": "AI/Data/review/PyGe_SplineEnt2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "SplineEnt3d",
+    "shard": "AI/Data/review/PyGe_SplineEnt3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "SurfSurfInt",
+    "shard": "AI/Data/review/PyGe_SurfSurfInt.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Surface",
+    "shard": "AI/Data/review/PyGe_Surface.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Tol",
+    "shard": "AI/Data/review/PyGe_Tol.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Torus",
+    "shard": "AI/Data/review/PyGe_Torus.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Vector2d",
+    "shard": "AI/Data/review/PyGe_Vector2d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGe",
+    "class": "Vector3d",
+    "shard": "AI/Data/review/PyGe_Vector3d.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "CommonDraw",
+    "shard": "AI/Data/review/PyGi_CommonDraw.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "Drawable",
+    "shard": "AI/Data/review/PyGi_Drawable.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "DrawableOverrule",
+    "shard": "AI/Data/review/PyGi_DrawableOverrule.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "DrawableTraits",
+    "shard": "AI/Data/review/PyGi_DrawableTraits.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "EdgeData",
+    "shard": "AI/Data/review/PyGi_EdgeData.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "FaceData",
+    "shard": "AI/Data/review/PyGi_FaceData.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "Geometry",
+    "shard": "AI/Data/review/PyGi_Geometry.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "GiGraphicsKernel",
+    "shard": "AI/Data/review/PyGi_GiGraphicsKernel.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "GiKernelDescriptor",
+    "shard": "AI/Data/review/PyGi_GiKernelDescriptor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "Mapper",
+    "shard": "AI/Data/review/PyGi_Mapper.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "Parameter",
+    "shard": "AI/Data/review/PyGi_Parameter.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "PixelBGRA32Array",
+    "shard": "AI/Data/review/PyGi_PixelBGRA32Array.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "Polyline",
+    "shard": "AI/Data/review/PyGi_Polyline.md",
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
+  },
+  {
+    "module": "PyGi",
+    "class": "SubEntityTraits",
+    "shard": "AI/Data/review/PyGi_SubEntityTraits.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "TextStyle",
+    "shard": "AI/Data/review/PyGi_TextStyle.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "TransientManager",
+    "shard": "AI/Data/review/PyGi_TransientManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "VertexData",
+    "shard": "AI/Data/review/PyGi_VertexData.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "ViewportDraw",
+    "shard": "AI/Data/review/PyGi_ViewportDraw.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "ViewportGeometry",
+    "shard": "AI/Data/review/PyGi_ViewportGeometry.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "WorldDraw",
+    "shard": "AI/Data/review/PyGi_WorldDraw.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGi",
+    "class": "WorldGeometry",
+    "shard": "AI/Data/review/PyGi_WorldGeometry.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGs",
+    "class": "Core",
+    "shard": "AI/Data/review/PyGs_Core.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGs",
+    "class": "GraphicsKernel",
+    "shard": "AI/Data/review/PyGs_GraphicsKernel.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGs",
+    "class": "GsManager",
+    "shard": "AI/Data/review/PyGs_GsManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGs",
+    "class": "GsView",
+    "shard": "AI/Data/review/PyGs_GsView.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyGs",
+    "class": "KernelDescriptor",
+    "shard": "AI/Data/review/PyGs_KernelDescriptor.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "Core",
+    "shard": "AI/Data/review/PyPl_Core.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "DSDData",
+    "shard": "AI/Data/review/PyPl_DSDData.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "DSDEntry",
+    "shard": "AI/Data/review/PyPl_DSDEntry.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "PlObject",
+    "shard": "AI/Data/review/PyPl_PlObject.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "PlotConfig",
+    "shard": "AI/Data/review/PyPl_PlotConfig.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "PlotConfigInfo",
+    "shard": "AI/Data/review/PyPl_PlotConfigInfo.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "PlotConfigManager",
+    "shard": "AI/Data/review/PyPl_PlotConfigManager.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "PlotEngine",
+    "shard": "AI/Data/review/PyPl_PlotEngine.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "PlotFactory",
+    "shard": "AI/Data/review/PyPl_PlotFactory.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "PlotInfo",
+    "shard": "AI/Data/review/PyPl_PlotInfo.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "PlotInfoValidator",
+    "shard": "AI/Data/review/PyPl_PlotInfoValidator.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "PlotPageInfo",
+    "shard": "AI/Data/review/PyPl_PlotPageInfo.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "PlotProgressDialog",
+    "shard": "AI/Data/review/PyPl_PlotProgressDialog.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyPl",
+    "class": "PrecisionEntry",
+    "shard": "AI/Data/review/PyPl_PrecisionEntry.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyRx",
+    "class": "CopyOnWriteObject",
+    "shard": "AI/Data/review/PyRx_CopyOnWriteObject.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyRx",
+    "class": "Overrule",
+    "shard": "AI/Data/review/PyRx_Overrule.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyRx",
+    "class": "RxClass",
+    "shard": "AI/Data/review/PyRx_RxClass.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyRx",
+    "class": "RxObject",
+    "shard": "AI/Data/review/PyRx_RxObject.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyRx",
+    "class": "stderr",
+    "shard": "AI/Data/review/PyRx_stderr.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PyRx",
+    "class": "stdout",
+    "shard": "AI/Data/review/PyRx_stdout.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "CalloutBlocks",
+    "shard": "AI/Data/review/PySm_CalloutBlocks.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "Component",
+    "shard": "AI/Data/review/PySm_Component.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "CustomPropertyBag",
+    "shard": "AI/Data/review/PySm_CustomPropertyBag.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "CustomPropertyValue",
+    "shard": "AI/Data/review/PySm_CustomPropertyValue.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "DbBlockRecordReference",
+    "shard": "AI/Data/review/PySm_DbBlockRecordReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "DbDatabase",
+    "shard": "AI/Data/review/PySm_DbDatabase.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "DbLayoutReference",
+    "shard": "AI/Data/review/PySm_DbLayoutReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "DbObjectReference",
+    "shard": "AI/Data/review/PySm_DbObjectReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "DbViewReference",
+    "shard": "AI/Data/review/PySm_DbViewReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "FileReference",
+    "shard": "AI/Data/review/PySm_FileReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "NamedDbObjectReference",
+    "shard": "AI/Data/review/PySm_NamedDbObjectReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "ObjectReference",
+    "shard": "AI/Data/review/PySm_ObjectReference.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "Persist",
+    "shard": "AI/Data/review/PySm_Persist.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "PersistProxy",
+    "shard": "AI/Data/review/PySm_PersistProxy.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "ProjectPointLocation",
+    "shard": "AI/Data/review/PySm_ProjectPointLocation.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "ProjectPointLocations",
+    "shard": "AI/Data/review/PySm_ProjectPointLocations.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "PublishOptions",
+    "shard": "AI/Data/review/PySm_PublishOptions.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "Resources",
+    "shard": "AI/Data/review/PySm_Resources.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "Sheet",
+    "shard": "AI/Data/review/PySm_Sheet.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "SheetSelSet",
+    "shard": "AI/Data/review/PySm_SheetSelSet.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "SheetSelSets",
+    "shard": "AI/Data/review/PySm_SheetSelSets.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "SheetSet",
+    "shard": "AI/Data/review/PySm_SheetSet.md",
+    "verdict": "FINDINGS",
+    "reviewed_at": "2026-12-21"
+  },
+  {
+    "module": "PySm",
+    "class": "SheetSetMgr",
+    "shard": "AI/Data/review/PySm_SheetSetMgr.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "SheetView",
+    "shard": "AI/Data/review/PySm_SheetView.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "SheetViews",
+    "shard": "AI/Data/review/PySm_SheetViews.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "SmDatabase",
+    "shard": "AI/Data/review/PySm_SmDatabase.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "Subset",
+    "shard": "AI/Data/review/PySm_Subset.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "ViewCategories",
+    "shard": "AI/Data/review/PySm_ViewCategories.md",
+    "verdict": null,
+    "reviewed_at": null
+  },
+  {
+    "module": "PySm",
+    "class": "ViewCategory",
+    "shard": "AI/Data/review/PySm_ViewCategory.md",
+    "verdict": null,
+    "reviewed_at": null
+  }
+]
