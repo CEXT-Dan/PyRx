@@ -1,0 +1,11 @@
+---
+module: PyBr
+class: Vertex
+verdict: FINDINGS
+pyi: pyrx/PyBr.pyi:713
+binding: PyRxCore/PyBrEntity.cpp:827
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyBrEntity.cpp:827 (binding side) vs AI/Data/classes_without_tests.json:514-517 (C++/SDK side)
+  Evidence: `Vertex` is listed in `AI/Data/classes_without_tests.json:514-517` and has no entry in `AI/Data/tested_classes.json` (the only `PyBr` entry there is `Brep` at AI/Data/tested_classes.json:213-217); context only, not a defect by itself. The binding itself matches across layers: `init<>` at PyRxCore/PyBrEntity.cpp:828 matches `__init__(self, /)` at pyrx/PyBr.pyi:714, and the default-constructor body at PyRxCore/PyBrEntity.cpp:835-838 forwards to `new AcBrVertex()`, matching the SDK default constructor at M:\Dev\ArxSdk\ARX2027\utils\brep\inc\brvtx.h:70; the copy/pointer constructors at PyRxCore/PyBrEntity.h:222-224 are internal-only and correctly unbound. `getPoint` at PyRxCore/PyBrEntity.cpp:829 matches `pyrx/PyBr.pyi:728` (`-> PyGe.Point3d`), the declaration `AcGePoint3d getPoint() const` at PyRxCore/PyBrEntity.h:226, and the SDK `AcBr::ErrorStatus getPoint(AcGePoint3d& point) const` at M:\Dev\ArxSdk\ARX2027\utils\brep\inc\brvtx.h:85; the body at PyRxCore/PyBrEntity.cpp:855-860 correctly passes a local `AcGePoint3d` by reference to `impObj()->getPoint(point)` (impObj `static_cast`s to `AcBrVertex*` at PyRxCore/PyBrEntity.cpp:872-878), throws via `PyThrowBadBr`, and returns the local. Static `className`/`desc` at PyRxCore/PyBrEntity.cpp:830-831 match `pyrx/PyBr.pyi:717-727`, the declarations at PyRxCore/PyBrEntity.h:227-228, and the bodies at PyRxCore/PyBrEntity.cpp:862-870 (forwarding to `AcBrVertex::desc()` and returning `"AcBrVertex"`). The remaining SDK members — the pointer overload `getPoint(AcGePoint3d*&) const` at brvtx.h:78 and `getPointRelationToVertex`/`getCurveRelationToVertex` at brvtx.h:81-82 — are marked deprecated in favour of the by-reference `getPoint` (already bound) and the inherited `Entity` containment queries, so their absence is not a missing Python-facing binding; there are no properties, overloads, defaults, or `DS.ARGS` argument mismatches in this chain.
+  Proposed fix: Add a CAD test exercising `Vertex()`, `getPoint()`, and the static `className()`/`desc()` (via a vertex traverser where a valid vertex is available).

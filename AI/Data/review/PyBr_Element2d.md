@@ -1,0 +1,11 @@
+---
+module: PyBr
+class: Element2d
+verdict: FINDINGS
+pyi: pyrx/PyBr.pyi:219
+binding: PyRxCore/PyBrEntity.cpp:1005
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyBrEntity.cpp:1005 (binding side) vs AI/Data/classes_without_tests.json:434-437 (C++/SDK side)
+  Evidence: `PyBr.Element2d` is listed in `AI/Data/classes_without_tests.json:434-437` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. The binding itself matches across layers: `bases<PyBrElement>` and `init<>` at PyRxCore/PyBrEntity.cpp:1005-1006 match the base `PyBr.Element` and `__init__(self, /)` at pyrx/PyBr.pyi:219-220, and the default constructor body at PyRxCore/PyBrEntity.cpp:1013-1016 forwards to `new AcBrElement2d()`, matching the SDK `AcBrElement2d()` at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brelem2d.h:71; the other wrapper constructors (copy/pointer) at PyRxCore/PyBrEntity.h:279-281 are internal-only and correctly unbound. `getNormal` at PyRxCore/PyBrEntity.cpp:1007 matches `pyrx/PyBr.pyi:234`, the declaration `AcGeVector3d getNormal() const` at PyRxCore/PyBrEntity.h:283, and the SDK `AcBr::ErrorStatus getNormal(AcGeVector3d& normal) const` at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brelem2d.h:83; the body at PyRxCore/PyBrEntity.cpp:1033-1038 correctly passes a local `AcGeVector3d` by reference to `impObj()->getNormal(val)` (impObj `static_cast`s to `AcBrElement2d*` at PyRxCore/PyBrEntity.cpp:1050-1056), throws via `PyThrowBadBr`, and returns the local. Static `className`/`desc` at PyRxCore/PyBrEntity.cpp:1008-1009 match `pyrx/PyBr.pyi:222-233`, the declarations at PyRxCore/PyBrEntity.h:284-285, and the bodies at PyRxCore/PyBrEntity.cpp:1040-1048 (forwarding to `AcBrElement2d::desc()` and returning `"AcBrElement2d"`). The SDK `set`/`get` at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brelem2d.h:79-80 operate on the unexported internal `AcBrElement2dData` type and are documented as internal use only at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brelem2d.h:34-38, so their absence is not a missing Python-facing binding; there are no properties, overloads, defaults, or `DS.ARGS` argument mismatches in this chain.
+  Proposed fix: Add a CAD test exercising `Element2d()`, `getNormal()`, and the static `className()`/`desc()` (via a mesh element traverser where a valid element is available).

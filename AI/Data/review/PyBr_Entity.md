@@ -1,0 +1,20 @@
+---
+module: PyBr
+class: Entity
+verdict: FINDINGS
+pyi: pyrx/PyBr.pyi:265
+binding: PyRxCore/PyBrEntity.cpp:150
+---
+## Findings
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyBrEntity.cpp:168 vs M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brent.h:282
+  Evidence: `.def("getSurfaceArea", &PyBrEntity::getSurfaceArea2, ...)` at PyRxCore/PyBrEntity.cpp:168 binds `getSurfaceArea2` at PyRxCore/PyBrEntity.cpp:317-324, which calls `impObj()->getVolume(area, tolRequired, tolAchieved)` at PyRxCore/PyBrEntity.cpp:321 — a copy of the sibling `getVolume2` body at PyRxCore/PyBrEntity.cpp:300-307. The SDK declares a distinct `getSurfaceArea(double&, const double&, double&) const` at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brent.h:282-284, separate from `getVolume` at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brent.h:279-281; the one-argument `getSurfaceArea1` at PyRxCore/PyBrEntity.cpp:309-315 correctly calls `getSurfaceArea`.
+  Proposed fix: Change PyRxCore/PyBrEntity.cpp:321 to `PyThrowBadBr(impObj()->getSurfaceArea(area, tolRequired, tolAchieved));`.
+- [WARNING] OVERLOAD — PyRxCore/PyBrEntity.cpp:163 vs pyrx/PyBr.pyi:291
+  Evidence: `.pyi` declares a single `getMassProps(self, density: float = ..., tolRequired: float = ..., /)` at pyrx/PyBr.pyi:291, implying arities 0, 1 and 2, but the binding chain provides only `getMassProps1()` (arity 0) at PyRxCore/PyBrEntity.cpp:163 and `getMassProps2(double, double)` (arity 2) at PyRxCore/PyBrEntity.cpp:164, matching only those two declarations at PyRxCore/PyBrEntity.h:69-70. There is no density-only (arity 1) overload, so `getMassProps(density)` fails overload resolution, although the SDK `getMassProps(AcBrMassProps&, const double& density = ..., const double& tolRequired = ..., double& tolAchieved = ...)` at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brent.h:275-278 permits it.
+  Proposed fix: Add a `getMassProps(double density)` wrapper overload forwarding to `impObj()->getMassProps(props, density, tolAchieved)` (with `tolRequired` left at its SDK default) and bind it between the existing 0- and 2-argument overloads.
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyBrEntity.cpp:233 vs M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brent.h:78
+  Evidence: `PyBrEntity::getLineContainment` at PyRxCore/PyBrEntity.cpp:233-245 receives the SDK-allocated `AcBrHit* hits` at PyRxCore/PyBrEntity.cpp:237, copies each element into a new `PyBrHit` (which allocates its own `AcBrHit` via the copy constructor at PyRxCore/PyBrEntity.cpp:37-39) at PyRxCore/PyBrEntity.cpp:242-243, and returns without releasing the original array. The SDK states the caller is responsible for `delete[]` of the returned hit array at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brent.h:78-80, for the `getLineContainment` signature at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brent.h:255-258.
+  Proposed fix: After copying the hits into `pylist` (and before every return after a successful call), add `delete[] hits;`.
+- [INFO] TEST_GAP — PyRxCore/PyBrEntity.cpp:150 (binding side) vs AI/Data/classes_without_tests.json:442-445 (C++/SDK side)
+  Evidence: `Entity` is listed in `AI/Data/classes_without_tests.json:442-445` and has no entry in `AI/Data/tested_classes.json` (only `PyBr.Brep` is tested, at AI/Data/tested_classes.json:213-217); context only, not a defect by itself. The remaining bindings match across layers: `no_init` at PyRxCore/PyBrEntity.cpp:150 matches the raising `__init__` at pyrx/PyBr.pyi:266-270, `className`/`desc` at PyRxCore/PyBrEntity.cpp:171-172 return `"AcBrEntity"` / delegate to `AcBrEntity::desc()` at PyRxCore/PyBrEntity.cpp:343-351, and the wrapper declarations at PyRxCore/PyBrEntity.h:51-81 forward to the SDK `AcBrEntity` methods at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brent.h:235-287, except as reported above.
+  Proposed fix: Add a CAD test exercising `Entity` accessors obtained via a `Brep`, including `getVolume`, `getSurfaceArea`, `getPerimeterLength`, `getMassProps` (0/1/2 arguments), `getPointContainment`, `getLineContainment`, `getBoundBlock`, `getBrep`, `getSubentPath`/`setSubentPath`, and validation-level accessors.

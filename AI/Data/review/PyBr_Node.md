@@ -1,0 +1,11 @@
+---
+module: PyBr
+class: Node
+verdict: FINDINGS
+pyi: pyrx/PyBr.pyi:588
+binding: PyRxCore/PyBrEntity.cpp:1152
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyBrEntity.cpp:1152 (binding side) vs AI/Data/classes_without_tests.json:494-497 (C++/SDK side)
+  Evidence: `PyBr.Node` is listed in `AI/Data/classes_without_tests.json:494-497` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. The binding itself matches across layers: `bases<PyBrMeshEntity>` and `init<>` at PyRxCore/PyBrEntity.cpp:1152-1153 match the base `PyBr.MeshEntity` and `__init__(self, /)` at pyrx/PyBr.pyi:588-589, and the default constructor body at PyRxCore/PyBrEntity.cpp:1160-1163 forwards to `new AcBrNode()`, matching the SDK `AcBrNode()` at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brnode.h:70; the other wrapper constructors (copy/pointer) at PyRxCore/PyBrEntity.h:332-334 are internal-only and correctly unbound. `getPoint` at PyRxCore/PyBrEntity.cpp:1154 matches `pyrx/PyBr.pyi:603`, the declaration `AcGePoint3d getPoint() const` at PyRxCore/PyBrEntity.h:336, and the SDK `AcBr::ErrorStatus getPoint(AcGePoint3d& point) const` at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brnode.h:82; the body at PyRxCore/PyBrEntity.cpp:1180-1185 correctly passes a local `AcGePoint3d` by reference to `impObj()->getPoint(point)` (impObj `static_cast`s to `AcBrNode*` at PyRxCore/PyBrEntity.cpp:1197-1203), throws via `PyThrowBadBr`, and returns the local. Static `className`/`desc` at PyRxCore/PyBrEntity.cpp:1155-1156 match `pyrx/PyBr.pyi:591-602`, the declarations at PyRxCore/PyBrEntity.h:337-338, and the bodies at PyRxCore/PyBrEntity.cpp:1187-1195 (forwarding to `AcBrNode::desc()` and returning `"AcBrNode"`). The SDK `set`/`get` at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brnode.h:78-79 operate on the unexported internal `AcBrNodeData` type and are documented as internal use only at M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brnode.h:37-41, so their absence is not a missing Python-facing binding; there are no properties, overloads, defaults, or `DS.ARGS` argument mismatches in this chain.
+  Proposed fix: Add a CAD test exercising `Node.className()`, `Node.desc()`, and `getPoint()` on a node obtained via a mesh traverser (a default-constructed `AcBrNode` is uninitialised, per M:\Dev\ArxSdk\ARX2026\utils\brep\inc\brnode.h:47-48).

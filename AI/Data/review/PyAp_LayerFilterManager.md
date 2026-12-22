@@ -1,0 +1,17 @@
+---
+module: PyAp
+class: LayerFilterManager
+verdict: FINDINGS
+pyi: pyrx/PyAp.pyi:861
+binding: PyRxCore/PyLayerFilter.cpp:250
+---
+## Findings
+- [BLOCKER] SIG_PYI_VS_DEF — pyrx/PyAp.pyi:864 (binding side) vs PyRxCore/PyLayerFilter.cpp:269-277 (C++/SDK side)
+  Evidence: pyi says `getFilters(self, /) -> tuple[PyAp.LayerFilter, PyAp.LayerFilter]` at pyrx/PyAp.pyi:864, but the wrapper at PyRxCore/PyLayerFilter.cpp:275-276 returns `boost::python::make_tuple(PyLyLayerFilter(root, false), boost::python::object())` — i.e. `None` as the second element — when `current == nullptr` (the non-null branch at :277 returns two `LayerFilter`s). The SDK `getFilters(AcLyLayerFilter*&, AcLyLayerFilter*&) = 0` at M:\Dev\ArxSdk\ARX2026\inc\acly.h:178 does not guarantee `pCurrent` is non-null, and the wrapper's own null guard proves the case is handled.
+  Proposed fix: Change the pyi to `def getFilters(self, /) -> tuple[PyAp.LayerFilter, PyAp.LayerFilter | None]: ...` at pyrx/PyAp.pyi:864.
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyLayerFilter.cpp:276-277 (binding side) vs M:\Dev\ArxSdk\ARX2026\inc\acly.h:174-178 (C++/SDK side)
+  Evidence: Both returns in `PyLayerFilterManager::getFilters` construct `PyLyLayerFilter(root, false)` at PyRxCore/PyLayerFilter.cpp:276 and :277, forwarding `autoDelete=false` via the constructor at PyRxCore/PyLayerFilter.cpp:45-48, so the SDK-allocated root is never deleted when the wrapper is destroyed. The SDK states "The caller is responsible for deleting the filters by calling delete pRoot;" at M:\Dev\ArxSdk\ARX2026\inc\acly.h:174-178; only `current` is owned by `root` (wrapper comment at PyRxCore/PyLayerFilter.cpp:277), which is why `current` correctly uses `false`.
+  Proposed fix: Pass `true` for `root` in both returns at PyRxCore/PyLayerFilter.cpp:276-277 and keep `false` for `current`.
+- [INFO] TEST_GAP — PyRxCore/PyLayerFilter.cpp:250 (binding side) vs AI/Data/classes_without_tests.json:30-33 (C++/SDK side)
+  Evidence: `PyAp.LayerFilterManager` is listed in AI/Data/classes_without_tests.json:30-33 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself. The remaining bindings match across layers: `init<>` and `init<PyDbDatabase&>` at PyRxCore/PyLayerFilter.cpp:251-252 match the defaulted `__init__` at pyrx/PyAp.pyi:862 and the constructors at PyRxCore/PyLayerFilter.cpp:259-267 forwarding to `aclyGetLayerFilterManager(AcDbDatabase*)` at M:\Dev\ArxSdk\ARX2026\inc\acly.h:185; `getFilters` at PyRxCore/PyLayerFilter.cpp:253 matches the header declaration at PyRxCore/PyLayerFilter.h:74 and SDK `getFilters` at M:\Dev\ArxSdk\ARX2026\inc\acly.h:178 (except as reported above); `setFilters1`/`setFilters2` at PyRxCore/PyLayerFilter.cpp:254-255 match the header at PyRxCore/PyLayerFilter.h:75-76, the `DS.OVRL` text at PyRxCore/PyLayerFilter.cpp:245-247, and the pyi overloads at pyrx/PyAp.pyi:866-868 (the `*args` entry at pyrx/PyAp.pyi:870 is the generated catch-all, not a third overload), and both bodies at PyRxCore/PyLayerFilter.cpp:280-297 call the SDK `setFilters(const AcLyLayerFilter* pRoot, const AcLyLayerFilter* pCurrent)` at M:\Dev\ArxSdk\ARX2026\inc\acly.h:181 in root-then-current order. `__reduce__` at pyrx/PyAp.pyi:863 is the generated stub entry, not a separate `.def`.
+  Proposed fix: Add a CAD test exercising the default and database constructors, `getFilters()` (including the no-current-filter case), and both `setFilters()` overloads.
