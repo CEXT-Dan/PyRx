@@ -1,0 +1,20 @@
+---
+module: PyAp
+class: LayoutManager
+verdict: FINDINGS
+pyi: pyrx/PyAp.pyi:891
+binding: PyRxCore/PyApLayoutManager.cpp:10
+---
+## Findings
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyApLayoutManager.cpp:170-179 (binding side) vs M:\Dev\ArxSdk\ARX2027\inc\acaplmgr.h:89-91 (C++/SDK side)
+  Evidence: `getClipBoundaryElabration` passes an `AcGePoint2dArray* &` out-parameter to the SDK `getClipBoundaryElaboration(AcDbObjectId, AcGePoint2dArray *&)` at PyRxCore/PyApLayoutManager.cpp:175, then returns `Point2dArrayToPyList(*clipBoundary)` at PyRxCore/PyApLayoutManager.cpp:177. That converter takes `const AcGePoint2dArray&` and copies the elements (PyRxCore/PyConverter.h:19), so the wrapper never deletes the SDK-allocated array. The doc entry for helpkey 218 states "the caller must delete the returned clipBoundary itself after using it" at pyrx/doc_utils/resources/docstrings.json:1115-1117, and the BRX SDK declares the same out-parameter signature at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\AcAp\AcApLayoutManager.h:13.
+  Proposed fix: Copy the array to a Python list first, then `delete clipBoundary` before returning, at PyRxCore/PyApLayoutManager.cpp:170-179.
+- [WARNING] SIG_DEF_VS_CPP — PyRxCore/PyApLayoutManager.cpp:25 (binding side) vs pyrx/doc_utils/resources/docstrings.json:1175-1177 (C++/SDK side)
+  Evidence: `.def("showPaperBackground", ..., DS.ARGS(224))` at PyRxCore/PyApLayoutManager.cpp:25 reuses helpkey 224 already used for `setShowPageSetup` at PyRxCore/PyApLayoutManager.cpp:22. Helpkey 224 resolves to `acaplayoutmanager__setshowpagesetup` ("This function sets whether the Page Setup dialog is launched...") at pyrx/doc_utils/resources/docstrings.json:1145-1147, propagated into the `.pyi` docstring at pyrx/PyAp.pyi:1011-1015. The distinct entry 230, `acaplayoutmanager__showpaperbackground` ("returns whether the current AcDbLayout object's paper background is visible"), exists unused at pyrx/doc_utils/resources/docstrings.json:1175-1177. The wrapper body itself is correct: it forwards to `impObj()->showPaperBackground()` at PyRxCore/PyApLayoutManager.cpp:121-124, matching the SDK declaration at M:\Dev\ArxSdk\ARX2027\inc\acaplmgr.h:65-66.
+  Proposed fix: Change the binding at PyRxCore/PyApLayoutManager.cpp:25 to `DS.ARGS(230)` and regenerate pyrx/PyAp.pyi.
+- [WARNING] SIG_DEF_VS_CPP — PyRxCore/PyApLayoutManager.cpp:34 (binding side) vs pyrx/doc_utils/resources/docstrings.json:1115-1117 (C++/SDK side)
+  Evidence: The sole `.def("getClipBoundaryElabration", ...)` at PyRxCore/PyApLayoutManager.cpp:34 passes only the argument list `DS.ARGS({ "id : PyDb.ObjectId" })`, leaving the helpkey at its default `-1` (PyRxCore/PyDocString.h:9), so the `.pyi` entry at pyrx/PyAp.pyi:934 has no docstring. The entry 218, `acaplayoutmanager__getclipboundaryelaboration`, exists unused at pyrx/doc_utils/resources/docstrings.json:1115-1117. The signature itself matches across layers: `.pyi` at pyrx/PyAp.pyi:934, header at PyRxCore/PyApLayoutManager.h:38, and SDK `getClipBoundaryElaboration` at M:\Dev\ArxSdk\ARX2027\inc\acaplmgr.h:89-91.
+  Proposed fix: Change the binding at PyRxCore/PyApLayoutManager.cpp:34 to `DS.ARGS({ "id : PyDb.ObjectId" }, 218)` and regenerate pyrx/PyAp.pyi.
+- [INFO] TEST_GAP — PyRxCore/PyApLayoutManager.cpp:10 (binding side) vs AI/Data/classes_without_tests.json:38-41 (C++/SDK side)
+  Evidence: `PyAp.LayoutManager` is listed in AI/Data/classes_without_tests.json:38-41 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself. Apart from the findings above, all 22 SDK `AcApLayoutManager` methods (M:\Dev\ArxSdk\ARX2027\inc\acaplmgr.h:35-101) are bound, the overload sets for `pageSetup`, `createLayoutFromTemplate`, `generateNextNewLayoutName`, and `updateCurrentPaper` match the defaulted `.pyi` signatures, and the wrapper bodies forward arguments in SDK order.
+  Proposed fix: Add a CAD test exercising the `pageSetup`/`createLayoutFromTemplate`/`generateNextNewLayoutName`/`updateCurrentPaper` overloads, the show/set pairs, `getClipBoundaryElabration`, and `pointInViewports`.

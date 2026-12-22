@@ -1,0 +1,14 @@
+---
+module: PySm
+class: CustomPropertyValue
+verdict: FINDINGS
+pyi: pyrx/PySm.pyi:64
+binding: PyRxCore/PySmSheetSetMgr.cpp:230
+---
+## Findings
+- [WARNING] OVERLOAD — PyRxCore/PySmSheetSetMgr.cpp:233-236 (binding side) vs PyRxCore/PySmSheetSetMgr.h:152-155 (C++/SDK side)
+  Evidence: The four `setValue` overloads are `setValue1(const PyDbAcValue&)` (PyRxCore/PySmSheetSetMgr.cpp:233, PyRxCore/PySmSheetSetMgr.h:152), `setValue2(const std::string&)` (PyRxCore/PySmSheetSetMgr.cpp:234, PyRxCore/PySmSheetSetMgr.h:153), `setValue3(int)` (PyRxCore/PySmSheetSetMgr.cpp:235, PyRxCore/PySmSheetSetMgr.h:154) and `setValue4(double)` (PyRxCore/PySmSheetSetMgr.cpp:236, PyRxCore/PySmSheetSetMgr.h:155), each forwarding to the SDK `IAcSmCustomPropertyValue::SetValue(VARIANT)` (M:\Dev\ArxSdk\ARX2005\samples\misc\SheetSet\AcSmComponents16.h:519-520) via `PySmCustomPropertyValueImpl::SetValue(const AcValue&)` (PyRxCore/PySmSheetSetMgrImpl.cpp:469-501). Only the last `.def` carries a doc string, `DS.ARGS({ "val: PyDb.AcValue|str|int|float" })` (PyRxCore/PySmSheetSetMgr.cpp:236); the first three have no `DS.ARGS` at all. The `.pyi` collapses the set into a single union signature `setValue(self, val: PyDb.AcValue | str | int | float, /)` (pyrx/PySm.pyi:74), so dispatch and types are correct, but the first three overloads have no per-overload documentation and the union doc on the last does not distinguish the types. The remaining bindings match: `init<>`/`getValue`/`getFlags` (PyRxCore/PySmSheetSetMgr.cpp:231-232,237) against `PySmCustomPropertyValueImpl::GetValue`/`GetFlags` (PyRxCore/PySmSheetSetMgrImpl.cpp:442-467,503-508) and SDK `GetValue(VARIANT*)`/`GetFlags(PropertyFlags*)` (AcSmComponents16.h:517-522); `setFlags` (PyRxCore/PySmSheetSetMgr.cpp:238) against SDK `SetFlags(PropertyFlags)` (AcSmComponents16.h:523-524), with `SmPropertyFlags` values (PyRxCore/PySmSheetSetMgr.h:49-56) matching the current SDK `PropertyFlags` (M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:933-938); and static `cast`/`className` (PyRxCore/PySmSheetSetMgr.cpp:239-240). `__reduce__` at pyrx/PySm.pyi:66 is the generated stub entry, not a separate `.def`.
+  Proposed fix: Give each `setValue` overload its own `DS.ARGS` with its single type (AcValue, str, int, float) at PyRxCore/PySmSheetSetMgr.cpp:233-236 (or use `DS.OVRL` covering all four), then regenerate pyrx/PySm.pyi:74.
+- [INFO] TEST_GAP — PyRxCore/PySmSheetSetMgr.cpp:230 (binding side) vs AI/Data/classes_without_tests.json:2307-2309 (C++/SDK side)
+  Evidence: `CustomPropertyValue` is listed in `AI/Data/classes_without_tests.json:2307-2309` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself.
+  Proposed fix: Add a CAD test exercising construction, `getValue`/`setValue` for each of the four overload types, and `getFlags`/`setFlags`.

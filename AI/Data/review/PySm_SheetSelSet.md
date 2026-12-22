@@ -1,0 +1,14 @@
+---
+module: PySm
+class: SheetSelSet
+verdict: FINDINGS
+pyi: pyrx/PySm.pyi:308
+binding: PyRxCore/PySmSheetSetMgr.cpp:1254
+---
+## Findings
+- [BLOCKER] SIG_DEF_VS_CPP — PyRxCore/PySmSheetSetMgr.cpp:1257 (binding side) vs PyRxCore/PySmSheetSetMgr.h:449 (C++/SDK side)
+  Evidence: pyi says `remove(self, /) -> None` with no argument at pyrx/PySm.pyi:317, and `.def("remove", &PySmSheetSelSet::remove, DS.ARGS())` passes an empty DS.ARGS at PyRxCore/PySmSheetSetMgr.cpp:1257; C++ does `void remove(PySmComponent& val) const` at PyRxCore/PySmSheetSetMgr.h:449 and PyRxCore/PySmSheetSetMgr.cpp:1284, forwarding to `PySmSheetSelSetImpl::Remove(const PySmComponentImpl& val)` at PyRxCore/PySmSheetSetMgrImpl.cpp:1097, which calls the SDK `Remove(IAcSmComponent *comp)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:10243-10244. The runtime function pointer requires one argument, so a caller following the stub/docstring calling `remove()` with no argument will fail, while `add` correctly documents its `val` at PyRxCore/PySmSheetSetMgr.cpp:1256.
+  Proposed fix: Change the binding at PyRxCore/PySmSheetSetMgr.cpp:1257 to `DS.ARGS({ "val: PySm.Component" })` (mirroring `add`) and regenerate pyrx/PySm.pyi:317 as `def remove(self, val: PySm.Component, /) -> None: ...`.
+- [INFO] TEST_GAP — PyRxCore/PySmSheetSetMgr.cpp:1254 (binding side) vs AI/Data/classes_without_tests.json:2370-2373 (C++/SDK side)
+  Evidence: `PySm.SheetSelSet` is listed in `AI/Data/classes_without_tests.json` at AI/Data/classes_without_tests.json:2370-2373 and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. The remaining bindings match across layers: `init<>()` at PyRxCore/PySmSheetSetMgr.cpp:1255 matches `__init__` at pyrx/PySm.pyi:309 and the default constructor at PyRxCore/PySmSheetSetMgr.h:443 (creating `CLSID_AcSmSheetSelSet` via PyRxCore/PySmSheetSetMgrImpl.cpp:1081-1085); `add` at PyRxCore/PySmSheetSetMgr.cpp:1256 matches pyrx/PySm.pyi:311 and PyRxCore/PySmSheetSetMgr.h:448, forwarding through PyRxCore/PySmSheetSetMgrImpl.cpp:1092-1095 to SDK `Add(IAcSmComponent *comp)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:10240-10241; `getComponents` at PyRxCore/PySmSheetSetMgr.cpp:1258 matches pyrx/PySm.pyi:316 and PyRxCore/PySmSheetSetMgr.h:450, enumerating via SDK `GetEnumerator`/`Next` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:10246-10247 and M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:9089-9090; static `cast`/`className` at PyRxCore/PySmSheetSetMgr.cpp:1259-1260 match pyrx/PySm.pyi:312-315 and PyRxCore/PySmSheetSetMgr.h:452-453, with `className` returning `"AcSmSheetSelSet"` at PyRxCore/PySmSheetSetMgr.cpp:1304-1307. `__reduce__` at pyrx/PySm.pyi:310 is the generated stub entry, not a separate `.def`.
+  Proposed fix: Add a CAD test exercising `add`, `remove(val)`, `getComponents`, `cast`, and `className` at PyRxCore/PySmSheetSetMgr.cpp:1254-1261.
