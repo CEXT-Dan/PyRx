@@ -1,0 +1,17 @@
+---
+module: PyAx
+class: AcadDimOrdinate
+verdict: FINDINGS
+pyi: pyrx/PyAx.pyi:2995
+binding: PyRxCore/PyAcadDimension.cpp:3124
+---
+## Findings
+- [BLOCKER] SIG_DEF_VS_CPP — PyRxCore/PyAcadDimension.cpp:3187 (binding side) vs PyRxCore/PyAcadDimension.h:661 (C++/SDK side)
+  Evidence: `DS.ARGS({ "fixed_length: bool" })` at PyRxCore/PyAcadDimension.cpp:3187 and `setExtLineFixedLen(self, fixed_length: bool, /)` at pyrx/PyAx.pyi:3054 say `bool`, but the wrapper declares `void setExtLineFixedLen(double val) const` at PyRxCore/PyAcadDimension.h:661, implements it as `double` at PyRxCore/PyAcadDimension.cpp:3516-3519, forwards to `SetExtLineFixedLen(double)` at PyRxCore/PyAcadDimensionImpl.h:630, and the SDK `put_ExtLineFixedLen` takes `double FixedLen` at M:\Dev\ArxSdk\ARX2028\inc-x64\acadi.h:86168-86169 (matching the `float` getter at pyrx/PyAx.pyi:3025).
+  Proposed fix: Change the `DS.ARGS` type at PyRxCore/PyAcadDimension.cpp:3187 and the `.pyi` parameter at pyrx/PyAx.pyi:3054 from `bool` to `float`.
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyAcadDimension.cpp:3164 (binding side) vs PyRxCore/PyAcadDimensionImpl.cpp:3361 (C++/SDK side)
+  Evidence: Nine bool setters pass the bare `bool` to the SDK `put_` accessor instead of converting to `VARIANT_BOOL`: `setAltSuppressZeroInches` at PyRxCore/PyAcadDimensionImpl.cpp:3361 (binding at PyRxCore/PyAcadDimension.cpp:3164), `setAltToleranceSuppressLeadingZeros` at :3373 (binding :3166), `setAltToleranceSuppressTrailingZeros` at :3385 (binding :3168), `setAltToleranceSuppressZeroFeet` at :3397 (binding :3170), `setAltToleranceSuppressZeroInches` at :3409 (binding :3172), `setSuppressZeroFeet` at :3421 (binding :3174), `setSuppressZeroInches` at :3433 (binding :3176), `setToleranceSuppressZeroFeet` at :3445 (binding :3178), and `setToleranceSuppressZeroInches` at :3457 (binding :3180). The SDK declares each of these `put_` accessors with a `VARIANT_BOOL` parameter at M:\Dev\ArxSdk\ARX2028\inc-x64\acadi.h:86099-86100, :86105-86106, :86111-86112, :86117-86118, :86123-86124, :86129-86130, :86135-86136, :86141-86142, and :86147-86148, so `true` converts to `1` instead of `VARIANT_TRUE` (`-1`). The other five bool setters in the same impl convert correctly, e.g. `SetAltUnits` at PyRxCore/PyAcadDimensionImpl.cpp:3132 and `SetExtLineFixedLenSuppress` at :3488 use `val ? VARIANT_TRUE : VARIANT_FALSE`.
+  Proposed fix: Change all nine `put_...(val)` calls listed above to `put_...(val ? VARIANT_TRUE : VARIANT_FALSE)`, matching the sibling bool setters.
+- [INFO] TEST_GAP — PyRxCore/PyAcadDimension.cpp:3124 (binding side) vs AI/Data/classes_without_tests.json:102-105 (C++/SDK side)
+  Evidence: `PyAx.AcadDimOrdinate` is listed in `AI/Data/classes_without_tests.json:102-105` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. Apart from the findings above, the `class_<...>` chain at PyRxCore/PyAcadDimension.cpp:3124-3197 matches the `.pyi` slice at pyrx/PyAx.pyi:2995-3076 as a set (73 `.def`s; `__init__` is `no_init` and `__reduce__` is a generated stub), with `DS.ARGS` names/types matching the `.pyi`, and the wrapper bodies at PyRxCore/PyAcadDimension.cpp:3206-3569 forward each method to the same-named `PyIAcadDimOrdinateImpl` call, which forwards to the matching `get_`/`put_` property on `IAcadDimOrdinate` at M:\Dev\ArxSdk\ARX2028\inc-x64\acadi.h:85979-86193; `measurement` is correctly read-only (getter only at :86156-86157).
+  Proposed fix: Add a CAD test exercising the bound getters/setters, `cast`, and `className`.

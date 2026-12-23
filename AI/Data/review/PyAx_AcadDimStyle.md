@@ -1,0 +1,11 @@
+---
+module: PyAx
+class: AcadDimStyle
+verdict: FINDINGS
+pyi: pyrx/PyAx.pyi:3430
+binding: PyRxCore/PyAcadDbObject.cpp:950
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyAcadDbObject.cpp:950 (binding side) vs AI/Data/classes_without_tests.json:118-121 (test inventory side)
+  Evidence: `PyAx.AcadDimStyle` is listed in `AI/Data/classes_without_tests.json:118-121` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. The binding otherwise matches across layers: `no_init` at PyRxCore/PyAcadDbObject.cpp:950 matches the non-instantiable `__init__` docstring at pyrx/PyAx.pyi:3431-3435, and `__reduce__` at pyrx/PyAx.pyi:3436 is the generated stub entry, not a separate `.def`. All five bound methods match: `name` at PyRxCore/PyAcadDbObject.cpp:951 vs pyrx/PyAx.pyi:3442 and PyRxCore/PyAcadDbObject.h:290, with the wrapper at PyRxCore/PyAcadDbObject.cpp:964-967 forwarding to `GetName` at PyRxCore/PyAcadDbObjectImpl.cpp:961-966 for SDK `get_Name` at M:\Dev\ArxSdk\ARX2024\inc-x64\axdb.h:10467-10468; `setName` at PyRxCore/PyAcadDbObject.cpp:952 with `DS.ARGS({ "name: str" })` vs pyrx/PyAx.pyi:3443 and PyRxCore/PyAcadDbObject.h:291, forwarding via `SetName` at PyRxCore/PyAcadDbObjectImpl.cpp:968-972 to SDK `put_Name` at M:\Dev\ArxSdk\ARX2024\inc-x64\axdb.h:10470-10471; `copyFrom` at PyRxCore/PyAcadDbObject.cpp:953 with `DS.ARGS({ "otherObject: PyAx.AcadObject" })` vs pyrx/PyAx.pyi:3441 and PyRxCore/PyAcadDbObject.h:292, forwarding `*other.impObj()` at PyRxCore/PyAcadDbObject.cpp:974-977 through `CopyFrom` at PyRxCore/PyAcadDbObjectImpl.cpp:974-977 to SDK `CopyFrom(IDispatch*)` at M:\Dev\ArxSdk\ARX2024\inc-x64\axdb.h:10473-10474; static `cast` at PyRxCore/PyAcadDbObject.cpp:954 vs pyrx/PyAx.pyi:3437-3438 and PyRxCore/PyAcadDbObject.h:293, using `PyAcadObjectCast<PyAcadDimStyle>` at PyRxCore/PyAcadDbObject.cpp:979-982; and static `className` at PyRxCore/PyAcadDbObject.cpp:955 vs pyrx/PyAx.pyi:3439-3440 and PyRxCore/PyAcadDbObject.h:294, returning `"AcadDimStyle"` at PyRxCore/PyAcadDbObject.cpp:984-987. There are no overload, property, default, or `DS.ARGS` mismatches in this class's own chain.
+  Proposed fix: Add a CAD test exercising `name`/`setName`, `copyFrom`, `cast`, and `className` on an `AcadDimStyle` obtained via `AcadDocument.activeDimStyle()` or `AcadDimStyles.add()`.
