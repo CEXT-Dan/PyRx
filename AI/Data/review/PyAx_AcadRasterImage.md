@@ -1,0 +1,14 @@
+---
+module: PyAx
+class: AcadRasterImage
+verdict: FINDINGS
+pyi: pyrx/PyAx.pyi:5266
+binding: PyRxCore/PyAcadEntity.cpp:5109
+---
+## Findings
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyAcadEntity.cpp:5134 (binding side) vs PyRxCore/PyAcadEntityImpl.cpp:5330 (C++/SDK side)
+  Evidence: pyi says `clipBoundary(self, boundary: Collection[PyGe.Point2d], /) -> None` at pyrx/PyAx.pyi:5278 and the `.def` at PyRxCore/PyAcadEntity.cpp:5134 binds it to `PyAcadRasterImage::clipBoundary`, whose body at PyRxCore/PyAcadEntity.cpp:5271-5273 correctly converts the Python sequence with `py_list_to_std_vector<AcGePoint2d>(val)` and passes it to `SetClipBoundary`. But `PyIAcadRasterImageImpl::SetClipBoundary(const Point2dCoordinates& val)` at PyRxCore/PyAcadEntityImpl.cpp:5330-5335 declares a fresh, empty `Point2dCoordinates coords` at line 5333 and converts `coords`, not `val`, via `AcGePoint2dsToVariant(vtcoords, coords)` at line 5334 (helper signature: `PyRxCore/PyAcadObjectImpl.cpp:124`), then calls `impObj()->ClipBoundary(vtcoords)` at line 5335 with an empty variant. The SDK method takes the boundary as `VARIANT boundry` at `M:\Dev\ArxSdk\ARX2004\inc\axdb.h:19586-19587`, so the caller-supplied boundary is always discarded. The sibling `PyIAcadLWPolylineImpl::SetCoordinates` at PyRxCore/PyAcadEntityImpl.cpp:3038-3042 passes its parameter through correctly. The existing test at tests/test_core/test_PyAx/test_AxRasterImage.py:147-160 is marked `known_failure` for BRX/ARX/GRX.
+  Proposed fix: Remove the local `coords` at PyRxCore/PyAcadEntityImpl.cpp:5333 and pass `val` to `AcGePoint2dsToVariant(vtcoords, val)`.
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyAcadEntity.cpp:5132 (binding side) vs PyRxCore/PyAcadEntityImpl.cpp:5321 (C++/SDK side)
+  Evidence: `.def("transparency", ...)` at PyRxCore/PyAcadEntity.cpp:5132 and `.def("setTransparency", ...)` at PyRxCore/PyAcadEntity.cpp:5133 bind to bodies at PyRxCore/PyAcadEntity.cpp:5261-5268, which call `GetTransparency`/`SetTransparency`. Those impl bodies at PyRxCore/PyAcadEntityImpl.cpp:5318-5328 unconditionally call lowercase `get_transparency` (line 5321) and `put_transparency` (line 5327). ARX, BRX, and ZRX SDKs declare capital-T `get_Transparency`/`put_Transparency` — e.g. `M:\Dev\ArxSdk\ARX2004\inc\axdb.h:19580-19584`, `M:\Dev\ArxSdk\ARX2025\inc-x64\axdb.h:23858-23862`, and `M:\Dev\ArxSdk\ZRXSDK2023\inc\zacadi.h:19616-19620` — while lowercase only appears in GRX/IRX, e.g. `M:\Dev\ArxSdk\GRXSDK27\inc-x64\gxdb.h:48948-48952`. Since PyRxCore/PyAcad.h supports the ARX/BRX/ZRX (lines 46-427) and GRX (lines 429-809) families, the unconditional lowercase spelling does not match the SDK member on ARX/BRX/ZRX builds (C++ identifiers are case-sensitive).
+  Proposed fix: Guard the two calls with `#if defined(_GRXTARGET)` for the lowercase spelling and `#else` for `get_Transparency`/`put_Transparency`, following the existing `_GRXTARGET` guards in PyRxCore/PyAcadEntityImpl.cpp (e.g. line 2174).

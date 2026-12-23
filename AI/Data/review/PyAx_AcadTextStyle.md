@@ -1,0 +1,11 @@
+---
+module: PyAx
+class: AcadTextStyle
+verdict: FINDINGS
+pyi: pyrx/PyAx.pyi:6251
+binding: PyRxCore/PyAcadDbObject.cpp:1994
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyAcadDbObject.cpp:1994 (binding side) vs AI/Data/classes_without_tests.json:342-345 (test inventory side)
+  Evidence: `PyAx.AcadTextStyle` is listed in `AI/Data/classes_without_tests.json:342-345` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. The binding itself matches across layers: `no_init` at PyRxCore/PyAcadDbObject.cpp:1994 matches the non-instantiable `__init__` docstring at pyrx/PyAx.pyi:6252-6256, and `__reduce__` at pyrx/PyAx.pyi:6257 is not shadowed by this class's own chain. All 19 bound methods match as a set: PyRxCore/PyAcadDbObject.cpp:1995-2013 vs pyrx/PyAx.pyi:6258-6280, with setter `DS.ARGS` names matching the pyi parameter names (including `setFont` at PyRxCore/PyAcadDbObject.cpp:2011 vs pyrx/PyAx.pyi:6270-6272) and no defaults or overloads. Declarations in PyRxCore/PyAcadDbObject.h:567-586 match the wrapper bodies at PyRxCore/PyAcadDbObject.cpp:2022-2115, which forward 1:1 to the namesake `Get*`/`Set*` methods at PyRxCore/PyAcadDbObjectImpl.cpp:1717-1834 (declared at PyRxCore/PyAcadDbObjectImpl.h:444-460), in turn calling the matching `get_*`/`put_*`/`GetFont`/`SetFont` members of SDK `IAcadTextStyle` at M:\Dev\ArxSdk\ARX2021\inc-x64\acadi.h:12488-12545, preserving argument order and types, including the `font` tuple order `(TypeFace, Bold, Italic, Charset, PitchAndFamily)` at PyRxCore/PyAcadDbObjectImpl.cpp:1818-1827 vs M:\Dev\ArxSdk\ARX2021\inc-x64\acadi.h:12533-12538 and the read-only `name` (getter only, matching `get_Name` only at M:\Dev\ArxSdk\ARX2021\inc-x64\acadi.h:12512-12513). The `_GRXTARGET270` guard in `GetTextGenerationFlag`/`SetTextGenerationFlag` at PyRxCore/PyAcadDbObjectImpl.cpp:1788-1802 is a host-type guard (GRX declares `GcTextGenerationFlag` enum at M:\Dev\ArxSdk\GRXSDK27\inc-x64\gcadi.h:82235-82239), not a pyi/`.def`/C++ signature drift on the `long`-based hosts.
+  Proposed fix: Add a CAD test exercising `AcadTextStyle` getters/setters (`bigFontFile`, `fontFile`, `height`, `lastHeight`, `name`, `obliqueAngle`, `textGenerationFlag`, `width`, `font`/`setFont`, and their setters) via a style obtained from `AcadTextStyles`.

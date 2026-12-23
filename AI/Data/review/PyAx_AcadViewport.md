@@ -1,0 +1,17 @@
+---
+module: PyAx
+class: AcadViewport
+verdict: FINDINGS
+pyi: pyrx/PyAx.pyi:6557
+binding: PyRxCore/PyAcadDbObject.cpp:2390
+---
+## Findings
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyAcadDbObject.cpp:2405-2406,2507-2515 (binding side) vs PyRxCore/PyAcadDbObjectImpl.cpp:2219-2229 and M:\Dev\ArxSdk\ARX2027\inc-x64\axdb.h:13973-13977 (C++/SDK side)
+  Evidence: `orthoOn`/`setOrthoOn` are bound at PyRxCore/PyAcadDbObject.cpp:2405-2406 and the wrappers at PyRxCore/PyAcadDbObject.cpp:2507-2515 correctly forward to `PyIAcadViewportImpl::GetOrthoOn`/`SetOrthoOn` (declared at PyRxCore/PyAcadDbObjectImpl.h:561-562), matching `pyrx/PyAx.pyi:6576,6584`. But both impl bodies are copy-pastes of the `GridOn` bodies: `GetOrthoOn` calls `impObj()->get_GridOn(&rtVal)` at PyRxCore/PyAcadDbObjectImpl.cpp:2222 and `SetOrthoOn` calls `impObj()->put_GridOn(...)` at PyRxCore/PyAcadDbObjectImpl.cpp:2228, instead of the distinct SDK members `get_OrthoOn`/`put_OrthoOn` at M:\Dev\ArxSdk\ARX2027\inc-x64\axdb.h:13973-13977 (cf. `get_GridOn`/`put_GridOn` at 13967-13971). `orthoOn()` therefore returns the grid flag and `setOrthoOn()` changes the grid flag.
+  Proposed fix: In PyRxCore/PyAcadDbObjectImpl.cpp:2222 change `get_GridOn` to `get_OrthoOn`, and at PyRxCore/PyAcadDbObjectImpl.cpp:2228 change `put_GridOn` to `put_OrthoOn`; leave the binding, wrapper, and `.pyi` signatures unchanged.
+- [WARNING] SIG_PYI_VS_DEF — PyRxCore/PyAcadDbObject.cpp:2419 and pyrx/PyAx.pyi:6598 (binding side) vs PyRxCore/PyAcAx.cpp:848 and pyrx/PyAx.pyi:1591 (C++/SDK side)
+  Evidence: `split` is documented as `split_type: PyAx.AcviewportSplitType` in `DS.ARGS` at PyRxCore/PyAcadDbObject.cpp:2419 and in the stub at pyrx/PyAx.pyi:6598 (lowercase `v`). The enum is registered as `"AcViewportSplitType"` at PyRxCore/PyAcAx.cpp:848, the stub defines `class AcViewportSplitType` at pyrx/PyAx.pyi:1591, and the underlying C++ enum `PyAcViewportSplitType` values (PyRxCore/PyAcAxCommon.h:217-228) match SDK `AcViewportSplitType` (M:\Dev\ArxSdk\ARX2027\inc-x64\axdb.h:2677-2688). The runtime function pointer is correct, so this is doc/stub-only drift.
+  Proposed fix: Change the `DS.ARGS` entry at PyRxCore/PyAcadDbObject.cpp:2419 to `"split_type: PyAx.AcViewportSplitType"` and correct pyrx/PyAx.pyi:6598 to `PyAx.AcViewportSplitType`.
+- [INFO] TEST_GAP — PyRxCore/PyAcadDbObject.cpp:2390 (binding side) vs AI/Data/classes_without_tests.json:382-385 (test inventory side)
+  Evidence: `PyAx.AcadViewport` is listed in AI/Data/classes_without_tests.json:382-385 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself. Apart from the two findings above, the binding chain at PyRxCore/PyAcadDbObject.cpp:2390-2429 matches the pyi slice at pyrx/PyAx.pyi:6557-6603 and the declarations at PyRxCore/PyAcadDbObject.h:670-718 (including `no_init` vs the non-instantiable `__init__` at pyrx/PyAx.pyi:6558-6562), and the wrapper bodies at PyRxCore/PyAcadDbObject.cpp:2432-2641 forward 1:1 to the namesake `Get*`/`Set*` methods at PyRxCore/PyAcadDbObjectImpl.cpp:2116-2361, in turn calling the matching `get_*`/`put_*`/`Split`/`GetGridSpacing`/`SetView` members of SDK `IAcadViewport` at M:\Dev\ArxSdk\ARX2027\inc-x64\axdb.h:13931-14042. There are no other overload, default, property, or copy-paste/receiver errors in this class's own chain.
+  Proposed fix: Add a CAD test exercising the `AcadViewport` getters/setters (especially `orthoOn`/`setOrthoOn` distinct from `gridOn`/`setGridOn`), `split`, `gridSpacing`/`snapSpacing`, and static `cast`/`className`.

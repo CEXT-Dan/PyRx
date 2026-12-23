@@ -1,0 +1,14 @@
+---
+module: PyAx
+class: AcadSecurityParams
+verdict: FINDINGS
+pyi: pyrx/PyAx.pyi:5564
+binding: PyRxCore/PyAcadApplication.cpp:2393
+---
+## Findings
+- [WARNING] MISSING_BINDING — PyRxCore/PyAcadApplication.cpp:2393-2395 (binding side) vs M:\Dev\ArxSdk\ARX2028\inc-x64\acadi.h:110321-110385 (C++/SDK side)
+  Evidence: The `class_<PyAcadSecurityParams>` chain at PyRxCore/PyAcadApplication.cpp:2393-2395 binds only static `className`, and pyrx/PyAx.pyi:5564-5572 exposes only `__init__`, generated `__reduce__`, and static `className() -> str`. The wrapper declaration at PyRxCore/PyAcadApplication.h:563-574 declares only the constructors, `className`, and `impObj`, and `PyIAcadSecurityParamsImpl` at PyRxCore/PyAcadApplicationImpl.h:426-434 declares only `impObj`, so no wrapper exists for any SDK property. The SDK `IAcadSecurityParams` declares 11 read/write properties with no wrapper, `.def`, or `.pyi` entry: `Action` (`long`, acadi.h:110321-110325), `Password` (`BSTR`, acadi.h:110327-110331), `ProviderType` (`long`, acadi.h:110333-110337), `ProviderName` (`BSTR`, acadi.h:110339-110343), `Algorithm` (`long`, acadi.h:110345-110349), `KeyLength` (`long`, acadi.h:110351-110355), `Subject` (`BSTR`, acadi.h:110357-110361), `Issuer` (`BSTR`, acadi.h:110363-110367), `SerialNumber` (`BSTR`, acadi.h:110369-110373), `Comment` (`BSTR`, acadi.h:110375-110379), and `TimeServer` (`BSTR`, acadi.h:110381-110385).
+  Proposed fix: Add `PyAcadSecurityParams` wrappers forwarding via `impObj()->get_<Name>(...)` / `impObj()->put_<Name>(...)` (declaring them at PyRxCore/PyAcadApplication.h:563-574 and implementing them after PyRxCore/PyAcadApplication.cpp:2406, mapping `long` to `int` and `BSTR` to `str` as in sibling COM wrappers), bind each as a read/write property in the chain at PyRxCore/PyAcadApplication.cpp:2393-2395, and regenerate pyrx/PyAx.pyi.
+- [INFO] TEST_GAP — PyRxCore/PyAcadApplication.cpp:2393 (binding side) vs AI/Data/classes_without_tests.json:314-317 (C++/SDK side)
+  Evidence: `PyAx.AcadSecurityParams` is listed in AI/Data/classes_without_tests.json:314-317 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself. Apart from the MISSING_BINDING finding above, the reviewed layers agree: `no_init` at PyRxCore/PyAcadApplication.cpp:2393 matches the raising `__init__` at pyrx/PyAx.pyi:5565-5569, static `className` at PyRxCore/PyAcadApplication.cpp:2394 matches `@staticmethod def className() -> str` at pyrx/PyAx.pyi:5571-5572, `static std::string className()` at PyRxCore/PyAcadApplication.h:569, and the body returning `"AcadSecurityParams"` at PyRxCore/PyAcadApplication.cpp:2403-2406; `__reduce__` at pyrx/PyAx.pyi:5570 is the generated stub, and `impObj` at PyRxCore/PyAcadApplication.cpp:2408-2414 null-checks and casts correctly.
+  Proposed fix: Add a CAD test exercising static `className()` and, once bound, the security-parameter properties.

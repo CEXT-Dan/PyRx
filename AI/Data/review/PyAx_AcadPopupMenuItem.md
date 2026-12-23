@@ -1,0 +1,14 @@
+---
+module: PyAx
+class: AcadPopupMenuItem
+verdict: FINDINGS
+pyi: pyrx/PyAx.pyi:4842
+binding: PyRxCore/PyAcadObject.cpp:3770
+---
+## Findings
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyAcadObject.cpp:3779 (binding side) vs PyRxCore/PyAcadObjectImpl.cpp:4381 (C++/SDK side)
+  Evidence: `.def("setCheck", &PyAcadPopupMenuItem::setCheck, DS.ARGS({ "enable: bool" }))` at PyRxCore/PyAcadObject.cpp:3779 matches `setCheck(self, enable: bool, /) -> None` at pyrx/PyAx.pyi:4862, the declaration `void setCheck(bool val) const` at PyRxCore/PyAcadObject.h:955, and the wrapper body at PyRxCore/PyAcadObject.cpp:3840-3843, which correctly forwards to `impObj()->SetCheck(val)`. The impl body `PyIAcadPopupMenuItemImpl::SetCheck` at PyRxCore/PyAcadObjectImpl.cpp:4379-4382 instead calls `impObj()->put_Enable(val ? VARIANT_TRUE : VARIANT_FALSE)` — a copy of `SetEnable` at PyRxCore/PyAcadObjectImpl.cpp:4367-4370 — rather than `put_Check`. The SDK declares both as distinct properties: `put_Enable` at M:\Dev\ArxSdk\ARX2004\inc\acadi.h:86559-86560 and `put_Check` at M:\Dev\ArxSdk\ARX2004\inc\acadi.h:86565-86566 (read back via `get_Check` at M:\Dev\ArxSdk\ARX2004\inc\acadi.h:86562-86563, used by `GetCheck` at PyRxCore/PyAcadObjectImpl.cpp:4372-4377). Effect: `setCheck(...)` toggles Enable and leaves Check unchanged, so `check()` does not reflect the call.
+  Proposed fix: Change PyRxCore/PyAcadObjectImpl.cpp:4381 to `PyThrowBadHr(impObj()->put_Check(val ? VARIANT_TRUE : VARIANT_FALSE));`.
+- [INFO] TEST_GAP — PyRxCore/PyAcadObject.cpp:3770 (binding side) vs AI/Data/classes_without_tests.json:238-241 (C++/SDK side)
+  Evidence: `PyAx.AcadPopupMenuItem` is listed in AI/Data/classes_without_tests.json:238-241 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself. Apart from the finding above, the chain at PyRxCore/PyAcadObject.cpp:3770-3791 matches pyrx/PyAx.pyi:4842-4870 and the declarations at PyRxCore/PyAcadObject.h:942-967: `no_init` matches the non-instantiable `__init__` at pyrx/PyAx.pyi:4843-4847 and `__reduce__` at pyrx/PyAx.pyi:4848 is generated stub boilerplate. All 21 bound methods forward in order to the corresponding `PyIAcadPopupMenuItemImpl` methods at PyRxCore/PyAcadObjectImpl.cpp:4327-4453 for SDK `IAcadPopupMenuItem` members at M:\Dev\ArxSdk\ARX2004\inc\acadi.h:86541-86598 (`get_Parent`/`get_Label`/`put_Label`/`get_TagString`/`put_TagString`/`get_Enable`/`put_Enable`/`get_Check`/`get_Type`/`get_SubMenu`/`get_Macro`/`put_Macro`/`get_Index`/`get_Caption`/`get_HelpString`/`put_HelpString`/`Delete`/`get_EndSubMenuLevel`/`put_EndSubMenuLevel`); static `className` at PyRxCore/PyAcadObject.cpp:3791 returns `"AcadPopupMenuItem"` at PyRxCore/PyAcadObject.cpp:3900-3903. No other signature, overload, default, property, or copy-paste mismatch was found.
+  Proposed fix: Add a CAD test exercising all bound methods for `AcadPopupMenuItem`, especially `setCheck`/`check` independently of `setEnable`/`enable`.
