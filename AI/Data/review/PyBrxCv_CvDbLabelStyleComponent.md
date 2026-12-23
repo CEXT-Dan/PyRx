@@ -1,0 +1,17 @@
+---
+module: PyBrxCv
+class: CvDbLabelStyleComponent
+verdict: FINDINGS
+pyi: pyrx/PyBrxCv.pyi:1590
+binding: PyRxCore/PyBrxCvDbLabel.cpp:247
+---
+## Findings
+- [WARNING] SIG_DEF_VS_CPP — PyRxCore/PyBrxCvDbLabel.cpp:248 (binding side) vs M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\civil\BrxCvDbLabelStyleComponent.h:42 (C++/SDK side)
+  Evidence: `.def("displaySetting", &PyBrxCvDbLabelStyleComponent::isVisible, DS.ARGS())` at PyRxCore/PyBrxCvDbLabel.cpp:248 exposes the getter under the name `displaySetting`, and pyrx/PyBrxCv.pyi:1600 repeats `def displaySetting(self, /) -> bool: ...`. The wrapper is named `isVisible` at PyRxCore/PyBrxCvDbLabel.h:93 and its body at PyRxCore/PyBrxCvDbLabel.cpp:264-267 correctly forwards to `impObj()->isVisible()`, and the SDK declares only `bool isVisible() const;` at BrxCvDbLabelStyleComponent.h:42 (identical in BRXSDK_PYRX_V25_1_05, BRXSDK_PYRX_V25_2_02, and BRXSDK_PYRX_V26_1_05) — there is no `displaySetting` member. The paired setter is bound as `setVisible` at PyRxCore/PyBrxCvDbLabel.cpp:249 / pyrx/PyBrxCv.pyi:1604, so `isVisible` is missing from the Python API and `displaySetting` is a spurious extra name.
+  Proposed fix: Rename the `.def` at PyRxCore/PyBrxCvDbLabel.cpp:248 to `.def("isVisible", &PyBrxCvDbLabelStyleComponent::isVisible, DS.ARGS())` and change pyrx/PyBrxCv.pyi:1600 to `def isVisible(self, /) -> bool: ...` (regenerating the `.pyi` from the rebuilt binary if applicable).
+- [WARNING] SIG_DEF_VS_CPP — PyRxCore/PyBrxCvDbLabel.h:97-98 (binding side) vs M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\civil\BrxCvDbLabelStyleComponent.h:48-49 (C++/SDK side)
+  Evidence: `anchorIndex()` and `setAnchorIndex()` are declared with `Adesk::UInt32` at PyRxCore/PyBrxCvDbLabel.h:97-98 and implemented at PyRxCore/PyBrxCvDbLabel.cpp:284-292, bound at PyRxCore/PyBrxCvDbLabel.cpp:252-253, while the SDK declares `Adesk::Int32 anchorIndex() const;` and `Acad::ErrorStatus setAnchorIndex(Adesk::Int32 index);` at BrxCvDbLabelStyleComponent.h:48-49 (identical in all four SDK versions checked). A negative SDK return (e.g. `-1` for no anchor) wraps to a large unsigned Python `int`, and a negative Python argument to `setAnchorIndex` is rejected by the `UInt32` conversion instead of being forwarded. The `.pyi` type `int` at pyrx/PyBrxCv.pyi:1597,1601 is compatible with `Int32`.
+  Proposed fix: Change both signatures in PyRxCore/PyBrxCvDbLabel.h:97-98 and their bodies in PyRxCore/PyBrxCvDbLabel.cpp:284-292 from `Adesk::UInt32` to `Adesk::Int32`, matching the SDK.
+- [INFO] TEST_GAP — PyRxCore/PyBrxCvDbLabel.cpp:247 (binding side) vs AI/Data/classes_without_tests.json:842-845 (C++/SDK side)
+  Evidence: `PyBrxCv.CvDbLabelStyleComponent` is listed in AI/Data/classes_without_tests.json:842-845 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself. Apart from the two findings above, the `class_<...>` chain at PyRxCore/PyBrxCvDbLabel.cpp:247-256 matches the `.pyi` slice at pyrx/PyBrxCv.pyi:1590-1604 in names, `DS.ARGS` parameter names/types, and `no_init` for the non-instantiable class, and the `color`/`setColor`/`anchorPoint`/`setAnchorPoint` bodies at PyRxCore/PyBrxCvDbLabel.cpp:274-302 forward to the same-named SDK members with `PyThrowBadEs` for the `ErrorStatus` setters.
+  Proposed fix: Add a CAD test exercising representative accessors/setters bound at PyRxCore/PyBrxCvDbLabel.cpp:247-256, including `isVisible`/`setVisible` and `anchorIndex`/`setAnchorIndex`.

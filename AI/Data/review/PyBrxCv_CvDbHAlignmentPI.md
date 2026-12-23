@@ -1,0 +1,11 @@
+---
+module: PyBrxCv
+class: CvDbHAlignmentPI
+verdict: FINDINGS
+pyi: pyrx/PyBrxCv.pyi:1254
+binding: PyRxCore/PyBrxCvDbAlignments.cpp:1468
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyBrxCvDbAlignments.cpp:1468 (binding side) vs AI/Data/classes_without_tests.json:810-813 (C++/SDK side)
+  Evidence: `PyBrxCv.CvDbHAlignmentPI` is listed in `AI/Data/classes_without_tests.json:810-813` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. The binding itself matches across layers: `class_<PyBrxCvDbHAlignmentPI, bases<PyBrxCvDbHAlignmentElement>>("CvDbHAlignmentPI")` at PyRxCore/PyBrxCvDbAlignments.cpp:1468 matches `class CvDbHAlignmentPI(PyBrxCv.CvDbHAlignmentElement)` at pyrx/PyBrxCv.pyi:1254; `init<>` at PyRxCore/PyBrxCvDbAlignments.cpp:1469 matches `__init__(self, /)` at pyrx/PyBrxCv.pyi:1255 and the default constructor at PyRxCore/PyBrxCvDbAlignments.h:428 / PyRxCore/PyBrxCvDbAlignments.cpp:1477-1480 (`new BrxCvDbHAlignmentPI()`, SDK default ctor at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\civil\BrxCvDbAlignments.h:743); `location` at PyRxCore/PyBrxCvDbAlignments.cpp:1470 matches `location(self, /) -> PyGe.Point2d` at pyrx/PyBrxCv.pyi:1275, the declaration at PyRxCore/PyBrxCvDbAlignments.h:431, and the body at PyRxCore/PyBrxCvDbAlignments.cpp:1487-1490 forwarding to the SDK `AcGePoint2d location() const` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\civil\BrxCvDbAlignments.h:747 (identical in V25/V24); statics `className`/`desc`/`cast` at PyRxCore/PyBrxCvDbAlignments.cpp:1471-1473 match pyrx/PyBrxCv.pyi:1258-1262, PyRxCore/PyBrxCvDbAlignments.h:432-434, and the bodies at PyRxCore/PyBrxCvDbAlignments.cpp:1492-1505 (`className` returns `"BrxCvDbHAlignmentPI"`, `desc` wraps `BrxCvDbHAlignmentPI::desc()`, `cast` uses `PyDbObjectCast<PyBrxCvDbHAlignmentPI>(src)` with DS arg `otherObject: PyRx.RxObject`). `__reduce__` at pyrx/PyBrxCv.pyi:1256 is the generated stub entry, not a separate `.def`. No signature, default, overload, property, or copy-paste mismatch was found.
+  Proposed fix: Add a CAD test exercising `CvDbHAlignmentPI()` at PyRxCore/PyBrxCvDbAlignments.cpp:1468-1474, `location()`, and the static `className`/`desc`/`cast`.
