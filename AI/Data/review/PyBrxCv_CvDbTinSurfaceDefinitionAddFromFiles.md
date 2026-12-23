@@ -1,0 +1,17 @@
+---
+module: PyBrxCv
+class: CvDbTinSurfaceDefinitionAddFromFiles
+verdict: FINDINGS
+pyi: pyrx/PyBrxCv.pyi:2804
+binding: PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:1644
+---
+## Findings
+- [WARNING] OVERLOAD — PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:1646 (binding side) vs pyrx/PyBrxCv.pyi:2805 (pyi side) and PyRxCore/PyBrxCvDbTinSurfaceDef.h:524 (C++/SDK side)
+  Evidence: The binding exposes two constructors, `init<>()` at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:1645 and `init<const boost::python::list&, const PyDbObjectId&>()` at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:1646, but the pyi declares only `def __init__(self, /) -> None` at pyrx/PyBrxCv.pyi:2805 with no `@overload`. The 2-argument `init` has no `DS.ARGS`/`arg()` names, so the pyi generator cannot emit the overload; the wrapper declaration at PyRxCore/PyBrxCvDbTinSurfaceDef.h:524 and body at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:1662-1663 forward `(paths, fileFormatId.m_id)` in the correct order for the SDK constructor `BrxCvDbTinSurfaceDefinitionAddFromFiles(const AcStringArray& filesPaths, const AcDbObjectId& fileFormatId)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\civil\BrxCvDbTinSurfaceDefinition.h:648.
+  Proposed fix: Add an `@overload def __init__(self, paths: list[str], fileFormatId: PyDb.ObjectId, /) -> None: ...` to pyrx/PyBrxCv.pyi, and/or supply `DS.ARGS`/`arg()` names on the `init` at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:1646 so regeneration emits it.
+- [WARNING] MISSING_BINDING — PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:1644-1654 (binding side) vs M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\civil\BrxCvDbTinSurfaceDefinition.h:664,668 (C++/SDK side)
+  Evidence: The `class_<PyBrxCvDbTinSurfaceDefinitionAddFromFiles>` chain binds only `init`, `filesPaths`, `setFilesPaths`, `fileFormatId`, `setFileFormatId`, `className`, `desc`, and `cast`; it has no `.def` for the SDK `BrxCvSurfaceDensifyPtr densify()` at BrxCvDbTinSurfaceDefinition.h:664 or `BrxCvSurfaceSimplifyPtr simplify()` at BrxCvDbTinSurface.h:668. The wrapper declarations are commented out at PyRxCore/PyBrxCvDbTinSurfaceDef.h:534-535.
+  Proposed fix: Bind `BrxCvSurfaceDensify`/`BrxCvSurfaceSimplify` return types first, then uncomment PyRxCore/PyBrxCvDbTinSurfaceDef.h:534-535, add `densify()`/`simplify()` wrappers forwarding to `impObj()->densify()`/`impObj()->simplify()`, and add corresponding `.def`s to the chain at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:1644-1654.
+- [INFO] TEST_GAP — PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:1644 (binding side) vs AI/Data/classes_without_tests.json:954-957 (C++/SDK side)
+  Evidence: `CvDbTinSurfaceDefinitionAddFromFiles` is listed in AI/Data/classes_without_tests.json:954-957 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself. Apart from the two findings above, the chain at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:1644-1654 matches the pyi slice at pyrx/PyBrxCv.pyi:2804-2828, the declarations at PyRxCore/PyBrxCvDbTinSurfaceDef.h:520-539, and the wrapper bodies at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:1657-1713, each forwarding to the same-named SDK member at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\civil\BrxCvDbTinSurfaceDefinition.h:648,655-660 with correct receiver, argument order, and return type; `DS.ARGS` names `val` and `id` match the pyi parameter names at pyrx/PyBrxCv.pyi:2827-2828, and the three statics are marked `.staticmethod`.
+  Proposed fix: Add a CAD test covering the default and 2-argument constructors, `filesPaths`/`setFilesPaths`, and `fileFormatId`/`setFileFormatId`.

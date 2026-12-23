@@ -1,0 +1,17 @@
+---
+module: PyBrxCv
+class: CvDbTinSurfaceDefinitionMovePoints
+verdict: FINDINGS
+pyi: pyrx/PyBrxCv.pyi:3266
+binding: PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:675
+---
+## Findings
+- [BLOCKER] SIG_DEF_VS_CPP — PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:682 (binding side) vs PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:720 (C++ side)
+  Evidence: `.def("setDisplacement", ..., DS.ARGS({ "vec : PyGe.Vector3d" }))` at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:682 and the `.pyi` `def setDisplacement(self, vec: PyGe.Vector3d, /) -> bool` at pyrx/PyBrxCv.pyi:3289 both say `PyGe.Vector3d`; the wrapper declaration at PyRxCore/PyBrxCvDbTinSurfaceDef.h:235 and body at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:720-723 take and forward `const AcGeVector2d&` to `impObj()->setDisplacement(displacement)`, matching the SDK `bool setDisplacement(const AcGeVector2d& displacement)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\civil\BrxCvDbTinSurfaceDefinition.h:288 (and `AcGeVector2d displacement()` at line 287, consistent with the `Vector2d` return at pyrx/PyBrxCv.pyi:3287).
+  Proposed fix: Change the `DS.ARGS` entry at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:682 and the `.pyi` parameter at pyrx/PyBrxCv.pyi:3289 from `PyGe.Vector3d` to `PyGe.Vector2d`; no C++ wrapper change needed.
+- [WARNING] OVERLOAD — PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:677 (binding side) vs pyrx/PyBrxCv.pyi:3267 (pyi side)
+  Evidence: binding registers two constructors, `init<>()` at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:676 and `init<const boost::python::list&, const AcGeVector2d&>()` at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:677, the latter delegating via `PyListToPoint2dArray(from)` to the SDK constructor `BrxCvDbTinSurfaceDefinitionMovePoints(const AcGePoint2dArray& fromPoints, const AcGeVector2d& displacement)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\civil\BrxCvDbTinSurfaceDefinition.h:277 (wrapper PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:695-698, declaration PyRxCore/PyBrxCvDbTinSurfaceDef.h:228); `.pyi` declares only a single no-argument `__init__` at pyrx/PyBrxCv.pyi:3267 with no `@overload` for the list/Vector2d constructor.
+  Proposed fix: Add a second `@overload` `__init__(self, from: list[PyGe.Point2d], displacement: PyGe.Vector2d, /) -> None` alongside the no-argument overload in the `.pyi`.
+- [INFO] TEST_GAP — pyrx/PyBrxCv.pyi:3266 (pyi side) vs AI/Data/classes_without_tests.json:1026-1029 (test inventory side)
+  Evidence: class is listed in `classes_without_tests.json` at AI/Data/classes_without_tests.json:1026-1029 with no entry in `AI/Data/tested_classes.json`; context only and not a binding defect by itself. Apart from the findings above, the `class_<...>` chain at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:675-687 matches the `.pyi` slice at pyrx/PyBrxCv.pyi:3266-3290, the declarations at PyRxCore/PyBrxCvDbTinSurfaceDef.h:224-243, and the wrapper bodies at PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:690-746: `fromPoints`/`setFromPoints` (PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:705-713, M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\BrxSpecific\civil\BrxCvDbTinSurfaceDefinition.h:283-284) and statics `className`/`desc`/`cast` (PyRxCore/PyBrxCvDbTinSurfaceDef.cpp:725-738) forward to the same-named SDK members with correct receiver, argument, and return; `__reduce__` at pyrx/PyBrxCv.pyi:3268 is the generated stub entry, not a separate `.def`.
+  Proposed fix: Add a CAD test exercising the default and list/Vector2d constructors, `fromPoints()`/`setFromPoints()` and `displacement()`/`setDisplacement()` round-trips, and the static `className()`/`desc()`/`cast()`.

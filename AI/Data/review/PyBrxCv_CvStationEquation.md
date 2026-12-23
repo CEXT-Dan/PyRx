@@ -1,0 +1,14 @@
+---
+module: PyBrxCv
+class: CvStationEquation
+verdict: FINDINGS
+pyi: pyrx/PyBrxCv.pyi:3913
+binding: PyRxCore/PyBrxCvDbAlignments.cpp:514
+---
+## Findings
+- [WARNING] SIG_DEF_VS_CPP — PyRxCore/PyBrxCvDbAlignments.cpp:523 (binding side) vs PyRxCore/PyBrxCv.cpp:371 (C++/SDK side)
+  Evidence: `DS.ARGS` for `setType` says `val : PyBrxCv.EStationEquationType` at PyRxCore/PyBrxCvDbAlignments.cpp:523, and the generated `.pyi` repeats `val: PyBrxCv.EStationEquationType` at pyrx/PyBrxCv.pyi:3931. The wrapper takes `EStationEquationType type` at PyRxCore/PyBrxCvDbAlignments.h:164 (alias at PyRxCore/PyBrxCvDbAlignments.h:151), matching the SDK `bool setType(EStationEquationType type)` at M:\Dev\ArxSdk\BRXSDKV24\inc\BrxSpecific\civil\BrxCvDbAlignments.h:172, but that SDK enum is bound as `StationEquationType` at PyRxCore/PyBrxCv.cpp:371-374 (`.pyi` class at pyrx/PyBrxCv.pyi:4205); there is no `EStationEquationType` `.pyi` class. The constructor doc at PyRxCore/PyBrxCvDbAlignments.cpp:511 and the `.pyi` at pyrx/PyBrxCv.pyi:3918,3927 correctly use `StationEquationType`, and the wrapper body forwards `type` unchanged at PyRxCore/PyBrxCvDbAlignments.cpp:573-576, so runtime dispatch is correct but the documented/stubbed parameter type is a non-existent enum name.
+  Proposed fix: Change `val : PyBrxCv.EStationEquationType` to `val : StationEquationType` in `DS.ARGS` at PyRxCore/PyBrxCvDbAlignments.cpp:523 and regenerate pyrx/PyBrxCv.pyi:3931.
+- [INFO] TEST_GAP — PyRxCore/PyBrxCvDbAlignments.cpp:514 (binding side) vs AI/Data/classes_without_tests.json:1110-1113 (C++/SDK side)
+  Evidence: `PyBrxCv.CvStationEquation` is listed in `AI/Data/classes_without_tests.json:1110-1113` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. Apart from the finding above, the chain at PyRxCore/PyBrxCvDbAlignments.cpp:514-525 matches the `.pyi` slice at pyrx/PyBrxCv.pyi:3913-3931 and the header at PyRxCore/PyBrxCvDbAlignments.h:149-171, with every wrapper body at PyRxCore/PyBrxCvDbAlignments.cpp:528-589 forwarding in SDK order to `BrxCvStationEquation` at M:\Dev\ArxSdk\BRXSDKV24\inc\BrxSpecific\civil\BrxCvDbAlignments.h:143-173; `__reduce__` at pyrx/PyBrxCv.pyi:3922 is the generated stub entry, the copy constructor at PyRxCore/PyBrxCvDbAlignments.h:155 / PyRxCore/PyBrxCvDbAlignments.cpp:538-541 is internal only (used by `CvStationEquations::getStationEquation`), and the generic `val` parameter names in `DS.ARGS` at PyRxCore/PyBrxCvDbAlignments.cpp:521-523 are not user-visible beyond the generated stub.
+  Proposed fix: Add a CAD test exercising the default and 3-argument constructors, `isNull`/`getRawStation`/`getStationForward`/`getType`, `setRawStation`/`setStationForward`/`setType`, and static `className` bound at PyRxCore/PyBrxCvDbAlignments.cpp:514-525.
