@@ -1,0 +1,17 @@
+---
+module: PyDb
+class: Layout
+verdict: FINDINGS
+pyi: pyrx/PyDb.pyi:19498
+binding: PyRxCore/PyDbLayout.cpp:506
+---
+## Findings
+- [BLOCKER] SIG_PYI_VS_DEF — pyrx/PyDb.pyi:19554 (binding side) vs PyRxCore/PyDbLayout.cpp:626-635 (C++/SDK side)
+  Evidence: `.pyi` says `def getExtents(self, /) -> tuple[PyGe.Point2d, PyGe.Point2d]` at pyrx/PyDb.pyi:19554, and `.def("getExtents", &PyDbLayout::getExtents, DS.ARGS())` at PyRxCore/PyDbLayout.cpp:522 carries no return annotation, but the wrapper at PyRxCore/PyDbLayout.cpp:626-635 fills `AcGePoint3d extMin` / `AcGePoint3d extMax` and returns `make_tuple(extMin, extMax)`, matching the SDK `getExtents (AcGePoint3d& extMin, AcGePoint3d& extMax) const` at M:\Dev\ArxSdk\ARX2027\inc\dblayout.h:129 (also M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\AcDb\AcDbLayout.h:44). `PyGe.Point2d` is the `getLimits` element type (PyRxCore/PyDbLayout.cpp:617-624), not `getExtents`.
+  Proposed fix: Change pyrx/PyDb.pyi:19554 to `-> tuple[PyGe.Point3d, PyGe.Point3d]`.
+- [BLOCKER] DEFAULT — pyrx/PyDb.pyi:19560 (binding side) vs PyRxCore/PyDbLayout.cpp:639-647 (C++/SDK side)
+  Evidence: `.pyi` says a single `def initialize(self, id: PyDb.ObjectId = "default", /) -> None` at pyrx/PyDb.pyi:19560, originating from `DS.ARGS({ "id: PyDb.ObjectId='default'" })` on the one-arg binding at PyRxCore/PyDbLayout.cpp:524, but there are two distinct bindings: `initialize1()` with no argument at PyRxCore/PyDbLayout.cpp:523, calling `impObj()->initialize()` at PyRxCore/PyDbLayout.cpp:639-642, and `initialize2(PyDbObjectId& paperVportId)` at PyRxCore/PyDbLayout.cpp:644-647, calling `impObj()->initialize(&paperVportId.m_id)`. The SDK default is `initialize(AcDbObjectId* paperVportId = NULL)` at M:\Dev\ArxSdk\ARX2027\inc\dblayout.h:135, i.e. a null pointer, not the string `"default"`, which is not a valid `PyDb.ObjectId` default.
+  Proposed fix: Replace pyrx/PyDb.pyi:19560 with two `@overload` signatures, `def initialize(self, /) -> None` and `def initialize(self, id: PyDb.ObjectId, /) -> None`, and change the DS.ARGS doc at PyRxCore/PyDbLayout.cpp:524 to `"id: PyDb.ObjectId"` with no default.
+- [INFO] TEST_GAP — PyRxCore/PyDbLayout.cpp:506 (binding side) vs AI/Data/classes_without_tests.json:1438-1441 (C++/SDK side)
+  Evidence: `PyDb.Layout` is listed in `classes_without_tests.json` at AI/Data/classes_without_tests.json:1438-1441 and has no entry in `tested_classes.json`; context only, not a defect by itself. Apart from the two findings above, the chain at PyRxCore/PyDbLayout.cpp:506-531 matches the `.pyi` slice at pyrx/PyDb.pyi:19498-19565 (four `init` overloads at PyRxCore/PyDbLayout.cpp:507-510 vs pyrx/PyDb.pyi:19499-19533; getters/setters, `addToLayoutDict`, `getViewportArray`, `getLimits`, `annoAllVisible`, and static `className`/`desc`/`cloneFrom`/`cast` at PyRxCore/PyDbLayout.cpp:511-530 vs pyrx/PyDb.pyi:19535-19565), the declarations at PyRxCore/PyDbLayout.h:82-116, and the wrapper bodies at PyRxCore/PyDbLayout.cpp:534-677, which forward to the matching SDK methods at M:\Dev\ArxSdk\ARX2027\inc\dblayout.h:42-135 in SDK argument order. `__reduce__` at pyrx/PyDb.pyi:19534 is generated stub boilerplate, not shadowed by this chain.
+  Proposed fix: Add a CAD test exercising the four constructors, `getExtents`, both `initialize` overloads, `getLimits`, `getViewportArray`, `addToLayoutDict`, and the getter/setter pairs on a `PyDb.Layout` instance.
