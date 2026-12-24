@@ -1,0 +1,32 @@
+---
+module: PyDb
+class: GripOverrule
+verdict: FINDINGS
+pyi: pyrx/PyDb.pyi:17143
+binding: PyRxCore/PyDbOverrule.cpp:577
+---
+## Findings
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyDbOverrule.cpp:817 vs M:\Dev\ArxSdk\ARX2028\inc\dbentityoverrule.h:277
+  Evidence: `PyDbGripOverrule::className()` returns `"AcDbOsnapOverrule"` at PyRxCore/PyDbOverrule.cpp:817-820, bound as `className` at PyRxCore/PyDbOverrule.cpp:585. The SDK class is `AcDbGripOverrule` at M:\Dev\ArxSdk\ARX2028\inc\dbentityoverrule.h:277, `desc()` correctly delegates to `AcDbGripOverrule::desc()` at PyRxCore/PyDbOverrule.cpp:822-824, and the sibling `PyDbOsnapOverrule::className()` at PyRxCore/PyDbOverrule.cpp:554-557 is the source of the copied string.
+  Proposed fix: Return `"AcDbGripOverrule"` from `PyDbGripOverrule::className()` at PyRxCore/PyDbOverrule.cpp:819.
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyDbOverrule.cpp:710 vs PyRxCore/PyDbOverrule.cpp:614
+  Evidence: `PyDbGripOverrule::gripStatus` guards dispatch with `if (reg_gripStatus) return;` at PyRxCore/PyDbOverrule.cpp:710, so while the flag is initially `true` (PyRxCore/PyDbOverrule.h:189) the Python override is never called and `reg_gripStatus` is never cleared, since only `gripStatusWr` clears it at PyRxCore/PyDbOverrule.cpp:808. Every sibling dispatcher uses the negated guard, e.g. `if (!reg_getGripPoints)` at PyRxCore/PyDbOverrule.cpp:614 and `if (!reg_getStretchPoints)` at PyRxCore/PyDbOverrule.cpp:666, matching the SDK `void gripStatus(AcDbEntity*, const AcDb::GripStat)` at M:\Dev\ArxSdk\ARX2028\inc\dbentityoverrule.h:432.
+  Proposed fix: Change PyRxCore/PyDbOverrule.cpp:710 to `if (!reg_gripStatus) return;`.
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyDbOverrule.cpp:802 vs PyRxCore/PyDbOverrule.cpp:734
+  Evidence: `PyDbGripOverrule::gripStatusWr` calls the override and then unconditionally sets `reg_gripStatus = false` at PyRxCore/PyDbOverrule.cpp:802-808, unlike the sibling `Wr` bodies (e.g. `getGripPointsWr` at PyRxCore/PyDbOverrule.cpp:734-741) which clear the flag only when there is no override (or on exception). Even with the dispatcher guard fixed, the first successful `gripStatus` dispatch would disable all subsequent dispatches.
+  Proposed fix: In `gripStatusWr`, clear `reg_gripStatus` only in the no-override branch and on exception, mirroring the other `*Wr` bodies.
+- [BLOCKER] SIG_PYI_VS_DEF — PyRxCore/PyDbOverrule.cpp:580 vs PyRxCore/PyDbOverrule.h:171
+  Evidence: The `.pyi` declares `getGripPoints(...) -> tuple[list[PyGe.Point3d], list[int], list[int]]` at pyrx/PyDb.pyi:17158-17165, but the binding at PyRxCore/PyDbOverrule.cpp:580 binds `getGripPointsWr`, declared `Acad::ErrorStatus getGripPointsWr(const PyDbEntity&, boost::python::list&, boost::python::list&, boost::python::list&)` at PyRxCore/PyDbOverrule.h:171 and defined at PyRxCore/PyDbOverrule.cpp:734-739. The three lists are in-out parameters mutated in place and the override must return `Acad::ErrorStatus` (as in PySamples/PyDb/testPyOverrulableEntity.py:62-71); the non-Wr dispatcher only copies the lists back when the returned status is `eOk` at PyRxCore/PyDbOverrule.cpp:621-630. Returning a tuple as the pyi promises fails the `ErrorStatus` conversion in `get_override`.
+  Proposed fix: Change the pyi return type to `ErrorStatus` (keeping the three list parameters), or, if a tuple return is intended, change `getGripPointsWr` to return a tuple of the mutated lists. Do not leave the pyi and the `Wr` signature in disagreement.
+- [BLOCKER] SIG_PYI_VS_DEF — PyRxCore/PyDbOverrule.cpp:582 vs PyRxCore/PyDbOverrule.h:173
+  Evidence: The `.pyi` declares `getStretchPoints(self, entity, gripPoints) -> list[PyGe.Point3d]` at pyrx/PyDb.pyi:17166-17168, but the binding at PyRxCore/PyDbOverrule.cpp:582 binds `getStretchPointsWr`, declared `Acad::ErrorStatus getStretchPointsWr(const PyDbEntity&, boost::python::list&)` at PyRxCore/PyDbOverrule.h:173 and defined at PyRxCore/PyDbOverrule.cpp:768-773. The list is an in-out parameter mutated in place and the override must return `Acad::ErrorStatus`, matching the SDK `getStretchPoints(const AcDbEntity*, AcGePoint3dArray&)` at M:\Dev\ArxSdk\ARX2028\inc\dbentityoverrule.h:396-397; the dispatcher copies the list back only on `eOk` at PyRxCore/PyDbOverrule.cpp:671-676.
+  Proposed fix: Change the pyi return type to `ErrorStatus`, or change `getStretchPointsWr` to return the mutated list. Do not leave the pyi and the `Wr` signature in disagreement.
+- [WARNING] SIG_DEF_VS_CPP — PyRxCore/PyDbOverrule.cpp:582 vs PyRxCore/PyDbOverrule.h:173
+  Evidence: The `DS.ARGS` for `getStretchPoints` names the second parameter `gripPoints` at PyRxCore/PyDbOverrule.cpp:582 (repeated at pyrx/PyDb.pyi:17166-17168), copied from `getGripPoints` at PyRxCore/PyDbOverrule.cpp:580. The wrapper parameter is `stretchPoints` at PyRxCore/PyDbOverrule.h:173, and the SDK parameter is `stretchPoints` at M:\Dev\ArxSdk\ARX2028\inc\dbentityoverrule.h:396-397. Parameters are positional-only, so runtime behaviour is unaffected, but the documented name describes the wrong grip concept.
+  Proposed fix: Rename the `DS.ARGS` parameter at PyRxCore/PyDbOverrule.cpp:582 to `stretchPoints` and regenerate pyrx/PyDb.pyi:17166-17168 accordingly.
+- [WARNING] WRAPPER_BODY — PyRxCore/PyDbOverrule.h:181 vs PyRxCore/PyDbOverrule.h:156
+  Evidence: `PyDbGripOverrule` declares `AcDbOsnapOverrule* impObj(...)` at PyRxCore/PyDbOverrule.h:181, copied from `PyDbOsnapOverrule` at PyRxCore/PyDbOverrule.h:143, although the class inherits `AcDbGripOverrule` at PyRxCore/PyDbOverrule.h:156 (SDK class at M:\Dev\ArxSdk\ARX2028\inc\dbentityoverrule.h:277). No definition of `PyDbGripOverrule::impObj` exists in PyRxCore/PyDbOverrule.cpp, unlike the siblings defined at PyRxCore/PyDbOverrule.cpp:305 and PyRxCore/PyDbOverrule.cpp:564. The declaration is currently unused and unbound, so it is latent rather than a runtime defect.
+  Proposed fix: Change the return type at PyRxCore/PyDbOverrule.h:181 to `AcDbGripOverrule*` and add the corresponding definition, or remove the unused declaration.
+- [INFO] TEST_GAP — PyRxCore/PyDbOverrule.cpp:577 vs AI/Data/classes_without_tests.json:1366
+  Evidence: `PyDb` / `GripOverrule` is listed in AI/Data/classes_without_tests.json:1366-1369 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself.
+  Proposed fix: Add a CAD test exercising `GripOverrule()` construction, Python overrides of `isApplicable`/`getGripPoints`/`moveGripPointsAt`/`getStretchPoints`/`moveStretchPointsAt`/`gripStatus`, and `className`/`desc`.
