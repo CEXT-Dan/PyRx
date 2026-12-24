@@ -1,0 +1,11 @@
+---
+module: PyDb
+class: DatabaseSummaryInfoIterator
+verdict: FINDINGS
+pyi: pyrx/PyDb.pyi:9998
+binding: PyRxCore/PyDbHostApplicationServices.cpp:676
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyDbHostApplicationServices.cpp:676 (binding side) vs AI/Data/classes_without_tests.json:1210-1213 (C++/SDK side)
+  Evidence: `PyDb.DatabaseSummaryInfoIterator` is listed in `classes_without_tests.json` at AI/Data/classes_without_tests.json:1210-1213 and has no entry in `tested_classes.json`; context only, not a defect by itself. The binding itself matches across layers: `no_init` at PyRxCore/PyDbHostApplicationServices.cpp:676 matches the non-instantiable `__init__` docstring at pyrx/PyDb.pyi:9999-10003; `__iter__` at PyRxCore/PyDbHostApplicationServices.cpp:677 binds `SummaryInfo_Iterator::iter()` returning `*this` at PyRxCore/PyDbHostApplicationServices.cpp:665 with `return_internal_reference<>()`, matching `__iter__() -> DatabaseSummaryInfoIterator` at pyrx/PyDb.pyi:10004; `__next__` at PyRxCore/PyDbHostApplicationServices.cpp:678 binds `SummaryInfo_Iterator::next()` at PyRxCore/PyDbHostApplicationServices.cpp:655-663, which bound-checks `current >= _info.numCustomInfo()`, raises `StopIteration` via `PyErr_SetString`/`throw_error_already_set()`, and returns `_info.getCustomSummaryInfo2(current++)`, matching `__next__() -> tuple[str, str]` at pyrx/PyDb.pyi:10005 (`getCustomSummaryInfo2` at PyRxCore/PyDbHostApplicationServices.cpp:949-966 returns `make_tuple(key, value)` via `wstr_to_utf8`, declared at PyRxCore/PyDbHostApplicationServices.h:206; `numCustomInfo` at PyRxCore/PyDbHostApplicationServices.cpp:914-916 forwards to the SDK `int numCustomInfo() const` at M:\Dev\ArxSdk\ARX2027\inc\summinfo.h:56, and `getCustomSummaryInfo2` forwards to the SDK `getCustomSummaryInfo(int, AcString&, AcString&)` at M:\Dev\ArxSdk\ARX2027\inc\summinfo.h:63-64, in key-then-value order); `__reduce__` at pyrx/PyDb.pyi:10006 is generated stub boilerplate, not shadowed by this class's own chain (header is null in the index; `SummaryInfo_Iterator` is defined locally at PyRxCore/PyDbHostApplicationServices.cpp:649-670).
+  Proposed fix: Add a CAD test iterating a `PyDb.DatabaseSummaryInfo` (via `__iter__` at PyRxCore/PyDbHostApplicationServices.cpp:737) and consuming `DatabaseSummaryInfoIterator` with `__iter__`/`__next__` until `StopIteration`.

@@ -1,0 +1,17 @@
+---
+module: PyDb
+class: AttributeDefinition
+verdict: FINDINGS
+pyi: pyrx/PyDb.pyi:3558
+binding: PyRxCore/PyDbMText.cpp:1092
+---
+## Findings
+- [WARNING] DEFAULT — PyRxCore/PyDbMText.cpp:1094 (binding side) vs M:\Dev\ArxSdk\ARX2027\inc\dbents.h:226-231 (C++/SDK side)
+  Evidence: The binding exposes only the 5-argument `init<const AcGePoint3d&, const std::string&, const std::string&, const std::string&, const PyDbObjectId&>()` at PyRxCore/PyDbMText.cpp:1094, the `.pyi` declares only `__init__(self, position, text, tag, prompt, styleid)` at pyrx/PyDb.pyi:3562-3564, and the `ctords` doc string repeats the 5-argument form at PyRxCore/PyDbMText.cpp:1086; the wrapper forwards `style.m_id` at PyRxCore/PyDbMText.cpp:1132-1134. The SDK constructor defaults the trailing style parameter: `AcDbAttributeDefinition(const AcGePoint3d&, const ACHAR*, const ACHAR*, const ACHAR*, AcDbObjectId style = AcDbObjectId::kNull)` at M:\Dev\ArxSdk\ARX2027\inc\dbents.h:226-231 (same default at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\AcDb\AcDbAttributeDefinition.h:16), so the 4-argument form is unavailable in Python. The `.pyi` matches the binding, so this is a missing convenience overload, not a misleading stub.
+  Proposed fix: Add a 4-argument `PyDbAttributeDefinition(position, text, tag, prompt)` overload constructing with `AcDbObjectId::kNull`, bind it with a matching `init<...>`, and regenerate `pyrx/PyDb.pyi:3558`.
+- [WARNING] DEFAULT — PyRxCore/PyDbMText.cpp:1112 (binding side) vs M:\Dev\ArxSdk\ARX2027\inc\dbents.h:267-268 (C++/SDK side)
+  Evidence: The binding binds only `adjustAlignment` with a `database : PyDb.Database` argument at PyRxCore/PyDbMText.cpp:1112, the `.pyi` declares `adjustAlignment(self, database: PyDb.Database, /)` at pyrx/PyDb.pyi:3574, and the wrapper requires `const PyDbDatabase& pDb` at PyRxCore/PyDbMText.cpp:1227-1230. The SDK signature defaults the database: `Acad::ErrorStatus adjustAlignment(const AcDbDatabase* pDb = nullptr) override` at M:\Dev\ArxSdk\ARX2027\inc\dbents.h:267-268 (same default at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\AcDb\AcDbAttributeDefinition.h:19), so the no-argument form (use the entity's database) is unavailable in Python. The `.pyi` matches the binding, so this is a missing convenience overload, not a misleading stub.
+  Proposed fix: Add a zero-argument `adjustAlignment()` wrapper overload forwarding `nullptr` to `impObj()->adjustAlignment(nullptr)`, bind it in the chain, and regenerate `pyrx/PyDb.pyi:3558`.
+- [WARNING] DEFAULT — PyRxCore/PyDbMText.cpp:1116 (binding side) vs M:\Dev\ArxSdk\ARX2027\inc\dbents.h:279 (C++/SDK side)
+  Evidence: The binding binds only `convertIntoMTextAttributeDefinition` with a `flag : bool` argument at PyRxCore/PyDbMText.cpp:1116, the `.pyi` declares `convertIntoMTextAttributeDefinition(self, flag: bool, /)` at pyrx/PyDb.pyi:3597, and the wrapper requires `Adesk::Boolean val` at PyRxCore/PyDbMText.cpp:1273-1276. The SDK signature defaults the flag: `Acad::ErrorStatus convertIntoMTextAttributeDefinition(Adesk::Boolean val = Adesk::kTrue)` at M:\Dev\ArxSdk\ARX2027\inc\dbents.h:279 (same default at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\AcDb\AcDbAttributeDefinition.h:39), so the no-argument form is unavailable in Python. The `.pyi` matches the binding, so this is a missing convenience overload, not a misleading stub.
+  Proposed fix: Add a zero-argument `convertIntoMTextAttributeDefinition()` wrapper overload forwarding `Adesk::kTrue`, bind it in the chain, and regenerate `pyrx/PyDb.pyi:3558`.
