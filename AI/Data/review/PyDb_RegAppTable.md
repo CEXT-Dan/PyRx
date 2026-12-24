@@ -1,0 +1,11 @@
+---
+module: PyDb
+class: RegAppTable
+verdict: FINDINGS
+pyi: pyrx/PyDb.pyi:25447
+binding: PyRxCore/PyDbSymbolTable.cpp:498
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyDbSymbolTable.cpp:498 (binding side) vs AI/Data/classes_without_tests.json:1630-1633 (C++/SDK side)
+  Evidence: `PyDb.RegAppTable` is listed in AI/Data/classes_without_tests.json:1630-1633 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself. The binding chain, wrapper bodies, and SDK declarations otherwise agree: the three `init` overloads (PyRxCore/PyDbSymbolTable.cpp:499-501) match the constructors at PyRxCore/PyDbSymbolTable.cpp:515-528 and the header declarations at PyRxCore/PyDbSymbolTable.h:147-150, with the `openAcDbObject` defaults (`kForRead`, `False`) at PyRxCore/PyDbObjectId.h:55 matching the single `__init__` at pyrx/PyDb.pyi:25448-25454 and the `DS.ARGS` defaults at PyRxCore/PyDbSymbolTable.cpp:501; `add` at PyRxCore/PyDbSymbolTable.cpp:502 matches `PyDbRegAppTable::add` at PyRxCore/PyDbSymbolTable.h:152 and the body at PyRxCore/PyDbSymbolTable.cpp:530-537, which forwards `id.m_id` and `entry.impObj()` to `AcDbRegAppTable::add(AcDbObjectId&, AcDbRegAppTableRecord*)` at M:\Dev\ArxSdk\ARX2027\inc\dbsymtb.h:1389-1392, using the correct `impObj()` receiver (`AcDbRegAppTable*`, PyRxCore/PyDbSymbolTable.cpp:559-565), the `isWriteEnabled()` guard, and the `val: PyDb.RegAppTableRecord` name in both the `DS.ARGS` at PyRxCore/PyDbSymbolTable.cpp:502 and pyrx/PyDb.pyi:25456; `desc`/`cast`/`cloneFrom`/`className` at PyRxCore/PyDbSymbolTable.cpp:503-506 match the `@staticmethod` signatures at pyrx/PyDb.pyi:25463-25470, and their bodies at PyRxCore/PyDbSymbolTable.cpp:539-557 use the correct `AcDbRegAppTable` type (`AcDbRegAppTable::desc()`, `PyDbObjectCloneFrom<PyDbRegAppTable, AcDbRegAppTable>`, `PyDbObjectCast<PyDbRegAppTable>`, `"AcDbRegAppTable"`); the inherited `__reduce__` at pyrx/PyDb.pyi:25455 is not shadowed in this chain, and `getAt`/`newIterator` are inherited from `SymbolTable` (only the typed `add` is overridden here).
+  Proposed fix: Add a dedicated CAD test for `RegAppTable` covering construction by id/mode/erased, `add` (including the not-open-for-write error), and the static `desc`/`cast`/`cloneFrom`/`className` helpers.

@@ -1,0 +1,11 @@
+---
+module: PyDb
+class: PointCloudColorRamp
+verdict: FINDINGS
+pyi: pyrx/PyDb.pyi:23078
+binding: PyRxCore/PyDbPointCloudEx.cpp:209
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyDbPointCloudEx.cpp:209 (binding side) vs AI/Data/classes_without_tests.json:1562-1565 (test inventory side)
+  Evidence: `PointCloudColorRamp` is listed in `AI/Data/classes_without_tests.json:1562-1565` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. The binding itself matches across layers: `init<>` at PyRxCore/PyDbPointCloudEx.cpp:210 matches the no-argument `__init__` at pyrx/PyDb.pyi:23079-23083 and the default constructor at PyRxCore/PyDbPointCloudEx.cpp:224-227 (SDK default constructor at M:\Dev\ArxSdk\ARX2027\inc\AcDbPointCloudColorMap.h:52, M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\AcDb\AcDbPointCloudColorMap.h:27); `__reduce__` at pyrx/PyDb.pyi:23084 is generated stub boilerplate, not a separate `.def`. All nine `.def`s at PyRxCore/PyDbPointCloudEx.cpp:211-220 (`numColors`, `setNumColors`, `color`, `setColor`, `visibility`, `setVisibility`, `setFrom`, `name`, `setName`, static `className`) match pyrx/PyDb.pyi:23086-23095 and the declarations at PyRxCore/PyDbPointCloudEx.h:85-93,96, with `DS.ARGS` names (`val`, `clr`, `visibility`) matching the `.pyi`. The wrapper bodies at PyRxCore/PyDbPointCloudEx.cpp:229-277 forward in order to the namesake SDK members at M:\Dev\ArxSdk\ARX2027\inc\AcDbPointCloudColorMap.h:64-126 (identically at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc\AcDb\AcDbPointCloudColorMap.h:30-38), including `setFrom(source.impObj())` to `setFrom(const AcDbPointCloudColorRamp*)` at PyRxCore/PyDbPointCloudEx.cpp:259-262 vs M:\Dev\ArxSdk\ARX2027\inc\AcDbPointCloudColorMap.h:111, `PyThrowBadEs` on the `ErrorStatus` returns of `setNumColors`/`setName`, `wstr_to_utf8`/`utf8_to_wstr` conversions for `name`/`setName`, and static `className` returning `"AcDbPointCloudColorRamp"` at PyRxCore/PyDbPointCloudEx.cpp:274-277. There are no overloads, defaults, or properties in this class's own chain, and no swapped arguments, wrong receivers, or wrong constants were found.
+  Proposed fix: Add a CAD test exercising `PointCloudColorRamp()`, `numColors`/`setNumColors`, `color`/`setColor`, `visibility`/`setVisibility`, `setFrom`, `name`/`setName`, and static `className()`.

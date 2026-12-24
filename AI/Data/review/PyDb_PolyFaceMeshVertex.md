@@ -1,0 +1,11 @@
+---
+module: PyDb
+class: PolyFaceMeshVertex
+verdict: FINDINGS
+pyi: pyrx/PyDb.pyi:23406
+binding: PyRxCore/PyDbEnts.cpp:1095
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyDbEnts.cpp:1095 (binding side) vs AI/Data/classes_without_tests.json:1582-1585 (test inventory side)
+  Evidence: `PyDb.PolyFaceMeshVertex` is listed in `classes_without_tests.json` at AI/Data/classes_without_tests.json:1582-1585; context only, not a defect by itself. The binding itself matches across layers: the five `init<>` overloads at PyRxCore/PyDbEnts.cpp:1096-1100 match the five concrete `__init__` overloads at pyrx/PyDb.pyi:23407-23436 and the constructors at PyRxCore/PyDbEnts.h:253-258, with the `pos` overload delegating to `AcDbPolyFaceMeshVertex(pos)` at PyRxCore/PyDbEnts.cpp:1115-1118 (SDK `AcDbPolyFaceMeshVertex(const AcGePoint3d&)` at M:\Dev\ArxSdk\ARX2028\inc\dbents.h:569); `position` at PyRxCore/PyDbEnts.cpp:1101 matches `position(self, /) -> PyGe.Point3d` at pyrx/PyDb.pyi:23460, `AcGePoint3d position() const` at PyRxCore/PyDbEnts.h:260, SDK `AcGePoint3d position() const` at M:\Dev\ArxSdk\ARX2028\inc\dbents.h:573, and the wrapper returning `impObj()->position()` at PyRxCore/PyDbEnts.cpp:1140-1143; `setPosition` at PyRxCore/PyDbEnts.cpp:1102 with `DS.ARGS({ "point: PyGe.Point3d" }, 7778)` matches `setPosition(self, point: PyGe.Point3d, /) -> None` at pyrx/PyDb.pyi:23465, `void setPosition(const AcGePoint3d&) const` at PyRxCore/PyDbEnts.h:261, SDK `Acad::ErrorStatus setPosition(const AcGePoint3d&)` at M:\Dev\ArxSdk\ARX2028\inc\dbents.h:574, and the wrapper checking the status via `PyThrowBadEs(impObj()->setPosition(val))` at PyRxCore/PyDbEnts.cpp:1145-1148; static `className`/`desc`/`cloneFrom`/`cast` at PyRxCore/PyDbEnts.cpp:1103-1106 match pyrx/PyDb.pyi:23444-23452 and PyRxCore/PyDbEnts.h:263-266, with `className` returning `"AcDbPolyFaceMeshVertex"` at PyRxCore/PyDbEnts.cpp:1150-1153, `desc` returning `PyRxClass(AcDbPolyFaceMeshVertex::desc(), false)` at PyRxCore/PyDbEnts.cpp:1155-1158, and `cloneFrom`/`cast` templated on `AcDbPolyFaceMeshVertex` at PyRxCore/PyDbEnts.cpp:1160-1168.
+  Proposed fix: Add a CAD test exercising the constructors, `position()`, and `setPosition(PyGe.Point3d)`.
