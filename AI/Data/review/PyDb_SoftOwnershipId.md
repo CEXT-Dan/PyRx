@@ -1,0 +1,14 @@
+---
+module: PyDb
+class: SoftOwnershipId
+verdict: FINDINGS
+pyi: pyrx/PyDb.pyi:26670
+binding: PyRxCore/PyDbObjectId.cpp:455
+---
+## Findings
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyDbObjectId.cpp:466-481 (binding/wrapper side) vs PyRxCore/PyDbObjectId.h:46,119-127 and M:\Dev\ArxSdk\ARX2027\inc\dbid.h:192-201,257-258 (C++/SDK side)
+  Evidence: `.pyi` says `__init__(self, id: PyDb.ObjectId = PyDb.ObjectId.kNull)` at pyrx/PyDb.pyi:26671 and the binding exposes `init<const PyDbObjectId&>` at PyRxCore/PyDbObjectId.cpp:457, but `PyDbSoftOwnershipId::PyDbSoftOwnershipId(const PyDbObjectId& id) : m_id(id.m_id)` at PyRxCore/PyDbObjectId.cpp:466-469 initializes only the derived shadowing member `AcDbSoftOwnershipId m_id` (PyRxCore/PyDbObjectId.h:127); the base `PyDbObjectId::m_id` (`AcDbObjectId`, PyRxCore/PyDbObjectId.h:46) is default-constructed, i.e. null (`AcDbObjectId::AcDbObjectId()` sets `mId = nullptr` at M:\Dev\ArxSdk\ARX2027\inc\dbid.h:257-258). All inherited `ObjectId` methods operate on the base member (e.g. `isNull` at PyRxCore/PyDbObjectId.cpp:193-196, `handle` at PyRxCore/PyDbObjectId.cpp:239-242, `repr`/`hash` at PyRxCore/PyDbObjectId.cpp:249-252,279-282), and `implicitly_convertible<PyDbSoftOwnershipId, PyDbObjectId>()` at PyRxCore/PyDbObjectId.cpp:459 exposes that base subobject, so `SoftOwnershipId(nonNullId)` behaves as null through every inherited accessor/conversion. Both `operator=` overloads at PyRxCore/PyDbObjectId.cpp:471-481 have the same defect. The SDK has single storage: `AcDbSoftOwnershipId` derives from `AcDbObjectId` with no extra member and declares `AcDbSoftOwnershipId(const AcDbObjectId&)` / `operator =(const AcDbObjectId&)` at M:\Dev\ArxSdk\ARX2027\inc\dbid.h:192-201.
+  Proposed fix: Initialize the base subobject in the constructor (`PyDbSoftOwnershipId(const PyDbObjectId& id) : PyDbObjectId(id), m_id(id.m_id)`) and assign the base `m_id` in both `operator=` overloads, or preferably remove the shadowing derived `m_id` and use the base storage only, mirroring the SDK.
+- [INFO] TEST_GAP — PyRxCore/PyDbObjectId.cpp:455 (binding side) vs AI/Data/classes_without_tests.json:1682-1685 (test inventory side)
+  Evidence: `SoftOwnershipId` is listed in `AI/Data/classes_without_tests.json:1682-1685` and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. The `class_<PyDbSoftOwnershipId>` chain at PyRxCore/PyDbObjectId.cpp:455-458 otherwise matches `pyrx/PyDb.pyi:26670-26672` (two `init` overloads covering the single defaulted `__init__`, plus the stub-generated `__reduce__` also present on the un-pickled base `ObjectId`) and the declarations at PyRxCore/PyDbObjectId.h:119-127.
+  Proposed fix: Add a CAD test constructing `SoftOwnershipId` from a non-null `ObjectId` and asserting inherited accessors (`isNull`, `handle`, `repr`/`hash`) reflect the passed id, which would catch the BLOCKER above.

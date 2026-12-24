@@ -1,0 +1,11 @@
+---
+module: PyDb
+class: RegAppTableRecord
+verdict: FINDINGS
+pyi: pyrx/PyDb.pyi:25480
+binding: PyRxCore/PyDbSymbolTableRecord.cpp:4157
+---
+## Findings
+- [INFO] TEST_GAP — PyRxCore/PyDbSymbolTableRecord.cpp:4157 (binding side) vs AI/Data/classes_without_tests.json:1634-1637 (C++/SDK side)
+  Evidence: `PyDb.RegAppTableRecord` is listed in AI/Data/classes_without_tests.json:1634-1637 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself. The binding chain, wrapper bodies, and SDK declarations otherwise agree: the four `init` overloads (PyRxCore/PyDbSymbolTableRecord.cpp:4158-4161) match the constructors at PyRxCore/PyDbSymbolTableRecord.cpp:4169-4192 and the header declarations at PyRxCore/PyDbSymbolTableRecord.h:748-752, with the `ctords` doc at PyRxCore/PyDbSymbolTableRecord.cpp:4150-4154 matching the four concrete `__init__` overloads at pyrx/PyDb.pyi:25482-25508 (the `*args` overload at pyrx/PyDb.pyi:25510 is the generated fallback); the default constructor forwards `new AcDbRegAppTableRecord()` (PyRxCore/PyDbSymbolTableRecord.cpp:4170) to the SDK default constructor at M:\Dev\ArxSdk\ARX2026\inc\dbsymtb.h:884, and the id/mode/erased constructors forward in order via `openAcDbObject<AcDbRegAppTableRecord>`; `className`/`desc`/`cloneFrom`/`cast` at PyRxCore/PyDbSymbolTableRecord.cpp:4162-4165 match the `@staticmethod` signatures at pyrx/PyDb.pyi:25518-25524 and the header at PyRxCore/PyDbSymbolTableRecord.h:755-758, and their bodies at PyRxCore/PyDbSymbolTableRecord.cpp:4194-4212 use the correct `AcDbRegAppTableRecord` type (`"AcDbRegAppTableRecord"`, `AcDbRegAppTableRecord::desc()`, `PyDbObjectCloneFrom<PyDbRegAppTableRecord, AcDbRegAppTableRecord>`, `PyDbObjectCast<PyDbRegAppTableRecord>`) and the `otherObject: PyRx.RxObject` name in both the `DS.SARGS` at PyRxCore/PyDbSymbolTableRecord.cpp:4164-4165 and pyrx/PyDb.pyi:25518,25522; the inherited `__reduce__` at pyrx/PyDb.pyi:25516 is not shadowed in this chain (cf. `SymbolTableRecord.__reduce__` at pyrx/PyDb.pyi:29489).
+  Proposed fix: Add a dedicated CAD test for `RegAppTableRecord` covering construction by id/mode/erased and the static `desc`/`cast`/`cloneFrom`/`className` helpers.
