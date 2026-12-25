@@ -1,0 +1,17 @@
+---
+module: PyDb
+class: ViewTable
+verdict: FINDINGS
+pyi: pyrx/PyDb.pyi:33881
+binding: PyRxCore/PyDbSymbolTable.cpp:884
+---
+## Findings
+- [BLOCKER] SIG_DEF_VS_CPP — PyRxCore/PyDbSymbolTable.cpp:889 (binding side) vs PyRxCore/PyDbSymbolTable.h:266 (C++/SDK side)
+  Evidence: `.def("add", &PyDbViewTable::add, DS.ARGS({ "val: PyDb.AbstractViewTableRecord" }, 10255))` at PyRxCore/PyDbSymbolTable.cpp:889 and the `.pyi` at pyrx/PyDb.pyi:33890 advertise `add(val: PyDb.AbstractViewTableRecord) -> ObjectId`, but the wrapper is declared as `PyDbObjectId add(const PyDbViewTableRecord& entry)` at PyRxCore/PyDbSymbolTable.h:266 and defined at PyRxCore/PyDbSymbolTable.cpp:922-927. The SDK agrees with the C++ signature: `AcDbViewTable::add(AcDbViewTableRecord* pRecord)` and `add(AcDbObjectId&, AcDbViewTableRecord* pRecord)` at M:\Dev\ArxSdk\ARX2027\inc\dbsymtb.h:1256-1264. Runtime conversion therefore requires a `PyDb.ViewTableRecord` (PyRxCore/PyDbSymbolTableRecord.h:392), so an `AbstractViewTableRecord`-only argument (e.g. a `ViewportTableRecord`) is rejected despite the stub/doc. The body itself is otherwise correct: it checks `isWriteEnabled()` and delegates to `PyDbAbstractViewTable::add(entry)` at PyRxCore/PyDbSymbolTable.cpp:926, which forwards to `PyDbSymbolTable::add` at PyRxCore/PyDbSymbolTable.cpp:122-129.
+  Proposed fix: Narrow the advertised type to the concrete record — change `DS.ARGS` at PyRxCore/PyDbSymbolTable.cpp:889 to `val: PyDb.ViewTableRecord` and regenerate/adjust `pyrx/PyDb.pyi:33890` to `def add(self, val: PyDb.ViewTableRecord, /) -> ObjectId:`.
+- [WARNING] OVERLOAD — PyRxCore/PyDbSymbolTable.cpp:885 (binding side) vs pyrx/PyDb.pyi:33882-33888 (C++/SDK side)
+  Evidence: The binding chain binds four inits at PyRxCore/PyDbSymbolTable.cpp:885-888, including `init<>()`, whose constructor at PyRxCore/PyDbSymbolTable.cpp:897-900 creates a new `AcDbViewTable()` (SDK default constructor at M:\Dev\ArxSdk\ARX2027\inc\dbsymtb.h:1234). The `.pyi` slice at pyrx/PyDb.pyi:33882-33888 has only a single `__init__(self, id, mode=PyDb.OpenMode.kForRead, erased=False, /)`, which covers the other three inits (PyRxCore/PyDbSymbolTable.cpp:886-888) via defaults (`kForRead`/`False` at PyRxCore/PyDbObjectId.h:55 and the explicit `kForRead` at PyRxCore/PyDbSymbolTable.cpp:903) but not the no-argument form.
+  Proposed fix: Add an `@overload def __init__(self, /) -> None: ...` to `pyrx/PyDb.pyi` alongside the existing `id` signature.
+- [INFO] TEST_GAP — PyRxCore/PyDbSymbolTable.cpp:884 (binding side) vs AI/Data/classes_without_tests.json:1798-1801 (C++/SDK side)
+  Evidence: `PyDb.ViewTable` is listed in AI/Data/classes_without_tests.json:1798-1801 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself. Apart from the two findings above, the reviewed layers agree: `desc`/`cast`/`cloneFrom`/`className` at PyRxCore/PyDbSymbolTable.cpp:890-893 match the `@staticmethod` signatures at pyrx/PyDb.pyi:33897-33900 and their bodies at PyRxCore/PyDbSymbolTable.cpp:929-947 use the correct `AcDbViewTable` type (`AcDbViewTable::desc()`, `PyDbObjectCloneFrom<PyDbViewTable, AcDbViewTable>`, `PyDbObjectCast<PyDbViewTable>`, `"AcDbViewTable"`); inherited bindings such as `__reduce__` at pyrx/PyDb.pyi:33889 are not shadowed in this chain.
+  Proposed fix: Add a dedicated CAD test for `ViewTable` covering the no-argument and `id`/`mode`/`erased` constructions, `add` (including the not-open-for-write error), and the static `desc`/`cast`/`cloneFrom`/`className` helpers.
