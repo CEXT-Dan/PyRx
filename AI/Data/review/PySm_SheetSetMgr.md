@@ -1,0 +1,20 @@
+---
+module: PySm
+class: SheetSetMgr
+verdict: FINDINGS
+pyi: pyrx/PySm.pyi:353
+binding: PyRxCore/PySmSheetSetMgr.cpp:2461
+---
+## Findings
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PySmSheetSetMgrImpl.cpp:2078,2088,2096 (binding side) vs M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:12951-12960 (C++/SDK side)
+  Evidence: The SDK declares `CreateDatabase(BSTR, BSTR, VARIANT_BOOL bAlwaysCreate, IAcSmDatabase**)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:12951-12955 and `OpenDatabase(BSTR, VARIANT_BOOL bFailIfAlreadyOpen, IAcSmDatabase**)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:12957-12960. C++ does pass `TRUE` (1) for the 1-argument `CreateDatabase` at PyRxCore/PySmSheetSetMgrImpl.cpp:2078 and for `OpenDatabase` at PyRxCore/PySmSheetSetMgrImpl.cpp:2096, and passes the bare `bool bAlwaysCreate` (1/0) in the 3-argument `CreateDatabase` at PyRxCore/PySmSheetSetMgrImpl.cpp:2088, leaving the computed `BOOL flag` at PyRxCore/PySmSheetSetMgrImpl.cpp:2087 unused. `VARIANT_TRUE` is -1, not 1, and sibling bool setters in the same file convert with `val ? VARIANT_TRUE : VARIANT_FALSE` (e.g. PyRxCore/PySmSheetSetMgrImpl.cpp:807).
+  Proposed fix: Pass `VARIANT_TRUE` in PyRxCore/PySmSheetSetMgrImpl.cpp:2078 and :2096, and `bAlwaysCreate ? VARIANT_TRUE : VARIANT_FALSE` (instead of the bare `bool`/unused `BOOL flag`) in PyRxCore/PySmSheetSetMgrImpl.cpp:2088.
+- [WARNING] SIG_PYI_VS_DEF — PyRxCore/PySmSheetSetMgr.cpp:2468 (binding side) vs PyRxCore/PySmSheetSetMgr.h:780 (C++/SDK side)
+  Evidence: pyi says `close(self, smDb: PySm.Database, /)` at pyrx/PySm.pyi:358 and the hand-entered doc string repeats `"smDb: PySm.Database"` at PyRxCore/PySmSheetSetMgr.cpp:2468, but the C++ wrapper takes `const PySmDatabase& db` at PyRxCore/PySmSheetSetMgr.h:780 and the Python class bound from `PySmDatabase` is named `"SmDatabase"` at PyRxCore/PySmSheetSetMgr.cpp:2336 (`class SmDatabase` at pyrx/PySm.pyi:402); there is no `PySm.Database` class or alias, unlike the other methods in this class which correctly use `SmDatabase` (pyrx/PySm.pyi:361-374). The runtime `.def` type is correct, so this is doc/pyi-only drift.
+  Proposed fix: Change the DS.ARGS entry at PyRxCore/PySmSheetSetMgr.cpp:2468 to `"smDb: PySm.SmDatabase"` and regenerate pyrx/PySm.pyi:358 as `def close(self, smDb: PySm.SmDatabase, /) -> None: ...`.
+- [WARNING] MISSING_BINDING — PyRxCore/PySmSheetSetMgr.cpp:2461-2473 (binding side) vs M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:12971-12976 (C++/SDK side)
+  Evidence: The `class_<PySmSheetSetMgr>` chain at PyRxCore/PySmSheetSetMgr.cpp:2461-2473, the wrapper declaration at PyRxCore/PySmSheetSetMgr.h:769-784, and pyrx/PySm.pyi:353-374 have no `register`/`unregister`, and the Impl declarations are commented out at PyRxCore/PySmSheetSetMgrImpl.h:673-674. The SDK declares `Register(IAcSmEvents* eventHandler, long* cookie)` and `Unregister(long cookie)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:12971-12976; all other SDK methods (`CreateDatabase`, `OpenDatabase`, `FindOpenDatabase`, `CloseAll`, `Close`, `GetParentSheetSet`, `GetSheetFromLayout`, `GetDatabaseEnumerator`) are bound and verified to forward arguments in SDK order, including the db-then-sheet tuple order at PyRxCore/PySmSheetSetMgrImpl.cpp:2124-2126 and :2135-2136.
+  Proposed fix: Implement `Register`/`Unregister` in `PySmSheetSetMgrImpl` and `PySmSheetSetMgr` (handling the `IAcSmEvents` handler type), bind them in the chain at PyRxCore/PySmSheetSetMgr.cpp:2461-2473, and regenerate pyrx/PySm.pyi:353-374.
+- [INFO] TEST_GAP — PyRxCore/PySmSheetSetMgr.cpp:2461 (binding side) vs AI/Data/classes_without_tests.json:2378-2381 (C++/SDK side)
+  Evidence: `PySm.SheetSetMgr` is listed in `AI/Data/classes_without_tests.json` at AI/Data/classes_without_tests.json:2378-2381 and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself.
+  Proposed fix: Add a CAD test exercising `createDatabase`, `openDatabase`, `findOpenDatabase`, `close`, `closeAll`, `getParentSheetSet`, `getSheetFromLayout`, `getDatabases`, and static `className` at PyRxCore/PySmSheetSetMgr.cpp:2461-2473.

@@ -1,0 +1,14 @@
+---
+module: PySm
+class: SheetView
+verdict: FINDINGS
+pyi: pyrx/PySm.pyi:376
+binding: PyRxCore/PySmSheetSetMgr.cpp:1390
+---
+## Findings
+- [WARNING] SIG_DEF_VS_CPP — PyRxCore/PySmSheetSetMgr.cpp:1393 (binding side) vs PyRxCore/PySmSheetSetMgr.h:491 (C++/SDK side)
+  Evidence: `.def` DS.ARGS says `"val: PySm.AcDbViewReference"` at PyRxCore/PySmSheetSetMgr.cpp:1393, mirrored at pyrx/PySm.pyi:388 (`setNamedView(self, val: PySm.AcDbViewReference, /)`). C++ declares `void setNamedView(PySmAcDbViewReference& view) const` at PyRxCore/PySmSheetSetMgr.h:491 and forwards `*view.impObj()` at PyRxCore/PySmSheetSetMgr.cpp:1425-1428 to `PySmSheetViewImpl::SetNamedView` at PyRxCore/PySmSheetSetMgrImpl.cpp:1322-1325, calling SDK `IAcSmSheetView::SetNamedView(IAcSmAcDbViewReference*)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:3698-3699. However, `PySmAcDbViewReference` is registered in Python as `"DbViewReference"` at PyRxCore/PySmSheetSetMgr.cpp:674-675 (class `DbViewReference` at pyrx/PySm.pyi:116; `getNamedView` correctly returns `DbViewReference` at pyrx/PySm.pyi:384), and no `PySm.AcDbViewReference` class exists in the stub. Runtime Boost conversion is unaffected, so this is DS.ARGS/pyi-only drift.
+  Proposed fix: Change the DS.ARGS at PyRxCore/PySmSheetSetMgr.cpp:1393 to `"val: PySm.DbViewReference"` and fix/regenerate the pyi annotation at pyrx/PySm.pyi:388 accordingly.
+- [INFO] TEST_GAP — PyRxCore/PySmSheetSetMgr.cpp:1390 (binding side) vs AI/Data/classes_without_tests.json:2382-2385 (C++/SDK side)
+  Evidence: `PySm.SheetView` is listed in `classes_without_tests.json` at AI/Data/classes_without_tests.json:2382-2385 and has no entry in `AI/Data/tested_classes.json`; context only, not a defect by itself. Apart from the `setNamedView` drift above, the binding matches across layers: the chain at PyRxCore/PySmSheetSetMgr.cpp:1390-1402 matches pyrx/PySm.pyi:376-390 and the declarations at PyRxCore/PySmSheetSetMgr.h:482-502, with `init<>`, static `cast`/`className`, and all getters/setters in the same set and with no defaults or overloads; `__reduce__` at pyrx/PySm.pyi:378 is the generated stub entry, not a separate `.def`. Wrapper bodies at PyRxCore/PySmSheetSetMgr.cpp:1420-1468 use the correct receivers/members (`GetNamedView`/`SetNamedView`, `GetCategory`/`SetCategory`, `GetNumber`/`SetNumber`, `GetTitle`/`SetTitle` with `wstr_to_utf8`/`utf8_to_wstr`, `PySmObjectCast<PySmSheetView>`, returning `"AcSmSheetView"`), and the Impl bodies at PyRxCore/PySmSheetSetMgrImpl.cpp:1315-1363 call the matching SDK `IAcSmSheetView` methods at M:\Dev\ArxSdk\BRXSDK_PYRX_V27_1_05\inc64\ax_bricscadsm.h:3695-3717. No other signature, default, overload, property, or copy-paste mismatch was found.
+  Proposed fix: Add a CAD test exercising `getNamedView`/`setNamedView`, `getCategory`/`setCategory`, `getNumber`/`setNumber`, `getTitle`/`setTitle`, `cast`, and `className` at PyRxCore/PySmSheetSetMgr.cpp:1390-1402.
