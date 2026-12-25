@@ -1,0 +1,26 @@
+---
+module: PyDb
+class: TableStyle
+verdict: FINDINGS
+pyi: pyrx/PyDb.pyi:31303
+binding: PyRxCore/PyDbTableStyle.cpp:97
+---
+## Findings
+- [BLOCKER] WRAPPER_BODY — PyRxCore/PyDbTableStyle.cpp:249-252 (binding side) vs M:\Dev\ArxSdk\ARX2027\inc\dbTableStyle.h:57 (SDK side)
+  Evidence: `PyDbTableStyle::setDescription(const std::string& pszDescription)` calls `impObj()->setName(AsWStr(pszDescription))` at PyRxCore/PyDbTableStyle.cpp:251, but the header declares `setDescription(const std::string& pszDescription)` at PyRxCore/PyDbTableStyle.h:19 and the SDK declares a distinct `virtual Acad::ErrorStatus setDescription(const ACHAR * pszDescription)` at M:\Dev\ArxSdk\ARX2027\inc\dbTableStyle.h:57 (cf. `setName` at :53), so setting the description overwrites the table style name instead.
+  Proposed fix: Change PyRxCore/PyDbTableStyle.cpp:251 to `return PyThrowBadEs(impObj()->setDescription(AsWStr(pszDescription)));`.
+- [BLOCKER] SIG_PYI_VS_DEF — pyrx/PyDb.pyi:31441-31459 (pyi side) vs PyRxCore/PyDbTableStyle.h:58-60 (C++ side)
+  Evidence: The `.pyi` declares all three `createCellStyle` overloads as returning `str` at pyrx/PyDb.pyi:31442, 31444, and 31448, but only `createCellStyle1(void)` returns `std::string` (PyRxCore/PyDbTableStyle.h:58, body at PyRxCore/PyDbTableStyle.cpp:618-624); `createCellStyle2` and `createCellStyle3` return `void` (PyRxCore/PyDbTableStyle.h:59-60, bodies at PyRxCore/PyDbTableStyle.cpp:627-642, bound at PyRxCore/PyDbTableStyle.cpp:165-166), matching the SDK where only `createCellStyle(void)` returns `const ACHAR *` and the one- and two-argument forms return `Acad::ErrorStatus` at M:\Dev\ArxSdk\ARX2027\inc\dbTableStyle.h:166-169.
+  Proposed fix: Change the second and third `.pyi` overloads at pyrx/PyDb.pyi:31442 and 31448 to return `None`.
+- [BLOCKER] SIG_PYI_VS_DEF — pyrx/PyDb.pyi:31776, 31784-31785, 31794-31795 (pyi side) vs PyRxCore/PyDbTableStyle.h:45-48 (C++ side)
+  Evidence: The `.pyi` types the second parameter of every `setDataType` overload as `PyDb.ValueDataType`, and the `setDataTypeOverloads` doc string repeats `nUnitType: PyDb.ValueDataType` at PyRxCore/PyDbTableStyle.cpp:51-54, but the wrappers take `AcValue::UnitType nUnitType` at PyRxCore/PyDbTableStyle.h:45, 46, and 48, matching the SDK `setDataType(AcValue::DataType, AcValue::UnitType, ...)` at M:\Dev\ArxSdk\ARX2027\inc\dbTableStyle.h:114-115 and 207-209; `ValueDataType` and `ValueUnitType` are distinct enums at pyrx/PyDb.pyi:33558 and 33587.
+  Proposed fix: Change `nUnitType` to `PyDb.ValueUnitType` in `setDataTypeOverloads` at PyRxCore/PyDbTableStyle.cpp:52-54 and regenerate the `.pyi` overloads.
+- [BLOCKER] SIG_DEF_VS_CPP — PyRxCore/PyDbTableStyle.cpp:187-188 (binding side) vs PyRxCore/PyDbTableStyle.h:101-102 (C++ side)
+  Evidence: The `.def`/`DS.ARGS` at PyRxCore/PyDbTableStyle.cpp:187-188 and the `.pyi` at pyrx/PyDb.pyi:31534 and 31934-31935 treat `getGridProperty`/`setGridProperty` as returning/taking `PyDb.GridProperty` (the `AcDb::GridProperty` enum at pyrx/PyDb.pyi:17103), but the wrappers return/take the `AcGridProperty` struct at PyRxCore/PyDbTableStyle.h:101-102 and PyRxCore/PyDbTableStyle.cpp:811 and 822, and the SDK declares `getGridProperty(AcGridProperty&, ...)` / `setGridProperty(const AcGridProperty&, ...)` at M:\Dev\ArxSdk\ARX2027\inc\dbTableStyle.h:265-270, with `struct AcGridProperty` defined at M:\Dev\ArxSdk\ARX2027\inc\DbFormattedTableData.h:27-36. No `class_<AcGridProperty>` registration or Python converter for `AcGridProperty` exists in the repo, so neither direction is convertible.
+  Proposed fix: Register `AcGridProperty` for Boost.Python (or change the wrappers to a tuple/dict of its members) and correct the `.pyi`/`DS.ARGS` types accordingly; do not document it as the `GridProperty` enum.
+- [WARNING] WRAPPER_BODY — PyRxCore/PyDbTableStyle.cpp:361-365, 415-422, 618-624 (binding side) vs PyRxCore/StdAfx.h:90-92 (C++ side)
+  Evidence: Forty wrapper bodies, including `alignment2` at PyRxCore/PyDbTableStyle.cpp:361-365, `backgroundColor2` at :415-422, and `createCellStyle1` at :618-624, throw `PyNotimplementedByHost()` unconditionally under `#if defined(_BRXTARGET260)`, but `_BRXTARGET260` is defined for every `_BRXTARGET <= 260` at PyRxCore/StdAfx.h:90-92, while the BRX V26 SDK declares all of these cell-style overloads, e.g. `alignment(const ACHAR*)`, `backgroundColor(const ACHAR*)`, and `createCellStyle(void)` at M:\Dev\ArxSdk\BRXSDK_PYRX_V26_1_05\inc\AcDb\AcDbTableStyle.h:79-80 and 85 (also ARX2027: M:\Dev\ArxSdk\ARX2027\inc\dbTableStyle.h:166, 192, 200), so the bound cell-style overloads are unreachable on BRX builds at or below 260.
+  Proposed fix: Remove the `_BRXTARGET260` throw guards and call the SDK methods unconditionally, as is already done for the unguarded cell-style overloads (e.g. `textStyle2` at PyRxCore/PyDbTableStyle.cpp:319-322).
+- [INFO] TEST_GAP — PyRxCore/PyDbTableStyle.cpp:97 (binding side) vs AI/Data/classes_without_tests.json:1738-1741 (test inventory side)
+  Evidence: `PyDb.TableStyle` is listed in AI/Data/classes_without_tests.json:1738-1741 and has no entry in AI/Data/tested_classes.json; context only, not a defect by itself.
+  Proposed fix: Add a dedicated test covering `setDescription`, the `createCellStyle` return values, `setDataType` unit types, and `getGridProperty`/`setGridProperty`.
