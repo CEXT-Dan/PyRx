@@ -139,14 +139,14 @@ class TestDbCurve:
         """Test getEndPoint method"""
         arc = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(50, 50, 0), Ge.Point3d(100, 0, 0))
         end_point = arc.getEndPoint()
-        expected_end = Ge.Point3d(0, 0, 0)
+        expected_end = Ge.Point3d(100, 0, 0)
         assert expected_end == end_point
 
     def test_get_start_point(self):
         """Test getStartPoint method"""
         arc = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(50, 50, 0), Ge.Point3d(100, 0, 0))
         start_point = arc.getStartPoint()
-        expected_start = Ge.Point3d(100, 0, 0)
+        expected_start = Ge.Point3d(0, 0, 0)
         assert start_point == expected_start
 
     def test_is_closed(self):
@@ -162,12 +162,12 @@ class TestDbCurve:
 
         # Test start point
         start_point = arc.getPointAtParam(start_param)
-        expected_start = Ge.Point3d(100, 0, 0)
+        expected_start = Ge.Point3d(0, 0, 0)
         assert expected_start == start_point
 
         # Test end point
         end_point = arc.getPointAtParam(end_param)
-        expected_end = Ge.Point3d(0, 0, 0)
+        expected_end = Ge.Point3d(100, 0, 0)
         assert end_point == expected_end
 
     def test_get_param_at_point(self):
@@ -176,7 +176,7 @@ class TestDbCurve:
         start_param = arc.getStartParam()
 
         # Test with start point
-        param_at_start = arc.getParamAtPoint(Ge.Point3d(100, 0, 0))
+        param_at_start = arc.getParamAtPoint(Ge.Point3d(0, 0, 0))
         assert param_at_start == start_param
 
     def test_get_point_at_dist_2(self):
@@ -195,7 +195,7 @@ class TestDbCurve:
         arc = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(50, 50, 0), Ge.Point3d(100, 0, 0))
 
         # Test with start point
-        dist_start = arc.getDistAtPoint(Ge.Point3d(0, 0, 0))
+        dist_start = arc.getDistAtPoint(Ge.Point3d(100, 0, 0))
         assert abs(dist_start - 157.07963267948966) < 1e-10
 
     def test_get_first_deriv(self):

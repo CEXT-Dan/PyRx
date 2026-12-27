@@ -168,3 +168,25 @@ class TestDbArc:
         assert abs(length - expected_length) < 0.01
         # Total angle for half circle should be π radians (180 degrees)
         assert abs(total_angle - 3.14159) < 0.01
+
+    def test_three_points_normal(self):
+        """Test 3D normal and endpoints for three-point constructor"""
+        p1 = Ge.Point3d(0, 10, 0)
+        p2 = Ge.Point3d(0, 0, 10)
+        p3 = Ge.Point3d(0, -10, 0)
+        arc = Db.Arc(p1, p2, p3)
+        assert arc.normal() == Ge.Vector3d.kXAxis
+        assert arc.center() == Ge.Point3d.kOrigin
+        assert arc.radius() == 10.0
+        assert arc.getStartPoint() == p1
+        assert arc.getEndPoint() == p3
+
+    def test_three_points_clockwise_xy(self):
+        """Test clockwise points in XY plane produce -Z normal"""
+        p1 = Ge.Point3d(-10, 0, 0)
+        p2 = Ge.Point3d(0, 10, 0)
+        p3 = Ge.Point3d(10, 0, 0)
+        arc = Db.Arc(p1, p2, p3)
+        assert arc.normal() == Ge.Vector3d.kZAxis.negate()
+        assert arc.getStartPoint() == p1
+        assert arc.getEndPoint() == p3

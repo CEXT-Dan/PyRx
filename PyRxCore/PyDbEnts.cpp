@@ -2141,10 +2141,11 @@ PyDbArc::PyDbArc(const AcGePoint3d& p1, const AcGePoint3d& p2, const AcGePoint3d
     : PyDbCurve(new AcDbArc(), true)
 {
     AcGeCircArc3d tmp(p1, p2, p3);
-    impObj()->setCenter(tmp.center());
-    impObj()->setRadius(tmp.radius());
-    impObj()->setStartAngle(tmp.startAng());
-    impObj()->setEndAngle(tmp.endAng());
+    PyThrowBadEs(impObj()->setNormal(tmp.normal()));
+    PyThrowBadEs(impObj()->setCenter(tmp.center()));
+    PyThrowBadEs(impObj()->setRadius(tmp.radius()));
+    PyThrowBadEs(impObj()->setStartAngle(tmp.startAng()));
+    PyThrowBadEs(impObj()->setEndAngle(tmp.endAng()));
 }
 
 PyDbArc::PyDbArc(const AcGePoint3d& center, double radius, double startAngle, double endAngle)

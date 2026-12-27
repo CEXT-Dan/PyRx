@@ -729,7 +729,6 @@ std::string EdCore::evaluateDiesel(const std::string& str)
 
 bool EdCore::cmdS1(const std::string& name)
 {
-
 #ifdef _ZRXTARGET270
     PyRxApp::instance().commandForDocOverride = utf8_to_wstr(name).c_str();
 #endif
@@ -818,7 +817,6 @@ std::string EdCore::getCommandPromptString()
     acedGetCommandPromptString(str);
     return wstr_to_utf8(str);
 #endif
-
 }
 
 boost::python::list EdCore::getLastCommandLines(int lineCount, bool ignoreNull)
