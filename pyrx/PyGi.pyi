@@ -792,36 +792,6 @@ class GiDrawableType(_BoostPythonEnum):
     kSkyBackground: ClassVar[Self]  # 11
     kImageBasedLightingBackground: ClassVar[Self]  # 12
 
-class GiGraphicsKernel:
-    def __init__(self) -> None:
-        """
-        Raises an exception.
-        This class cannot be instantiated from Python.
-        """
-    def __reduce__(self, /) -> Any: ...
-    @staticmethod
-    def className() -> str: ...
-    def getDescriptor(self, /) -> GiKernelDescriptor:
-        """
-        This method returns the kernel descriptor for the graphics kernel. A given kernel only has
-        one descriptor, but it's possible for multiple kernels to have the same descriptor.
-        """
-
-class GiKernelDescriptor:
-    def __init__(self) -> None:
-        """
-        Raises an exception.
-        This class cannot be instantiated from Python.
-        """
-    def __reduce__(self, /) -> Any: ...
-    @staticmethod
-    def className() -> str: ...
-    def supports(self, /) -> bool:
-        """
-        This used by a consumer of an AcGsGraphicsKernel to determine which features are supported
-        by the kernel.
-        """
-
 class HighlightStyle(_BoostPythonEnum):
     kAcGiHighlightNone: ClassVar[Self]  # 0
     kAcGiHighlightCustom: ClassVar[Self]  # 1

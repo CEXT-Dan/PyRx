@@ -53,6 +53,42 @@ Notes:
 - AutoCAD 2027 autoloads the unit tests from `Bin\PyRx26.0\x64\Debug\` — rebuild after any
   C++ change, then re-run `AI/run_pyrx_tests.py`.
 
+## Generating `.pyi` stubs (AutoCAD / ARX)
+
+Stubs in `pyrx/*.pyi` are generated from the **loaded** PyRx binary, so rebuild first if
+C++ changed, then generate, then run the tests:
+
+```bash
+python AI/build_pyrx.py acad                                            # 1. rebuild Debug x64
+python AI/autocad_run.py -m AI/ai_generate_arx_stubs.py --wait 180 --expect True  # 2. stubs
+python AI/run_pyrx_tests.py --hosts acad --pyinit 0x1 --no-slow -k <Class>        # 3. tests
+```
+
+The stub command (run from the repo root) launches AutoCAD 2027 with
+`AI/ai_generate_arx_stubs.py` via `/ld`. On `OnPyLoadDwg` the routine loads the repo-root
+`gen_pyi.py` directly (path derived from `__file__`, not the process CWD) and calls
+`runARX()`, which rewrites the 11 ARX stubs in `pyrx/` (`PyAp` … `PySm`) and runs
+`ruff check --fix` / `ruff format` / `mypy` on each. Per-file ruff/mypy failures are logged
+to `gen_pyi.log` (in the launch CWD, normally the repo root) and do not fail the run.
+
+Success criteria (verified):
+
+- `AI/ai_run.log` (truncated on every launch) shows `sentinel PyDb.pyi` and
+  `sentinel PySm.pyi` lines with `after_ns > before_ns`, then a bare `True` — the routine
+  only logs `True` once both sentinel timestamps advanced, i.e. `runARX()` actually wrote
+  stubs and ran to completion. `autocad_run.py` then closes AutoCAD and exits `0`
+  (`1` = `True` never appeared, `2` = AutoCAD 2027 already running — use `--force` to kill
+  that version only, `3` = module / `acad.exe` / log not found).
+- Confirm afterwards with `git status --short pyrx/` / `git diff pyrx/*.pyi` (files rewritten
+  byte-identically do not show) or by checking the `pyrx/PyDb.pyi` timestamp.
+
+Notes / gotchas:
+
+- Generation itself takes ~6 s; `--wait 180` is mostly AutoCAD startup. No other AutoCAD
+  2027 instance may be running, or the run exits `2` before launching.
+- ARX/AutoCAD only (`runARX`): the BRX-only stubs (`PyBrx*.pyi`) are left untouched.
+  `gen_pyi.py` also has `runBRX` / `GEN_PYI_BRX`, but there is no AI routine for it yet.
+
 ## Quick start: use the helper (RECOMMENDED)
 
 `AI/run_pyrx_tests.py` is a **blocking** wrapper that launches `run_tests.bat`, waits for the
@@ -167,6 +203,11 @@ Use the helper: `python AI/parse_test_output.py [substring]`
   (Debug or Release, x64). See "Building PyRx" above.
 - `run_pyrx_tests.py` — **recommended** blocking runner: launches the CAD host, blocks until it
   exits, evaluates every host log, prints a PASS/FAIL verdict + exit code. See "Quick start" above.
+- `autocad_run.py` — launch AutoCAD 2027 with a Python module via `/ld`, wait for expected
+  text in `AI/ai_run.log`, then close it. Used by the stub generator below.
+- `ai_generate_arx_stubs.py` — PyRx module loaded by `autocad_run.py`; regenerates the ARX
+  `.pyi` stubs via `gen_pyi.runARX()` and verifies the `PyDb`/`PySm` timestamps. See
+  "Generating `.pyi` stubs" above.
 - `PROMPT_create_class_tests.md` — reusable prompt template: "Create tests for class XXXX",
   with coverage checklist, hard rules, run/verify steps, and definition of done.
 - `parse_test_output.py` — summarize the newest test log (failures + summary).
