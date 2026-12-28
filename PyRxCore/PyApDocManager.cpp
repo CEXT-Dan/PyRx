@@ -15,7 +15,7 @@ void makePyApDocManagerReactorWrapper()
         .def("documentCreateStarted", &PyApDocManagerReactor::documentCreateStartedWr, DS.ARGS({ "doc : Document" }, 85))
         .def("documentCreated", &PyApDocManagerReactor::documentCreatedWr, DS.ARGS({ "doc : Document" }, 84))
         .def("documentToBeDestroyed", &PyApDocManagerReactor::documentToBeDestroyedWr, DS.ARGS({ "doc : Document" }, 93))
-        .def("documentDestroyed", &PyApDocManagerReactor::documentDestroyedWr, DS.ARGS({ "doc : str" }, 86))
+        .def("documentDestroyed", &PyApDocManagerReactor::documentDestroyedWr, DS.ARGS({ "fileName : str" }, 86))
         .def("documentCreateCanceled", &PyApDocManagerReactor::documentCreateCanceledWr, DS.ARGS({ "doc : Document" }, 83))
         .def("documentLockModeWillChange", &PyApDocManagerReactor::documentLockModeWillChangeWr, DS.ARGS({ "doc : Document", "myCurMode : DocLockMode","myNewMode : DocLockMode" ,"curMode : DocLockMode","globalCmdName : str" }, 89))
         .def("documentLockModeChangeVetoed", &PyApDocManagerReactor::documentLockModeChangeVetoedWr, DS.ARGS({ "doc : Document", "globalCmdName : str" }, 88))
@@ -23,7 +23,7 @@ void makePyApDocManagerReactorWrapper()
         .def("documentBecameCurrent", &PyApDocManagerReactor::documentBecameCurrentWr, DS.ARGS({ "doc : Document" }, 82))
         .def("documentToBeActivated", &PyApDocManagerReactor::documentToBeActivatedWr, DS.ARGS({ "doc : Document" }, 91))
         .def("documentToBeDeactivated", &PyApDocManagerReactor::documentToBeDeactivatedWr, DS.ARGS({ "doc : Document" }, 92))
-        .def("documentActivationModified", &PyApDocManagerReactor::documentActivationModifiedWr, DS.ARGS({ "doc : bool" }, 81))
+        .def("documentActivationModified", &PyApDocManagerReactor::documentActivationModifiedWr, DS.ARGS({ "bActivation : bool" }, 81))
         .def("documentActivated", &PyApDocManagerReactor::documentActivatedWr, DS.ARGS({ "doc : Document" }, 80))
         .def("documentTitleUpdated", &PyApDocManagerReactor::documentTitleUpdatedWr, DS.ARGS({ "doc : Document" }))
         .def("addReactor", &PyApDocManagerReactor::addReactor, DS.ARGS(97))
@@ -438,7 +438,7 @@ void makePyApDocManagerWrapper()
         .def("sendStringToExecute", &PyApDocManager::sendStringToExecute2, DS.ARGS({ "doc: PyAp.Document","script: str","bActivate: bool = True","bWrapUpInactiveDoc: bool = False","bEchoString: bool = True" }, 129))
         .def("appContextNewDocument", &PyApDocManager::appContextNewDocument, DS.ARGS({ "templateName : str" }, 99))
         .def("appContextOpenDocument", &PyApDocManager::appContextOpenDocument1)
-        .def("appContextOpenDocument", &PyApDocManager::appContextOpenDocument2, DS.ARGS({ "dwgName : str", "readOnly : bool = False"}, 100))
+        .def("appContextOpenDocument", &PyApDocManager::appContextOpenDocument2, DS.ARGS({ "dwgName : str", "readOnly : bool = False" }, 100))
         .def("appContextRecoverDocument", &PyApDocManager::appContextRecoverDocument, DS.ARGS({ "dwgName : str" }, 103))
         .def("appContextPromptOpenDocument", &PyApDocManager::appContextPromptOpenDocument, DS.ARGS(102))
         .def("appContextCloseDocument", &PyApDocManager::appContextCloseDocument, DS.ARGS({ "doc: PyAp.Document" }, 98))
@@ -580,13 +580,13 @@ void PyApDocManager::appContextOpenDocument2(const std::string& pszDrawingName, 
     std::wstring wPath = utf8_to_wstr(pszDrawingName);
     params.mpwszFileName = wPath.c_str();
     params.mnInitialViewType = AcApDocManager::DocOpenParams::kDefaultView;
-    params.mpwszViewName = nullptr; 
+    params.mpwszViewName = nullptr;
     int flags = AcApDocManager::DocOpenParams::kFileNameArgIsUnicode |
         AcApDocManager::DocOpenParams::kViewNameArgIsUnicode;
 
-    if (readOnly) 
+    if (readOnly)
         flags |= AcApDocManager::DocOpenParams::kRequireReadOnly;
-    else 
+    else
         flags |= AcApDocManager::DocOpenParams::kDisallowReadOnly;
 
     params.mnFlags = flags;
