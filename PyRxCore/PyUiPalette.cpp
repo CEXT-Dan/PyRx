@@ -83,7 +83,7 @@ void makePyCAdUiPaletteSetWrapper()
         .def("closeButtonStyle", &PyCAdUiPaletteSet::closeButtonStyle, DS.ARGS(18126))
         .def("singlePaletteTabStyle", &PyCAdUiPaletteSet::singlePaletteTabStyle, DS.ARGS(18212))
         .def("useSinglePaletteTabNameStyle", &PyCAdUiPaletteSet::useSinglePaletteTabNameStyle, DS.ARGS(18218))
-        .def("editNameStyle", &PyCAdUiPaletteSet::editNameStyle, DS.ARGS(18224))
+        .def("editNameStyle", &PyCAdUiPaletteSet::editNameStyle, DS.ARGS(18128))
         .def("snapStyle", &PyCAdUiPaletteSet::snapStyle, DS.ARGS(18213))
         .def("showRollupButtonStyle", &PyCAdUiPaletteSet::showRollupButtonStyle, DS.ARGS(18211))
         .def("showIconStyle", &PyCAdUiPaletteSet::showIconStyle, DS.ARGS(18210))
@@ -563,7 +563,7 @@ PyObject* PyCAdUiPaletteSet::getFullRect() const
     PyAutoLockGIL lock;
     CRect rect;
     impObj()->GetFullRect(rect);
-    return wxPyConstructObject(new wxRect(rect.left, rect.top, rect.right, rect.bottom), wxT("wxRect"), true);
+    return wxPyConstructObject(new wxRect(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top), wxT("wxRect"), true);
 }
 
 bool PyCAdUiPaletteSet::rolledUp() const

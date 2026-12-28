@@ -22,7 +22,7 @@ void makePyApLayoutManagerWrapper()
         .def("setShowPageSetup", &PyApLayoutManager::setShowPageSetup, DS.ARGS({ "show_page_setup : bool" }, 224))
         .def("createViewports", &PyApLayoutManager::createViewports, DS.ARGS(215))
         .def("setCreateViewports", &PyApLayoutManager::setCreateViewports, DS.ARGS({ "create_viewports : bool" }, 222))
-        .def("showPaperBackground", &PyApLayoutManager::showPaperBackground, DS.ARGS(224))
+        .def("showPaperBackground", &PyApLayoutManager::showPaperBackground, DS.ARGS(230))
         .def("setShowPaperBackground", &PyApLayoutManager::setShowPaperBackground, DS.ARGS({ "show_paper_background : bool" }, 225))
         .def("showPaperMargins", &PyApLayoutManager::showPaperMargins, DS.ARGS(231))
         .def("setShowPaperMargins", &PyApLayoutManager::setShowPaperMargins, DS.ARGS({ "show_paper_margins  : bool" }, 226))
@@ -31,7 +31,7 @@ void makePyApLayoutManagerWrapper()
         .def("generateNextNewLayoutName", &PyApLayoutManager::generateNextNewLayoutName1)
         .def("generateNextNewLayoutName", &PyApLayoutManager::generateNextNewLayoutName2, DS.ARGS({ "useDb : PyDb.Database=..." }, 216))
         .def("setDefaultPlotConfig", &PyApLayoutManager::setDefaultPlotConfig, DS.ARGS({ "id : PyDb.ObjectId" }, 223))
-        .def("getClipBoundaryElabration", &PyApLayoutManager::getClipBoundaryElabration, DS.ARGS({ "id : PyDb.ObjectId" }))
+        .def("getClipBoundaryElabration", &PyApLayoutManager::getClipBoundaryElabration, DS.ARGS({ "id : PyDb.ObjectId" }, 218))
         .def("pointInViewports", &PyApLayoutManager::pointInViewports, DS.ARGS({ "id : PyGe.Point3d" }, 220))
         .def("setCaptureOnLayoutSwitch", &PyApLayoutManager::setCaptureOnLayoutSwitch, DS.ARGS({ "id : bool" }, 221))
         .def("createLayoutFromTemplate", &PyApLayoutManager::createLayoutFromTemplate1)
@@ -170,12 +170,12 @@ void PyApLayoutManager::setDefaultPlotConfig(PyDbObjectId& layoutBTRId) const
 boost::python::list PyApLayoutManager::getClipBoundaryElabration(const PyDbObjectId& clipId) const
 {
     PyAutoLockGIL lock;
-    boost::python::list pyList;
-    AcGePoint2dArray* clipBoundary = nullptr;
-    PyThrowBadEs(impObj()->getClipBoundaryElaboration(clipId.m_id, clipBoundary));
+    AcGePoint2dArray* rawBoundary = nullptr;
+    PyThrowBadEs(impObj()->getClipBoundaryElaboration(clipId.m_id, rawBoundary));
+    std::unique_ptr<AcGePoint2dArray> clipBoundary(rawBoundary);
     if (clipBoundary != nullptr)
         return Point2dArrayToPyList(*clipBoundary);
-    return pyList;
+    return boost::python::list{};
 }
 
 boost::python::list PyApLayoutManager::pointInViewports(const AcGePoint3d& pickPt) const

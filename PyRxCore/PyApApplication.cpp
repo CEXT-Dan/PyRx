@@ -680,10 +680,9 @@ void makePyApResourceOverrideWrapper()
     PyDocString DS("ResourceOverride");
     class_<PyApResourceOverride>("ResourceOverride")
         .def(init<>(DS.ARGS(16801)))
-        .def("className", &PyApApplication::className).staticmethod("className")
+        .def("className", &PyApResourceOverride::className).staticmethod("className")
         ;
 }
-
 std::string PyApResourceOverride::className()
 {
     return std::string{ "CAcModuleResourceOverride" };
