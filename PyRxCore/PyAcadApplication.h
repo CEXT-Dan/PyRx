@@ -192,7 +192,7 @@ public:
     PyAcadHatch             addHatch(int patternType, const std::string& patternName, bool associativity, PyAcHatchObjectType ht);
     PyAcadRasterImage       addRaster(const std::string& imageFileName, const AcGePoint3d& insertionPoint, double scaleFactor, double rotationAngle);
     PyAcadLine              addLine(const AcGePoint3d& startPoint, const AcGePoint3d& endPoint);
-    PyAcadMInsertBlock      addMInsertBlock(const AcGePoint3d& point, const std::string& name, const AcGeScale3d& scale, double rotation, long numRows, long numCols, long rowSpacing, long rolumnSpacing);
+    PyAcadMInsertBlock      addMInsertBlock(const AcGePoint3d& point, const std::string& name, const AcGeScale3d& scale, double rotation, long numRows, long numCols, long rowSpacing, long columnSpacing);
     PyAcadPolyfaceMesh      addPolyfaceMesh(const boost::python::object& points, const boost::python::object& faces);
     PyAcadMLine             addMLine(const boost::python::object& points);
     PyAcadExternalReference attachExternalReference(const std::string& path, const std::string& name, const AcGePoint3d& InsertionPoint, const AcGeScale3d& scale, double rotation, bool bOverlay);
