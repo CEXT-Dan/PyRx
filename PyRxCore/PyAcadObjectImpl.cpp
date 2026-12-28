@@ -1531,7 +1531,7 @@ PyAcLineWeight PyIAcadDatabasePreferencesImpl::GetLineweight() const
 
 void PyIAcadDatabasePreferencesImpl::SetLineWeightDisplay(bool val) const
 {
-    PyThrowBadHr(impObj()->put_LineWeightDisplay((AcLineWeight)val));
+    PyThrowBadHr(impObj()->put_LineWeightDisplay(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDatabasePreferencesImpl::GetLineWeightDisplay() const
