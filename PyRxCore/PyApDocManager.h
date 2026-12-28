@@ -39,6 +39,11 @@ public:
     virtual void    documentToBeDeactivated(AcApDocument* pDeActivatedDoc) override;
     virtual void    documentActivationModified(bool bActivation) override;
     virtual void    documentActivated(AcApDocument* pActivatedDoc) override;
+#if defined(_BRXTARGET270)
+    virtual void    documentTitleUpdated(AcApDocument*);
+#else
+    virtual void    documentTitleUpdated(AcApDocument*) override;
+#endif
 
     ///forwards
     void    documentCreateStartedWr(PyApDocument& pDocCreating);
@@ -64,6 +69,7 @@ public:
     void    documentToBeDeactivatedWr(PyApDocument& pDeActivatedDoc);
     void    documentActivationModifiedWr(bool bActivation);
     void    documentActivatedWr(PyApDocument& pActivatedDoc);
+    void    documentTitleUpdatedWr(PyApDocument& pActivatedDoc);
 
     void    addReactor();
     void    removeReactor();
@@ -83,6 +89,7 @@ public:
     bool reg_documentToBeDeactivated = true;
     bool reg_documentActivationModified = true;
     bool reg_documentActivated = true;
+    bool reg_documentTitleUpdated = true;
 
 public:
     bool m_isActive = false;
