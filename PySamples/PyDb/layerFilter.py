@@ -100,3 +100,16 @@ def doit() -> None:
 
     except Exception as err:
         traceback.print_exception(err)
+
+
+@Ap.Command()
+def doit2() -> None:
+    try:
+        # get manager for the current database
+        db = Db.curDb()
+        lm = Ap.LayerFilterManager(db)
+
+        root, current = lm.getFilters()
+        print(root.name(), print(current.name()))
+    except Exception as err:
+        traceback.print_exception(err)

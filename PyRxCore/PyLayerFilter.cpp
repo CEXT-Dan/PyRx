@@ -273,8 +273,8 @@ boost::python::tuple PyLayerFilterManager::getFilters()
     AcLyLayerFilter* current = nullptr;
     PyThrowBadEs(imp->getFilters(root, current));
     if (current == nullptr)
-        return boost::python::make_tuple(PyLyLayerFilter(root, false), boost::python::object());
-    return boost::python::make_tuple(PyLyLayerFilter(root, false), PyLyLayerFilter(current, false));//current is owned by root
+        return boost::python::make_tuple(PyLyLayerFilter(root, true), boost::python::object());
+    return boost::python::make_tuple(PyLyLayerFilter(root, true), PyLyLayerFilter(current, false));//current is owned by root
 }
 
 void PyLayerFilterManager::setFilters1(boost::python::tuple& tpl)
