@@ -681,7 +681,7 @@ PyIAcadBlockReferencePtr PyIAcadBlockImpl::InsertBlock(const AcGePoint3d& insert
     _variant_t vtinsertionPoint;
     IAcadBlockReference* pEnt = nullptr;
     PyThrowBadHr(AcGePoint3dToVariant(vtinsertionPoint.GetVARIANT(), insertionPoint));
-    PyThrowBadHr(impObj()->InsertBlock(vtinsertionPoint, bstrname, scale.sx, scale.sy, scale.sx, rotation, vtMissing, &pEnt));
+    PyThrowBadHr(impObj()->InsertBlock(vtinsertionPoint, bstrname, scale.sx, scale.sy, scale.sz, rotation, vtMissing, &pEnt));
     return std::make_unique<PyIAcadBlockReferenceImpl>(pEnt);
 }
 
