@@ -946,7 +946,18 @@ class LayoutManager(PyDb.LayoutManager):
         This function returns the name of the currently selected layout tab which is also the name
         of the current AcDbLayout object.
         """
-    def getClipBoundaryElabration(self, id: PyDb.ObjectId, /) -> list[PyGe.Point2d]: ...
+    def getClipBoundaryElabration(self, id: PyDb.ObjectId, /) -> list[PyGe.Point2d]:
+        """
+        This function takes a non-rectangular viewport clipping entity AcDbObjectId and passes back
+        its on-screen boundary of points in an array of AcGePoint2d objects. The points are in
+        Paperspace drawing coordinates. If a boundary is found in the display list and sucessfully
+        returned, the return value will be eOk, and the caller must delete the returned
+        clipBoundary itself after using it. If no boundary can be found for the entity, an error
+        status will be returned. If the application has the AcDbViewport open that it wants the
+        clip boundary for, the clipId argument can be a call to that viewport's
+        AcDbViewport::nonRectClipEntityId() method, which returns the viewport's clip entity
+        AcDbObjectId.
+        """
     def pageSetup(
         self,
         layoutBTRId: PyDb.ObjectId = PyDb.ObjectId.kNull,
@@ -1025,8 +1036,8 @@ class LayoutManager(PyDb.LayoutManager):
         """
     def showPaperBackground(self, /) -> bool:
         """
-        This function sets whether the Page Setup dialog is launched upon initial entry into a
-        paper space layout tab.
+        This function returns whether the current AcDbLayout object's paper background is visible.
+        A return of 1 indicates it's visible; 0, invisible.
         """
     def showPaperMargins(self, /) -> bool:
         """
@@ -1092,7 +1103,7 @@ class PaletteSet:
     ) -> None: ...
     def editNameStyle(self, /) -> bool:
         """
-        Returns true if the palette has the PS_EDIT_NAME style set; otherwise, returns false.
+        Returns true if the palette set has the PSS_EDIT_NAME style set; otherwise, returns false.
         """
     def enableDocking(self, style: PyAp.PaletteDockStyle, /) -> None: ...
     def getActivePaletteTabIndex(self, /) -> int:
