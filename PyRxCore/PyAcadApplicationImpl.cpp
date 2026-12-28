@@ -1931,7 +1931,7 @@ void PyAcadApplicationImpl::ZoomPickWindow() const
 
 void PyAcadApplicationImpl::ZoomPrevious() const
 {
-    PyThrowBadHr(impObj()->ZoomPickWindow());
+    PyThrowBadHr(impObj()->ZoomPrevious());
 }
 
 void PyAcadApplicationImpl::ZoomScaled(double magnify, PyAcZoomScaleType scaletype) const
