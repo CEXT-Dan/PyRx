@@ -73324,7 +73324,7 @@
         [
             14660,
             "aclylayerfilter__filterexpressiontree",
-            "Returns a read-only expression tree that represents this filter. May return null if the filter cannot be described this way."
+            "Returns a read-only expression tree that represents this filter. May return null if the filter cannot be described this way. order is (variable, constant)"
         ],
         [
             14661,

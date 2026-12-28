@@ -30,7 +30,7 @@ void makePyLyLayerFilterWrapper()
         .def("showEditor", &PyLyLayerFilter::showEditor, DS.ARGS(14672))
         .def("filterExpression", &PyLyLayerFilter::filterExpression, DS.ARGS(14659))
         .def("setFilterExpression", &PyLyLayerFilter::setFilterExpression, DS.ARGS({ "expression : str" }, 14670))
-        .def("filterExpressionTree", &PyLyLayerFilter::filterExpressionTree, DS.ARGS())
+        .def("filterExpressionTree", &PyLyLayerFilter::filterExpressionTree, DS.ARGS(14660))
         .def("compareTo", &PyLyLayerFilter::compareTo, DS.ARGS({ "other_filter : PyAp.LayerFilter" }, 14655))
         .def("desc", &PyLyLayerFilter::desc, DS.SARGS(15560)).staticmethod("desc")
         .def("className", &PyLyLayerFilter::className, DS.SARGS()).staticmethod("className")
@@ -151,7 +151,7 @@ boost::python::list PyLyLayerFilter::filterExpressionTree() const
         {
             if (expr == nullptr)
                 continue;
-            pylist.append(boost::python::make_tuple(wstr_to_utf8(expr->getConstant()), wstr_to_utf8(expr->getVariable())));
+            pylist.append(boost::python::make_tuple(wstr_to_utf8(expr->getVariable()),wstr_to_utf8(expr->getConstant())));
         }
     }
     return pylist;
