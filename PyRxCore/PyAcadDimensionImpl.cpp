@@ -4160,7 +4160,7 @@ AcGePoint3d PyIAcadDim3PointAngularImpl::GetExtLine2EndPoint() const
 {
     _variant_t vtval;
     AcGePoint3d rtval;
-    PyThrowBadHr(impObj()->get_ExtLine1EndPoint(&vtval));
+    PyThrowBadHr(impObj()->get_ExtLine2EndPoint(&vtval));
     PyThrowBadHr(VariantToAcGePoint3d(vtval, rtval));
     return rtval;
 }
@@ -4169,7 +4169,7 @@ void PyIAcadDim3PointAngularImpl::SetExtLine2EndPoint(const AcGePoint3d& val) co
 {
     _variant_t vtval;
     PyThrowBadHr(AcGePoint3dToVariant(vtval.GetVARIANT(), val));
-    PyThrowBadHr(impObj()->put_ExtLine1EndPoint(vtval));
+    PyThrowBadHr(impObj()->put_ExtLine2EndPoint(vtval));
 }
 
 AcGePoint3d PyIAcadDim3PointAngularImpl::GetAngleVertex() const
