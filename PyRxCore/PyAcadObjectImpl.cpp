@@ -552,7 +552,7 @@ void PyIAcadAcCmColorImpl::SetColorBookColor(const CString& colorName, const CSt
 {
     _bstr_t bstrcolorName{ colorName };
     _bstr_t bstrbookName{ bookName };
-    PyThrowBadHr(impObj()->SetColorBookColor(bstrcolorName, bstrbookName));
+    PyThrowBadHr(impObj()->SetColorBookColor(bstrbookName,bstrcolorName));
 }
 
 PyAcColorMethod PyIAcadAcCmColorImpl::GetColorMethod() const
