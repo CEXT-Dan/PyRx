@@ -233,6 +233,7 @@ class DocManager(PyRx.RxObject):
         called from the application context. Based pParams, you can switch to a layout or view
         after the opening of the drawing.
         """
+    def appContextPromptNewDocument(self, /) -> None: ...
     def appContextPromptOpenDocument(self, /) -> None:
         """
         This function allows synchronous access to the OPEN drawing operation. It can only be
@@ -351,7 +352,7 @@ class DocManager(PyRx.RxObject):
     def lockDocument(
         self,
         doc: PyAp.Document,
-        mode: PyAp.DocLockMode = kWrite,
+        mode: PyAp.DocLockMode = PyAp.DocLockMode.kWrite,
         gcmd: str = ...,
         lcmd: str = ...,
         prmt: bool = True,
@@ -418,7 +419,11 @@ class DocManager(PyRx.RxObject):
         command line.
         """
     def setCurDocument(
-        self, doc: PyAp.Document, mode: PyAp.DocLockMode = kNone, activate: bool = False, /
+        self,
+        doc: PyAp.Document,
+        mode: PyAp.DocLockMode = PyAp.DocLockMode.kNone,
+        activate: bool = False,
+        /,
     ) -> None:
         """
         This function allows an external application running under the Application context to make
@@ -472,7 +477,7 @@ class DocManagerReactor:
         This notification is sent once a document has been activated and its context has been
         successfully switched.
         """
-    def documentActivationModified(self, doc: bool, /) -> None:
+    def documentActivationModified(self, bActivation: bool, /) -> None:
         """
         This notification is sent for changes caused by disableDocumentActivation() or
         enableDocumentActivation().
@@ -500,7 +505,7 @@ class DocManagerReactor:
         acrxEntryPoint() can also be used by applications to monitor when a new document has been
         started, but this method provides a pointer to the new AcApDocument.
         """
-    def documentDestroyed(self, doc: str, /) -> None:
+    def documentDestroyed(self, fileName: str, /) -> None:
         """
         This notification is sent when a document is completely destroyed and the underlying
         database corresponding to this document has also been deleted.
@@ -528,6 +533,7 @@ class DocManagerReactor:
         """
     def documentLockModeWillChange(
         self,
+        doc: Document,
         myCurMode: DocLockMode,
         myNewMode: DocLockMode,
         curMode: DocLockMode,
@@ -537,6 +543,7 @@ class DocManagerReactor:
         """
         This callback is given before all lock changes are made on documents. It cannot be vetoed.
         """
+    def documentTitleUpdated(self, doc: Document, /) -> None: ...
     def documentToBeActivated(self, doc: Document, /) -> None:
         """
         This notification is sent when a document is about to be activated.
@@ -644,6 +651,10 @@ class Document(PyRx.RxObject):
         This function determines if there is a command, LISP script, or ARX command active. Returns
         true if there is no command, LISP script, or ARX command active; otherwise, it returns
         false.
+        """
+    def isReadOnly(self, /) -> bool:
+        """
+        Returns true if the document is read only; otherwise, returns false.
         """
     def isSavedToDisk(self, /) -> bool: ...
     def lockMode(self, bIncludeMyLocks: bool = False, /) -> DocLockMode:
@@ -798,7 +809,11 @@ class LayerFilter(PyRx.RxObject):
         <constant>::=A-Z0-9*?~@.,- <variable>::=#A-Z0-9 */This function may return null if the
         filter cannot be described this way.
         """
-    def filterExpressionTree(self, /) -> list[tuple[str, str]]: ...
+    def filterExpressionTree(self, /) -> list[tuple[str, str]]:
+        """
+        Returns a read-only expression tree that represents this filter. May return null if the
+        filter cannot be described this way. order is (variable, constant)
+        """
     def generateNested(self, /) -> None:
         """
         Called by the ObjectDBX framework after a filter is loaded from persistent storage. This is
