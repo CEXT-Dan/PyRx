@@ -72,7 +72,7 @@ class TestAxDimRadial:
         ent.setAltUnitsFormat(Ax.AcDimUnits.acDimEngineering)
         assert isinstance(ent.altSuppressZeroInches(), bool)
         ent.setAltSuppressZeroInches(True)
-        ent.setAltSuppressZeroInches(False)
+        assert ent.altSuppressZeroInches() is True
         ent.setAltSuppressZeroInches(False)
         assert ent.altSuppressZeroInches() is False
 
@@ -102,7 +102,7 @@ class TestAxDimRadial:
         ent.setAltUnitsFormat(Ax.AcDimUnits.acDimEngineering)
         assert isinstance(ent.altToleranceSuppressLeadingZeros(), bool)
         ent.setAltToleranceSuppressLeadingZeros(True)
-        ent.setAltToleranceSuppressLeadingZeros(False)
+        assert ent.altToleranceSuppressLeadingZeros() is True
         ent.setAltToleranceSuppressLeadingZeros(False)
         assert ent.altToleranceSuppressLeadingZeros() is False
 
@@ -112,7 +112,7 @@ class TestAxDimRadial:
         ent.setAltUnitsFormat(Ax.AcDimUnits.acDimEngineering)
         assert isinstance(ent.altToleranceSuppressTrailingZeros(), bool)
         ent.setAltToleranceSuppressTrailingZeros(True)
-        ent.setAltToleranceSuppressTrailingZeros(False)
+        assert ent.altToleranceSuppressTrailingZeros() is True
         ent.setAltToleranceSuppressTrailingZeros(False)
         assert ent.altToleranceSuppressTrailingZeros() is False
 
@@ -122,7 +122,7 @@ class TestAxDimRadial:
         ent.setAltUnitsFormat(Ax.AcDimUnits.acDimEngineering)
         assert isinstance(ent.altToleranceSuppressZeroFeet(), bool)
         ent.setAltToleranceSuppressZeroFeet(True)
-        ent.setAltToleranceSuppressZeroFeet(False)
+        assert ent.altToleranceSuppressZeroFeet() is True
         ent.setAltToleranceSuppressZeroFeet(False)
         assert ent.altToleranceSuppressZeroFeet() is False
 
@@ -132,7 +132,7 @@ class TestAxDimRadial:
         ent.setAltUnitsFormat(Ax.AcDimUnits.acDimEngineering)
         assert isinstance(ent.altToleranceSuppressZeroInches(), bool)
         ent.setAltToleranceSuppressZeroInches(True)
-        ent.setAltToleranceSuppressZeroInches(False)
+        assert ent.altToleranceSuppressZeroInches() is True
         ent.setAltToleranceSuppressZeroInches(False)
         assert ent.altToleranceSuppressZeroInches() is False
 
@@ -326,7 +326,7 @@ class TestAxDimRadial:
         ent.setUnitsFormat(Ax.AcDimLUnits.acDimLEngineering)
         assert isinstance(ent.suppressZeroFeet(), bool)
         ent.setSuppressZeroFeet(True)
-        ent.setSuppressZeroFeet(False)
+        assert ent.suppressZeroFeet() is True
         ent.setSuppressZeroFeet(False)
         assert ent.suppressZeroFeet() is False
 
@@ -335,7 +335,7 @@ class TestAxDimRadial:
         ent.setUnitsFormat(Ax.AcDimLUnits.acDimLEngineering)
         assert isinstance(ent.suppressZeroInches(), bool)
         ent.setSuppressZeroInches(True)
-        ent.setSuppressZeroInches(False)
+        assert ent.suppressZeroInches() is True
         ent.setSuppressZeroInches(False)
         assert ent.suppressZeroInches() is False
 
@@ -368,7 +368,7 @@ class TestAxDimRadial:
         ent.setUnitsFormat(Ax.AcDimLUnits.acDimLEngineering)
         assert isinstance(ent.toleranceSuppressZeroFeet(), bool)
         ent.setToleranceSuppressZeroFeet(True)
-        ent.setToleranceSuppressZeroFeet(False)
+        assert ent.toleranceSuppressZeroFeet() is True
         ent.setToleranceSuppressZeroFeet(False)
         assert ent.toleranceSuppressZeroFeet() is False
 
@@ -377,7 +377,7 @@ class TestAxDimRadial:
         ent.setUnitsFormat(Ax.AcDimLUnits.acDimLEngineering)
         assert isinstance(ent.toleranceSuppressZeroInches(), bool)
         ent.setToleranceSuppressZeroInches(True)
-        ent.setToleranceSuppressZeroInches(False)
+        assert ent.toleranceSuppressZeroInches() is True
         ent.setToleranceSuppressZeroInches(False)
         assert ent.toleranceSuppressZeroInches() is False
 
