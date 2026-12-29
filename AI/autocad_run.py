@@ -2,7 +2,7 @@
 """Launch AutoCAD with a PyRx Python module loaded via the /ld flag.
 
 The tool:
-  * finds acad.exe (defaults to AutoCAD 2027),
+  * finds acad.exe (defaults to AutoCAD 2028 / Yukon Beta, matching ACAD_EXE in tests/.env),
   * starts it with:  acad.exe /ld <module>,
   * optionally waits for expected text to appear in the module log,
   * closes AutoCAD again when done.
@@ -31,7 +31,7 @@ import sys
 import time
 
 TOOL_DIR = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_ACAD = r"C:\Program Files\Autodesk\AutoCAD 2027\acad.exe"
+DEFAULT_ACAD = r"C:\Program Files\Autodesk\AutoCAD Yukon Beta\acad.exe"
 DEFAULT_MODULE = os.path.join(TOOL_DIR, "ai_template.py")
 DEFAULT_LOG = os.path.join(TOOL_DIR, "ai_run.log")
 
@@ -109,7 +109,7 @@ def main():
     ap.add_argument(
         "--acad",
         default=DEFAULT_ACAD,
-        help="Path to acad.exe (default: AutoCAD 2027)",
+        help="Path to acad.exe (default: AutoCAD 2028 / Yukon Beta)",
     )
     ap.add_argument(
         "--log",

@@ -2,20 +2,20 @@
 """Build the latest PyRx ARX/BRX/ZRX/GRX module + RxLoader for the CAD hosts.
 
 One command per host (or all at once). Resolves MSBuild via vswhere (or a
-known VS 2022/2019 path), builds ``PyRxCore/<core>.vcxproj`` and then
+known VS 2026/2022 path), builds ``PyRxCore/<core>.vcxproj`` and then
 ``PyRxLoader/<loader>.vcxproj`` with ``-p:SolutionDir`` set (required for the
 ``$(SolutionDir)\\Bin\\...`` output layout), and finally verifies the expected
 ``.arx``/``.brx``/``.zrx``/``.grx`` files landed in ``Bin/<core>/x64/<Config>/``.
 
-Hosts (latest version of each CAD on this machine):
-    acad  AutoCAD 2027   PyRx26.0   + RxLoader26.0   (.arx)  needs env ARX2027
+Hosts (latest version of each CAD on this machine; only the latest is built):
+    acad  AutoCAD 2028   PyRx27.0   + RxLoader27.0   (.arx)  needs env ARX2028
     bcad  BricsCAD V27   PyRxV27.0  + RxLoaderV27.0  (.brx)  needs env BRX27
     zcad  ZWCAD 2027     PyRxZ27.0  + RxLoaderZ27.0  (.zrx)  needs env ZRX2027
     gcad  GstarCAD 2027  PyRxG27.0  + RxLoaderG27.0  (.grx)  needs env GRX27
 
 Usage (run from anywhere; paths resolve relative to this file):
     python AI/build_pyrx.py                 # build ALL hosts, Debug|x64
-    python AI/build_pyrx.py acad            # AutoCAD 2027 only
+    python AI/build_pyrx.py acad            # AutoCAD 2028 only (v145 / VS 2026)
     python AI/build_pyrx.py bcad zcad       # any subset
     python AI/build_pyrx.py acad --config Release
     python AI/build_pyrx.py acad --rebuild  # clean + rebuild
@@ -25,6 +25,11 @@ Usage (run from anywhere; paths resolve relative to this file):
 Notes:
 - Builds are incremental: if no headers changed, a rebuild finishes in seconds.
 - MSBuild output streams live to the console.
+- PyRx27.0 / RxLoader27.0 pin PlatformToolset v145, so `acad` needs
+  Visual Studio 2026 (v18) with the C++ workload; the tool selects VS 2026
+  MSBuild for it automatically. All other hosts pin v143 and prefer VS 2022.
+  Mixing `acad` with other hosts in one run builds each group with its own
+  suitable MSBuild.
 - Exit code: 0 = every requested host built and its outputs were verified;
   1 = build failed or outputs missing; 2 = environment problem (MSBuild/env var).
 """
@@ -43,10 +48,10 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
 
 HOSTS: dict[str, dict] = {
-    "acad": dict(label="AutoCAD 2027", core="PyRx26.0", loader="RxLoader26.0", ext=".arx", sdk_env="ARX2027"),
-    "bcad": dict(label="BricsCAD V27", core="PyRxV27.0", loader="RxLoaderV27.0", ext=".brx", sdk_env="BRX27"),
-    "zcad": dict(label="ZWCAD 2027", core="PyRxZ27.0", loader="RxLoaderZ27.0", ext=".zrx", sdk_env="ZRX2027"),
-    "gcad": dict(label="GstarCAD 2027", core="PyRxG27.0", loader="RxLoaderG27.0", ext=".grx", sdk_env="GRX27"),
+    "acad": dict(label="AutoCAD 2028", core="PyRx27.0", loader="RxLoader27.0", ext=".arx", sdk_env="ARX2028", vs_major=18),
+    "bcad": dict(label="BricsCAD V27", core="PyRxV27.0", loader="RxLoaderV27.0", ext=".brx", sdk_env="BRX27", vs_major=17),
+    "zcad": dict(label="ZWCAD 2027", core="PyRxZ27.0", loader="RxLoaderZ27.0", ext=".zrx", sdk_env="ZRX2027", vs_major=17),
+    "gcad": dict(label="GstarCAD 2027", core="PyRxG27.0", loader="RxLoaderG27.0", ext=".grx", sdk_env="GRX27", vs_major=17),
 }
 
 VS_EDITIONS = ("Community", "Professional", "Enterprise", "BuildTools")
@@ -61,11 +66,13 @@ def _msbuild_candidate(installation_path: str) -> Path | None:
     return candidate if candidate.is_file() else None
 
 
-def find_msbuild(cli_path: str | None) -> Path:
+def find_msbuild(cli_path: str | None, prefer_major: int | None = None) -> Path:
     """Locate MSBuild.exe: explicit --msbuild, then vswhere, then known VS paths.
 
-    Prefers VS 2022 (v17): the projects pin PlatformToolset v143. Newer VS
-    (e.g. v18) also ships v143 but 2022 is the safe default for this repo.
+    Prefers VS 2022 (v17): most projects pin PlatformToolset v143. PyRx27.0 /
+    RxLoader27.0 pin v145, so callers pass ``prefer_major=18`` for them to
+    pick VS 2026 first. Newer VS (v18) also ships v143, so preferring it
+    never breaks the v143 hosts.
     """
     if cli_path:
         p = Path(cli_path).expanduser()
@@ -94,12 +101,13 @@ def find_msbuild(cli_path: str | None) -> Path:
             ).stdout
             instances = json.loads(out or "[]")
 
-            # Order: VS 2022 (17.x) first, then VS 2026 (18.x), then VS 2019 (16.x).
+            # Preferred major first, then VS 2022 (17.x), VS 2026 (18.x), VS 2019 (16.x).
             def rank(i: dict) -> tuple:
                 v = i.get("installationVersion", "0")
                 major = int(v.split(".")[0]) if v else 0
-                group = {17: 0, 18: 1, 16: 2}.get(major, 3)
-                return (group, v)
+                if prefer_major is not None and major == prefer_major:
+                    return (0, 0, v)
+                return (1, {17: 0, 18: 1, 16: 2}.get(major, 3), v)
 
             instances.sort(key=rank)
             for inst in instances:
@@ -109,16 +117,17 @@ def find_msbuild(cli_path: str | None) -> Path:
         except (subprocess.SubprocessError, OSError, ValueError):
             pass
 
-    # 2) Known install locations, 2022 first (v143 toolset), then 2019.
+    # 2) Known install locations: preferred major first, then 2022, then 2019.
+    years = ("18", "2022", "2019") if prefer_major == 18 else ("2022", "2019")
     for root in VS_INSTALL_ROOTS:
-        for year in ("2022", "2019"):
+        for year in years:
             for edition in VS_EDITIONS:
                 mb = _msbuild_candidate(str(root / year / edition))
                 if mb:
                     return mb
 
     raise SystemExit(
-        "Could not find MSBuild.exe (Visual Studio 2022/2019 with the C++ workload).\n"
+        "Could not find MSBuild.exe (Visual Studio 2026/2022/2019 with the C++ workload).\n"
         "Install the 'Desktop development with C++' workload or pass --msbuild <path>."
     )
 
@@ -196,8 +205,6 @@ def main(argv: list[str] | None = None) -> int:
 
     hosts = args.hosts if args.hosts else list(HOSTS)
 
-    msbuild = find_msbuild(args.msbuild)
-    print(f"MSBuild : {msbuild}")
     print(f"Repo    : {REPO_ROOT}")
     print("Hosts   : " + ", ".join(h + " (" + HOSTS[h]["label"] + ")" for h in hosts))
     print(f"Config  : {args.config}|{args.platform}{'  [rebuild]' if args.rebuild else ''}")
@@ -219,22 +226,32 @@ def main(argv: list[str] | None = None) -> int:
         print("Set them (see BUILDENV.txt) and re-run.")
         return 2
 
-    failures = []
+    # Group by required VS major: `acad` pins v145 (VS 2026), the rest pin
+    # v143 (VS 2022). Resolve one MSBuild per group; an explicit --msbuild
+    # overrides the selection for every group.
+    groups: dict[int, list[str]] = {}
     for h in hosts:
-        host = HOSTS[h]
-        print(f"\n=== {h}: {host['label']} -> {host['core']}{host['ext']} + {host['loader']}{host['ext']} ===")
-        rc = run_project(msbuild, h, host, f"PyRxCore\\{host['core']}.vcxproj", args)
-        if rc != 0:
-            failures.append(h)
-            print(f"    [{h}] BUILD FAILED (core project); skipping loader + verification.")
-            continue
-        rc = run_project(msbuild, h, host, f"PyRxLoader\\{host['loader']}.vcxproj", args)
-        if rc != 0:
-            failures.append(h)
-            print(f"    [{h}] BUILD FAILED (loader project).")
-            continue
-        if not args.dry_run:
-            verify_outputs(h, host, args.config, args.platform)
+        groups.setdefault(HOSTS[h].get("vs_major", 17), []).append(h)
+
+    failures = []
+    for vs_major, group_hosts in groups.items():
+        msbuild = find_msbuild(args.msbuild, prefer_major=None if args.msbuild else vs_major)
+        print(f"MSBuild : {msbuild}  (VS major {vs_major})")
+        for h in group_hosts:
+            host = HOSTS[h]
+            print(f"\n=== {h}: {host['label']} -> {host['core']}{host['ext']} + {host['loader']}{host['ext']} ===")
+            rc = run_project(msbuild, h, host, f"PyRxCore\\{host['core']}.vcxproj", args)
+            if rc != 0:
+                failures.append(h)
+                print(f"    [{h}] BUILD FAILED (core project); skipping loader + verification.")
+                continue
+            rc = run_project(msbuild, h, host, f"PyRxLoader\\{host['loader']}.vcxproj", args)
+            if rc != 0:
+                failures.append(h)
+                print(f"    [{h}] BUILD FAILED (loader project).")
+                continue
+            if not args.dry_run:
+                verify_outputs(h, host, args.config, args.platform)
 
     print("\n" + "=" * 60)
     if failures:

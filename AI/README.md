@@ -17,14 +17,14 @@ MSBuild (Visual Studio 2022, toolset v143). Output lands in `Bin/<core>/x64/<Con
 
 | host | CAD | core project | loader project | Debug x64 output |
 |------|-----|--------------|----------------|------------------|
-| `acad` | AutoCAD 2027 | PyRx26.0 | RxLoader26.0 | `Bin/PyRx26.0/x64/Debug/PyRx26.0.arx` + `RxLoader26.0.arx` + `pyrx_onload.py` |
+| `acad` | AutoCAD 2028 (Yukon Beta) | PyRx27.0 | RxLoader27.0 | `Bin/PyRx27.0/x64/Debug/PyRx27.0.arx` + `RxLoader27.0.arx` + `pyrx_onload.py` |
 | `bcad` | BricsCAD V27 | PyRxV27.0 | RxLoaderV27.0 | `Bin/PyRxV27.0/x64/Debug/PyRxV27.0.brx` + loader |
 | `zcad` | ZWCAD 2027 | PyRxZ27.0 | RxLoaderZ27.0 | `Bin/PyRxZ27.0/x64/Debug/PyRxZ27.0.zrx` + loader |
 | `gcad` | GstarCAD 2027 | PyRxG27.0 | RxLoaderG27.0 | `Bin/PyRxG27.0/x64/Debug/PyRxG27.0.grx` + loader |
 
 ```bash
 python AI/build_pyrx.py                 # ALL hosts, Debug|x64
-python AI/build_pyrx.py acad            # AutoCAD 2027 only (the unit-test autoload host)
+python AI/build_pyrx.py acad            # AutoCAD 2028 only (the unit-test autoload host)
 python AI/build_pyrx.py bcad zcad       # any subset (host names are case-insensitive)
 python AI/build_pyrx.py acad --config Release
 python AI/build_pyrx.py acad --rebuild  # clean + rebuild
@@ -33,25 +33,30 @@ python AI/build_pyrx.py --msbuild "C:\...\MSBuild.exe"   # override MSBuild disc
 ```
 
 Notes:
-- Only the **latest** version per CAD is built (PyRx26.0 = AutoCAD 2027; V27.0/Z27.0/G27.0 =
-  the 2027 releases of Brics/Zw/Gstar). Older versions exist in the sln but aren't built here.
-- SDK paths come from env vars `ARX2027`, `BRX27`, `ZRX2027`, `GRX27` (see `BUILDENV.txt`);
+- Only the **latest** version per CAD is built (`acad` → PyRx27.0 = AutoCAD 2028;
+  V27.0/Z27.0/G27.0 = the 2027 releases of Brics/Zw/Gstar). Older versions exist in the sln
+  but aren't built here. There is no separate `acad28` host — `acad` is 2028.
+- SDK paths come from env vars `ARX2028`, `BRX27`, `ZRX2027`, `GRX27` (see `BUILDENV.txt`);
   the tool checks them up front and fails with a clear message if one is missing/wrong.
 - Builds are **incremental**: seconds when nothing changed; a few minutes when a header
   changed (the core project compiles ~100 .cpp files). MSBuild output streams live.
-- Needs Visual Studio 2022 (2026 also works) with the *Desktop development with C++*
-  workload. The tool finds MSBuild via vswhere and prefers VS 2022 (projects pin toolset v143).
-- Manual MSBuild equivalent, one project at a time (from the repo root):
+- `acad` (PyRx27.0/RxLoader27.0) pins PlatformToolset **v145** and needs **Visual Studio 2026**
+  (v18) with the *Desktop development with C++* workload. The other hosts pin v143 and prefer
+  VS 2022. The tool finds MSBuild via vswhere and picks VS 2026 for `acad` and VS 2022 for
+  the rest (mixed runs build each group with its own MSBuild; VS 2026 also ships v143).
+- Manual MSBuild equivalent, one project at a time (from the repo root; use the VS 2026
+  MSBuild for `acad`):
   ```
-  MSBuild.exe PyRxCore\PyRx26.0.vcxproj  -p:Configuration=Debug -p:Platform=x64 -p:SolutionDir="M:\Dev\Projects\PyRxGit\"
-  MSBuild.exe PyRxLoader\RxLoader26.0.vcxproj -p:Configuration=Debug -p:Platform=x64 -p:SolutionDir="M:\Dev\Projects\PyRxGit\"
+  MSBuild.exe PyRxCore\PyRx27.0.vcxproj  -p:Configuration=Debug -p:Platform=x64 -p:SolutionDir="M:\Dev\Projects\PyRxGit\"
+  MSBuild.exe PyRxLoader\RxLoader27.0.vcxproj -p:Configuration=Debug -p:Platform=x64 -p:SolutionDir="M:\Dev\Projects\PyRxGit\"
   ```
   `-p:SolutionDir` (absolute, trailing `\`) is **required** — `OutDir` is
   `$(SolutionDir)Bin\...` and is empty when building a vcxproj outside the solution.
 - Git Bash mangles MSBuild `/t:`-style switches (MSYS path conversion) — use the dash form
   (`-t:`, `-p:`) there, or run from cmd/PowerShell. Python's subprocess is unaffected.
-- AutoCAD 2027 autoloads the unit tests from `Bin\PyRx26.0\x64\Debug\` — rebuild after any
-  C++ change, then re-run `AI/run_pyrx_tests.py`.
+- AutoCAD 2028 (Yukon Beta, `ACAD_EXE` in `tests/.env`) autoloads the unit tests from
+  `Bin\PyRx27.0\x64\Debug\` via the startup suite — rebuild after any C++ change, then
+  re-run `AI/run_pyrx_tests.py`.
 
 ## Generating `.pyi` stubs (AutoCAD / ARX)
 
@@ -64,8 +69,8 @@ python AI/autocad_run.py -m AI/ai_generate_arx_stubs.py --wait 180 --expect True
 python AI/run_pyrx_tests.py --hosts acad --pyinit 0x1 --no-slow -k <Class>        # 3. tests
 ```
 
-The stub command (run from the repo root) launches AutoCAD 2027 with
-`AI/ai_generate_arx_stubs.py` via `/ld`. On `OnPyLoadDwg` the routine loads the repo-root
+The stub command (run from the repo root) launches AutoCAD 2028 (Yukon Beta, the
+`autocad_run.py` default) with `AI/ai_generate_arx_stubs.py` via `/ld`. On `OnPyLoadDwg` the routine loads the repo-root
 `gen_pyi.py` directly (path derived from `__file__`, not the process CWD) and calls
 `runARX()`, which rewrites the 11 ARX stubs in `pyrx/` (`PyAp` … `PySm`) and runs
 `ruff check --fix` / `ruff format` / `mypy` on each. Per-file ruff/mypy failures are logged
@@ -77,15 +82,15 @@ Success criteria (verified):
   `sentinel PySm.pyi` lines with `after_ns > before_ns`, then a bare `True` — the routine
   only logs `True` once both sentinel timestamps advanced, i.e. `runARX()` actually wrote
   stubs and ran to completion. `autocad_run.py` then closes AutoCAD and exits `0`
-  (`1` = `True` never appeared, `2` = AutoCAD 2027 already running — use `--force` to kill
-  that version only, `3` = module / `acad.exe` / log not found).
+   (`1` = `True` never appeared, `2` = AutoCAD 2028 already running — use `--force` to kill
+   that version only, `3` = module / `acad.exe` / log not found).
 - Confirm afterwards with `git status --short pyrx/` / `git diff pyrx/*.pyi` (files rewritten
   byte-identically do not show) or by checking the `pyrx/PyDb.pyi` timestamp.
 
 Notes / gotchas:
 
 - Generation itself takes ~6 s; `--wait 180` is mostly AutoCAD startup. No other AutoCAD
-  2027 instance may be running, or the run exits `2` before launching.
+  2028 (Yukon Beta) instance may be running, or the run exits `2` before launching.
 - ARX/AutoCAD only (`runARX`): the BRX-only stubs (`PyBrx*.pyi`) are left untouched.
   `gen_pyi.py` also has `runBRX` / `GEN_PYI_BRX`, but there is no AI routine for it yet.
 
@@ -137,8 +142,9 @@ python AI/run_pyrx_tests.py -k Face --pytest-args "--tb=short -q"       # extra 
     **twice**: once in "command context" (`-m "not slow and not appctx"`) and once in
     "application context" (`-m "appctx and not slow"`).
 - Output is captured to **`tests/output/test_<HOST>_<YYYY_MM_DD_HH_MM_SS>.log`** (plain pytest text, `-vv`).
-  On this machine the AutoCAD 2027 host id is **`ARX26`** (e.g. `test_ARX26_2026_10_31_14_50_44.log`),
-  NOT `ACAD` — match with `test_*.log` when picking the newest file.
+  On this machine the AutoCAD 2028 (Yukon Beta) host id is **`ARX27`**
+  (e.g. `test_ARX27_2026_12_29_08_08_39.log`), NOT `ACAD` — match with
+  `test_*.log` when picking the newest file.
 - The runner quits AutoCAD when done (`_QUIT _Y` in the script).
 
 ## How to know the run is finished
@@ -203,8 +209,8 @@ Use the helper: `python AI/parse_test_output.py [substring]`
   (Debug or Release, x64). See "Building PyRx" above.
 - `run_pyrx_tests.py` — **recommended** blocking runner: launches the CAD host, blocks until it
   exits, evaluates every host log, prints a PASS/FAIL verdict + exit code. See "Quick start" above.
-- `autocad_run.py` — launch AutoCAD 2027 with a Python module via `/ld`, wait for expected
-  text in `AI/ai_run.log`, then close it. Used by the stub generator below.
+- `autocad_run.py` — launch AutoCAD 2028 (Yukon Beta) with a Python module via `/ld`, wait for
+  expected text in `AI/ai_run.log`, then close it. Used by the stub generator below.
 - `ai_generate_arx_stubs.py` — PyRx module loaded by `autocad_run.py`; regenerates the ARX
   `.pyi` stubs via `gen_pyi.runARX()` and verifies the `PyDb`/`PySm` timestamps. See
   "Generating `.pyi` stubs" above.
