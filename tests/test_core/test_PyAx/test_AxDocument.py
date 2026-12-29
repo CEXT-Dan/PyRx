@@ -1,11 +1,8 @@
 from __future__ import annotations
 
-import tempfile
-from pathlib import Path
-
 import pytest
 
-from pyrx import Ap, Ax
+from pyrx import Ap, Ax, Ge
 from tests import MEDIA_DIR
 
 
@@ -30,6 +27,7 @@ class TestAxDocument:
         assert axDoc.startUndoMark() is None
         assert axDoc.endUndoMark() is None
 
+    #fails in non SDI mode
     @pytest.mark.known_failure_ARX
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_GRX
@@ -80,10 +78,14 @@ class TestAxDocument:
         axDocs = axApp.documents()
         doc = axDocs.add()
         count = axDocs.count()
-        doc.setVariable("osmode", 191)
-        path = Path(tempfile.mkdtemp(prefix="pyrx_axdoc_")) / "closed.dwg"
+        # Close(SaveChanges, FileName) only writes the file when the
+        # drawing has changes, so add an entity to dirty the drawing.
+        doc.modelSpace().addCircle(Ge.Point3d(0, 0, 0), 5)
+        path = MEDIA_DIR / "closed.dwg"
+        path.unlink(missing_ok=True)
         doc.close(True, str(path))
         assert axDocs.count() == count - 1
+        assert path.is_file()
 
     def test_close_too_many_arguments(self):
         axApp = Ap.Application.acadApplication()
