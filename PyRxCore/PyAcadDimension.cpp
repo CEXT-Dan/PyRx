@@ -1726,7 +1726,9 @@ void makePyAcadDimDiametricWrapper()
         .def("altUnitsPrecision", &PyAcadDimDiametric::altUnitsPrecision, DS.ARGS())
         .def("setAltUnitsPrecision", &PyAcadDimDiametric::setAltUnitsPrecision, DS.ARGS({ "precision_type: PyAx.AcDimPrecision" }))
         .def("altUnitsScale", &PyAcadDimDiametric::altUnitsScale, DS.ARGS())
-        .def("setAltUnitsScale", &PyAcadDimDiametric::setAltUnitsScale, DS.ARGS({ "scale_flag: bool" }))
+        .def("setAltUnitsScale", &PyAcadDimDiametric::setAltUnitsScale, DS.ARGS({ "scale_factor: float" }))
+        .def("altRoundDistance", &PyAcadDimDiametric::altRoundDistance, DS.ARGS())
+        .def("setAltRoundDistance", &PyAcadDimDiametric::setAltRoundDistance, DS.ARGS({ "distance: float" }))
         .def("altTolerancePrecision", &PyAcadDimDiametric::altTolerancePrecision, DS.ARGS())
         .def("setAltTolerancePrecision", &PyAcadDimDiametric::setAltTolerancePrecision, DS.ARGS({ "tolerance_precision: PyAx.AcDimPrecision" }))
         .def("altUnitsFormat", &PyAcadDimDiametric::altUnitsFormat, DS.ARGS())
@@ -1859,6 +1861,16 @@ double PyAcadDimDiametric::altUnitsScale() const
 void PyAcadDimDiametric::setAltUnitsScale(double val) const
 {
     impObj()->SetAltUnitsScale(val);
+}
+
+double PyAcadDimDiametric::altRoundDistance() const
+{
+    return impObj()->GetAltRoundDistance();
+}
+
+void PyAcadDimDiametric::setAltRoundDistance(double val) const
+{
+    impObj()->SetAltRoundDistance(val);
 }
 
 PyAcDimPrecision PyAcadDimDiametric::altTolerancePrecision() const

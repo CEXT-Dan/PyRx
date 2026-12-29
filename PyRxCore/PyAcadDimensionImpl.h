@@ -323,6 +323,8 @@ public:
     void                    SetAltUnitsPrecision(PyAcDimPrecision val) const;
     double                  GetAltUnitsScale() const;
     void                    SetAltUnitsScale(double val) const;
+    double                  GetAltRoundDistance() const;
+    void                    SetAltRoundDistance(double val) const;
     PyAcDimPrecision        GetAltTolerancePrecision() const;
     void                    SetAltTolerancePrecision(PyAcDimPrecision val) const;
     PyAcDimUnits            GetAltUnitsFormat() const;

@@ -1771,6 +1771,18 @@ void PyIAcadDimDiametricImpl::SetAltUnitsScale(double val) const
     PyThrowBadHr(impObj()->put_AltUnitsScale(val));
 }
 
+double PyIAcadDimDiametricImpl::GetAltRoundDistance() const
+{
+    double rtval = 0.0;
+    PyThrowBadHr(impObj()->get_AltRoundDistance(&rtval));
+    return rtval;
+}
+
+void PyIAcadDimDiametricImpl::SetAltRoundDistance(double val) const
+{
+    PyThrowBadHr(impObj()->put_AltRoundDistance(val));
+}
+
 PyAcDimPrecision PyIAcadDimDiametricImpl::GetAltTolerancePrecision() const
 {
     AcDimPrecision rtval = (AcDimPrecision)PyAcDimPrecision::pyacDimPrecisionOne;
@@ -2046,7 +2058,7 @@ bool PyIAcadDimDiametricImpl::GetAltSuppressZeroInches() const
 
 void PyIAcadDimDiametricImpl::SetAltSuppressZeroInches(bool val) const
 {
-    PyThrowBadHr(impObj()->put_AltSuppressZeroInches(val));
+    PyThrowBadHr(impObj()->put_AltSuppressZeroInches(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimDiametricImpl::GetAltToleranceSuppressLeadingZeros() const
@@ -2058,7 +2070,7 @@ bool PyIAcadDimDiametricImpl::GetAltToleranceSuppressLeadingZeros() const
 
 void PyIAcadDimDiametricImpl::SetAltToleranceSuppressLeadingZeros(bool val) const
 {
-    PyThrowBadHr(impObj()->put_AltToleranceSuppressLeadingZeros(val));
+    PyThrowBadHr(impObj()->put_AltToleranceSuppressLeadingZeros(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimDiametricImpl::GetAltToleranceSuppressTrailingZeros() const
@@ -2070,7 +2082,7 @@ bool PyIAcadDimDiametricImpl::GetAltToleranceSuppressTrailingZeros() const
 
 void PyIAcadDimDiametricImpl::SetAltToleranceSuppressTrailingZeros(bool val) const
 {
-    PyThrowBadHr(impObj()->put_AltToleranceSuppressTrailingZeros(val));
+    PyThrowBadHr(impObj()->put_AltToleranceSuppressTrailingZeros(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimDiametricImpl::GetAltToleranceSuppressZeroFeet() const
@@ -2082,7 +2094,7 @@ bool PyIAcadDimDiametricImpl::GetAltToleranceSuppressZeroFeet() const
 
 void PyIAcadDimDiametricImpl::SetAltToleranceSuppressZeroFeet(bool val) const
 {
-    PyThrowBadHr(impObj()->put_AltToleranceSuppressZeroFeet(val));
+    PyThrowBadHr(impObj()->put_AltToleranceSuppressZeroFeet(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimDiametricImpl::GetAltToleranceSuppressZeroInches() const
@@ -2094,7 +2106,7 @@ bool PyIAcadDimDiametricImpl::GetAltToleranceSuppressZeroInches() const
 
 void PyIAcadDimDiametricImpl::SetAltToleranceSuppressZeroInches(bool val) const
 {
-    PyThrowBadHr(impObj()->put_AltToleranceSuppressZeroInches(val));
+    PyThrowBadHr(impObj()->put_AltToleranceSuppressZeroInches(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimDiametricImpl::GetSuppressZeroFeet() const
@@ -2106,7 +2118,7 @@ bool PyIAcadDimDiametricImpl::GetSuppressZeroFeet() const
 
 void PyIAcadDimDiametricImpl::SetSuppressZeroFeet(bool val) const
 {
-    PyThrowBadHr(impObj()->put_SuppressZeroFeet(val));
+    PyThrowBadHr(impObj()->put_SuppressZeroFeet(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimDiametricImpl::GetSuppressZeroInches() const
@@ -2118,7 +2130,7 @@ bool PyIAcadDimDiametricImpl::GetSuppressZeroInches() const
 
 void PyIAcadDimDiametricImpl::SetSuppressZeroInches(bool val) const
 {
-    PyThrowBadHr(impObj()->put_SuppressZeroInches(val));
+    PyThrowBadHr(impObj()->put_SuppressZeroInches(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimDiametricImpl::GetToleranceSuppressZeroFeet() const
@@ -2130,7 +2142,7 @@ bool PyIAcadDimDiametricImpl::GetToleranceSuppressZeroFeet() const
 
 void PyIAcadDimDiametricImpl::SetToleranceSuppressZeroFeet(bool val) const
 {
-    PyThrowBadHr(impObj()->put_ToleranceSuppressZeroFeet(val));
+    PyThrowBadHr(impObj()->put_ToleranceSuppressZeroFeet(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimDiametricImpl::GetToleranceSuppressZeroInches() const
@@ -2142,7 +2154,7 @@ bool PyIAcadDimDiametricImpl::GetToleranceSuppressZeroInches() const
 
 void PyIAcadDimDiametricImpl::SetToleranceSuppressZeroInches(bool val) const
 {
-    PyThrowBadHr(impObj()->put_ToleranceSuppressZeroInches(val));
+    PyThrowBadHr(impObj()->put_ToleranceSuppressZeroInches(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 PyAcLineWeight PyIAcadDimDiametricImpl::GetDimensionLineWeight() const
