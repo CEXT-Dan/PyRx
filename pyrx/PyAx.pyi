@@ -238,6 +238,7 @@ acDegreesUnknown: AcRotationAngle  # -1
 acDemandLoadDisabled: AcXRefDemandLoad  # 0
 acDemandLoadEnabled: AcXRefDemandLoad  # 1
 acDemandLoadEnabledWithCopy: AcXRefDemandLoad  # 2
+acDgnUnderlay: AcEntityName  # 47
 acDiagonal: AcDimFractionType  # 1
 acDim3PointAngular: AcEntityName  # 41
 acDimAligned: AcEntityName  # 9
@@ -280,6 +281,7 @@ acDrawContentFirst: AcDrawMLeaderOrderType  # 0
 acDrawLeaderFirst: AcDrawMLeaderOrderType  # 1
 acDrawLeaderHeadFirst: AcDrawLeaderOrderType  # 0
 acDrawLeaderTailFirst: AcDrawLeaderOrderType  # 1
+acDwfUnderlay: AcEntityName  # 46
 acEdRepeatLastCommand: AcDrawingAreaSCMEdit  # 0
 acEdSCM: AcDrawingAreaSCMEdit  # 1
 acEllipse: AcEntityName  # 16
@@ -293,6 +295,7 @@ acExtendNone: AcExtendOption  # 0
 acExtendOtherEntity: AcExtendOption  # 2
 acExtendThisEntity: AcExtendOption  # 1
 acExtents: AcPlotType  # 1
+acExternalReference: AcEntityName  # 42
 acFirstExtensionLine: AcDimHorizontalJustification  # 1
 acFit: AcSplineMethodType  # 0
 acFitCurvePoly: AcPolylineType  # 1
@@ -451,6 +454,7 @@ acNoUnits: AcDynamicBlockReferencePropertyUnitsType  # 0
 acNoneContent: AcMLeaderContentType  # 0
 acNorm: AcWindowState  # 1
 acNotStacked: AcDimFractionType  # 2
+acNurbSurface: AcEntityName  # 51
 acOCS: AcCoordinateSystem  # 4
 acOQGraphics: AcOleQuality  # 2
 acOQHighPhoto: AcOleQuality  # 4
@@ -467,6 +471,7 @@ acPaperSpaceDCS: AcCoordinateSystem  # 3
 acParseOptionNone: AcParseOption  # 0
 acPartialMenuGroup: AcMenuGroupType  # 1
 acPartialPreview: AcPreviewMode  # 0
+acPdfUnderlay: AcEntityName  # 50
 acPenWidth013: AcISOPenWidth  # 13
 acPenWidth018: AcISOPenWidth  # 18
 acPenWidth025: AcISOPenWidth  # 25
@@ -487,6 +492,7 @@ acPolyline: AcEntityName  # 23
 acPolyline2d: AcEntityName  # 23
 acPolyline3d: AcEntityName  # 2
 acPolylineLight: AcEntityName  # 24
+acPolymesh: AcEntityName  # 25
 acPreferenceClassic: AcKeyboardAccelerator  # 1
 acPreserveMtextFormat: AcParseOption  # 2
 acPrinterAlertOnce: AcPrinterSpoolAlert  # 1
@@ -526,7 +532,7 @@ acScale: AcCellProperty  # 16
 acScaleToFit: AcPlotScale  # 0
 acScientific: AcUnits  # 1
 acSecondExtensionLine: AcDimHorizontalJustification  # 2
-acSection: AcEntityName  # 51
+acSection: AcEntityName  # 53
 acSectionGenerationDestinationFile: AcSectionGeneration  # 64
 acSectionGenerationDestinationNewBlock: AcSectionGeneration  # 16
 acSectionGenerationDestinationReplaceBlock: AcSectionGeneration  # 32
@@ -555,6 +561,7 @@ acSelectionSetLast: AcSelect  # 4
 acSelectionSetWindow: AcSelect  # 0
 acSelectionSetWindowPolygon: AcSelect  # 6
 acSetDefaultFormat: AcParseOption  # 1
+acShape: AcEntityName  # 29
 acShow: AcSplineFrameType  # 0
 acSimple3DPoly: Ac3DPolylineType  # 0
 acSimpleMesh: AcPolymeshType  # 0
@@ -569,7 +576,7 @@ acStraightLeader: AcMLeaderType  # 1
 acString: AcValueDataType  # 4
 acSubDMesh: AcEntityName  # 49
 acSubtraction: AcBooleanType  # 2
-acSurface: AcEntityName  # 50
+acSurface: AcEntityName  # 52
 acSymAbove: AcDimArcLengthSymbol  # 1
 acSymInFront: AcDimArcLengthSymbol  # 0
 acSymNone: AcDimArcLengthSymbol  # 2
@@ -1046,6 +1053,7 @@ class AcEntityName(_BoostPythonEnum):
     acPolygonMesh: ClassVar[Self]  # 25
     acPolyfaceMesh: ClassVar[Self]  # 39
     acRegion: ClassVar[Self]  # 28
+    acShape: ClassVar[Self]  # 29
     acRaster: ClassVar[Self]  # 26
     acRay: ClassVar[Self]  # 27
     acSolid: ClassVar[Self]  # 30
@@ -1061,13 +1069,19 @@ class AcEntityName(_BoostPythonEnum):
     acPolyline3d: ClassVar[Self]  # 2
     acDim3PointAngular: ClassVar[Self]  # 41
     acLightWeightPolyline: ClassVar[Self]  # 24
+    acPolymesh: ClassVar[Self]  # 25
+    acExternalReference: ClassVar[Self]  # 42
     acTable: ClassVar[Self]  # 43
     acDimArcLength: ClassVar[Self]  # 44
     acDimRadialLarge: ClassVar[Self]  # 45
+    acDwfUnderlay: ClassVar[Self]  # 46
+    acDgnUnderlay: ClassVar[Self]  # 47
     acMLeader: ClassVar[Self]  # 48
     acSubDMesh: ClassVar[Self]  # 49
-    acSurface: ClassVar[Self]  # 50
-    acSection: ClassVar[Self]  # 51
+    acPdfUnderlay: ClassVar[Self]  # 50
+    acNurbSurface: ClassVar[Self]  # 51
+    acSurface: ClassVar[Self]  # 52
+    acSection: ClassVar[Self]  # 53
 
 class AcExtendOption(_BoostPythonEnum):
     acExtendNone: ClassVar[Self]  # 0

@@ -120,6 +120,37 @@ class TestAxEntity:
         line.highlight(True)
         line.highlight(False)
 
+    def test_color(self):
+        axSpace = self.axDoc.modelSpace()
+        line = axSpace.addLine(Ge.Point3d(0, 0, 0), Ge.Point3d(100, 0, 0))
+        line.setColor(Ax.AcColor.acRed)
+        assert line.color() == Ax.AcColor.acRed
+        line.setColor(Ax.AcColor.acBlue)
+        assert line.color() == Ax.AcColor.acBlue
+
+    def test_entity_type(self):
+        axSpace = self.axDoc.modelSpace()
+        line = axSpace.addLine(Ge.Point3d(0, 0, 0), Ge.Point3d(100, 0, 0))
+        assert line.entityType() == Ax.AcEntityName.acLine
+        assert int(line.entityType()) == 19
+        circle = axSpace.addCircle(Ge.Point3d(0, 0, 0), 10)
+        assert circle.entityType() == Ax.AcEntityName.acCircle
+        section = axSpace.addSection(
+            Ge.Point3d(0, 0, 0), Ge.Point3d(100, 100, 0), Ge.Vector3d.kZAxis
+        )
+        assert section.entityType() == Ax.AcEntityName.acSection
+        # SDK values must stay SDK-correct; PyRx-only types get unique
+        # values above 51 and must not collide with 50/51.
+        assert int(Ax.AcEntityName.acShape) == 29
+        assert int(Ax.AcEntityName.acExternalReference) == 42
+        assert int(Ax.AcEntityName.acDwfUnderlay) == 46
+        assert int(Ax.AcEntityName.acDgnUnderlay) == 47
+        assert int(Ax.AcEntityName.acPdfUnderlay) == 50
+        assert int(Ax.AcEntityName.acNurbSurface) == 51
+        assert int(Ax.AcEntityName.acSurface) == 52
+        assert int(Ax.AcEntityName.acSection) == 53
+        assert int(section.entityType()) != int(Ax.AcEntityName.acNurbSurface)
+
     def test_entity_visible(self):
         axSpace = self.axDoc.modelSpace()
         line = axSpace.addLine(Ge.Point3d(0, 0, 0), Ge.Point3d(100, 0, 0))

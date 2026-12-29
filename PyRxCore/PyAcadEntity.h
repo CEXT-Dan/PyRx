@@ -90,6 +90,7 @@ enum class AcEntityNameNative : int
     acRaster = 26,
     acRay = 27,
     acRegion = 28,
+    acShape = 29,
     acSolid = 30,
     acSpline = 31,
     acText = 32,
@@ -102,6 +103,7 @@ enum class AcEntityNameNative : int
     acPolyfaceMesh = 39,
     acMline = 40,
     acDim3PointAngular = 41,
+    acExternalReference = 42,
     acTable = 43,
     acDimArcLength = 44,
     acDimRadialLarge = 45,
@@ -109,11 +111,16 @@ enum class AcEntityNameNative : int
     acDgnUnderlay = 47,
     acMLeader = 48,
     acSubDMesh = 49,
-    acSurface = 50,
-    acSection = 51,
+    acPdfUnderlay = 50,
+    acNurbSurface = 51,
+    // PyRx-only values: the SDK AcEntityName enum ends at 51, so these
+    // must not reuse 50/51 (acPdfUnderlay / acNurbSurface).
+    acSurface = 52,
+    acSection = 53,
     acPolyline2d = acPolyline,
     acPolyline3d = ac3dPolyline,
-    acLightWeightPolyline = 24
+    acLightWeightPolyline = 24,
+    acPolymesh = acPolygonMesh
 };
 
 

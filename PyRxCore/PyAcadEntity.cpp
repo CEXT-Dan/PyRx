@@ -2,6 +2,7 @@
 #include "PyAcadEntity.h"
 #include "PyAcadEntityImpl.h"
 #include "DbSection.h"
+#include "dbnurbsurf.h" // full AcDbNurbSurface definition (dbsurf.h only forward-declares it)
 
 #if defined(_GRXTARGET)
 #include "dbmleader.h"
@@ -333,6 +334,8 @@ AcEntityNameNative PyAcadEntity::entityType() const
         return AcEntityNameNative::acSection;
     if (pClass->isDerivedFrom(AcDbRasterImage::desc()))
         return AcEntityNameNative::acRaster;
+    if (pClass->isDerivedFrom(AcDbNurbSurface::desc()))
+        return AcEntityNameNative::acNurbSurface;
     if (pClass->isDerivedFrom(AcDbSurface::desc()))
         return AcEntityNameNative::acSurface;
     if (pClass->isDerivedFrom(AcDb3dSolid::desc()))
@@ -360,7 +363,70 @@ AcEntityNameNative PyAcadEntity::entityType() const
 #endif
     if (pClass->isDerivedFrom(AcDbArcDimension::desc()))
         return AcEntityNameNative::acDimArcLength;
-    return (AcEntityNameNative)impObj()->GetEntityType();
+    // Surfaces on all hosts (the _BRXTARGET branch above handles them
+    // earlier). AcDbNurbSurface derives from AcDbSurface, so check it first.
+    if (pClass->isDerivedFrom(AcDbNurbSurface::desc()))
+        return AcEntityNameNative::acNurbSurface;
+    if (pClass->isDerivedFrom(AcDbSurface::desc()))
+        return AcEntityNameNative::acSurface;
+    // COM EntityType returns SDK AcEntityName values. Map them explicitly:
+    // AcEntityNameNative keeps those values, but the PyRx-only acSurface /
+    // acSection (52/53) must never be reached by a raw cast of 50/51.
+    const long entityType = impObj()->GetEntityType();
+    switch (entityType)
+    {
+    case 1:  return AcEntityNameNative::ac3dFace;
+    case 2:  return AcEntityNameNative::ac3dPolyline;
+    case 3:  return AcEntityNameNative::ac3dSolid;
+    case 4:  return AcEntityNameNative::acArc;
+    case 5:  return AcEntityNameNative::acAttribute;
+    case 6:  return AcEntityNameNative::acAttributeReference;
+    case 7:  return AcEntityNameNative::acBlockReference;
+    case 8:  return AcEntityNameNative::acCircle;
+    case 9:  return AcEntityNameNative::acDimAligned;
+    case 10: return AcEntityNameNative::acDimAngular;
+    case 12: return AcEntityNameNative::acDimDiametric;
+    case 13: return AcEntityNameNative::acDimOrdinate;
+    case 14: return AcEntityNameNative::acDimRadial;
+    case 15: return AcEntityNameNative::acDimRotated;
+    case 16: return AcEntityNameNative::acEllipse;
+    case 17: return AcEntityNameNative::acHatch;
+    case 18: return AcEntityNameNative::acLeader;
+    case 19: return AcEntityNameNative::acLine;
+    case 21: return AcEntityNameNative::acMtext;
+    case 22: return AcEntityNameNative::acPoint;
+    case 23: return AcEntityNameNative::acPolyline;
+    case 24: return AcEntityNameNative::acPolylineLight;
+    case 25: return AcEntityNameNative::acPolygonMesh;
+    case 26: return AcEntityNameNative::acRaster;
+    case 27: return AcEntityNameNative::acRay;
+    case 28: return AcEntityNameNative::acRegion;
+    case 29: return AcEntityNameNative::acShape;
+    case 30: return AcEntityNameNative::acSolid;
+    case 31: return AcEntityNameNative::acSpline;
+    case 32: return AcEntityNameNative::acText;
+    case 33: return AcEntityNameNative::acTolerance;
+    case 34: return AcEntityNameNative::acTrace;
+    case 35: return AcEntityNameNative::acPViewport;
+    case 36: return AcEntityNameNative::acXline;
+    case 37: return AcEntityNameNative::acGroup;
+    case 38: return AcEntityNameNative::acMInsertBlock;
+    case 39: return AcEntityNameNative::acPolyfaceMesh;
+    case 40: return AcEntityNameNative::acMline;
+    case 41: return AcEntityNameNative::acDim3PointAngular;
+    case 42: return AcEntityNameNative::acExternalReference;
+    case 43: return AcEntityNameNative::acTable;
+    case 44: return AcEntityNameNative::acDimArcLength;
+    case 45: return AcEntityNameNative::acDimRadialLarge;
+    case 46: return AcEntityNameNative::acDwfUnderlay;
+    case 47: return AcEntityNameNative::acDgnUnderlay;
+    case 48: return AcEntityNameNative::acMLeader;
+    case 49: return AcEntityNameNative::acSubDMesh;
+    case 50: return AcEntityNameNative::acPdfUnderlay;
+    case 51: return AcEntityNameNative::acNurbSurface;
+    // Undefined / future SDK values: preserve the previous unnamed-enum behavior.
+    default: return (AcEntityNameNative)entityType;
+    }
 }
 
 PyAcColor PyAcadEntity::color() const
