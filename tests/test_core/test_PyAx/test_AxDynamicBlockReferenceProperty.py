@@ -29,6 +29,17 @@ class TestAxDynamicBlockReferenceProperty:
                 assert str(val.toString()) in values
         assert count == 4
 
+    def test_is_shown_and_units_type(self, db_dynblock: Db.Database):
+        blkref = self.get_dynamic_block(db_dynblock)
+        props = blkref.dynamicBlockProperties()
+        assert len(props) != 0
+        for prop in props:
+            assert isinstance(prop.isShown(), bool)
+            # The fixture's properties are visibility (string) parameters.
+            assert (
+                prop.unitsType() == Ax.AcDynamicBlockReferencePropertyUnitsType.acNoUnits
+            ), f"unitsType() returned {prop.unitsType()!r} for {prop.propertyName()!r}"
+
     def test_set(self, db_dynblock: Db.Database):
 
         val = Db.EvalVariant("Limit Switch Held Closed")

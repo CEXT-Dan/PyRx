@@ -3944,7 +3944,7 @@ void PyIAcadDynamicBlockReferencePropertyImpl::SetValue(const AcDbEvalVariant& v
 PyAcDynamicBlockReferencePropertyUnitsType PyIAcadDynamicBlockReferencePropertyImpl::GetUnitsType() const
 {
     AcDynamicBlockReferencePropertyUnitsType val = (AcDynamicBlockReferencePropertyUnitsType)PyAcDynamicBlockReferencePropertyUnitsType::pyacNoUnits;
-    impObj()->get_UnitsType(&val);
+    PyThrowBadHr(impObj()->get_UnitsType(&val));
     return (PyAcDynamicBlockReferencePropertyUnitsType)val;
 }
 
