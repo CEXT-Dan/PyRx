@@ -1619,6 +1619,11 @@ void makePyAcadDocumentWrapper()
         "- fileName: str, saType: PyAx.AcSaveAsType\n"
         "- fileName: str, saType: PyAx.AcSaveAsType, pr: PyAx.AcadSecurityParams\n";
 
+    constexpr const std::string_view closeOverloads = "Overloads:\n"
+        "- None: Any\n"
+        "- save_changes:bool\n"
+        "- save_changes:bool, file_name:str\n";
+
     PyDocString DS("AcadDocument");
     class_<PyAcadDocument, bases<PyAcadDatabase>>("AcadDocument", no_init)
         .def("plot", &PyAcadDocument::plot, DS.ARGS())
@@ -1651,6 +1656,7 @@ void makePyAcadDocumentWrapper()
         .def("setMSpace", &PyAcadDocument::setMSpace, DS.ARGS({ "enable:bool" }))
         .def("utility", &PyAcadDocument::utility, DS.ARGS())
         .def("open", &PyAcadDocument::open, DS.ARGS({ "full_path:str" }))
+        .def("newDoc", &PyAcadDocument::newDoc, DS.ARGS({ "path:str" }))
         .def("auditInfo", &PyAcadDocument::auditInfo, DS.ARGS({ "enable:bool" }))
         .def("importFile", &PyAcadDocument::importFile, DS.ARGS({ "file_path:str","insertion_point:PyGe.Point3d","scale_factor:float" }))
         .def("exportToFile", &PyAcadDocument::exportToFile, DS.ARGS({ "file_name:str","extension:str","selection_set:PyAx.AcadSelectionSet" }))
@@ -1669,7 +1675,7 @@ void makePyAcadDocumentWrapper()
         .def("activate", &PyAcadDocument::activate, DS.ARGS())
         .def("close", &PyAcadDocument::close1)
         .def("close", &PyAcadDocument::close2)
-        .def("close", &PyAcadDocument::close3, DS.ARGS({ "save_changes:bool=False", "file_name:str = ..." }))
+        .def("close", &PyAcadDocument::close3, DS.OVRL(closeOverloads))
         .def("windowState", &PyAcadDocument::windowState, DS.ARGS())
         .def("setWindowState", &PyAcadDocument::setWindowState, DS.ARGS({ "state:PyAx.AcWindowState" }))
         .def("width", &PyAcadDocument::width, DS.ARGS())
@@ -1683,7 +1689,6 @@ void makePyAcadDocumentWrapper()
         .def("HWND", &PyAcadDocument::HWND, DS.ARGS())
         .def("windowTitle", &PyAcadDocument::windowTitle, DS.ARGS())
         .def("startUndoMark", &PyAcadDocument::startUndoMark, DS.ARGS())
-        .def("endUndoMark", &PyAcadDocument::endUndoMark, DS.ARGS())
         .def("endUndoMark", &PyAcadDocument::endUndoMark, DS.ARGS())
         .def("database", &PyAcadDocument::database, DS.ARGS())
         .def("activeMaterial", &PyAcadDocument::activeMaterial, DS.ARGS())
