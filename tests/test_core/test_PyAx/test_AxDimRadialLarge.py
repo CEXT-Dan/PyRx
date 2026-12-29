@@ -113,7 +113,7 @@ class TestAcadDimRadialLarge:
         ent.setAltUnitsFormat(Ax.AcDimUnits.acDimEngineering)
         assert isinstance(ent.altSuppressZeroInches(), bool)
         ent.setAltSuppressZeroInches(True)
-        ent.setAltSuppressZeroInches(False)
+        assert ent.altSuppressZeroInches() is True
         ent.setAltSuppressZeroInches(False)
         assert ent.altSuppressZeroInches() is False
 
@@ -143,7 +143,7 @@ class TestAcadDimRadialLarge:
         ent.setAltUnitsFormat(Ax.AcDimUnits.acDimEngineering)
         assert isinstance(ent.altToleranceSuppressLeadingZeros(), bool)
         ent.setAltToleranceSuppressLeadingZeros(True)
-        ent.setAltToleranceSuppressLeadingZeros(False)
+        assert ent.altToleranceSuppressLeadingZeros() is True
         ent.setAltToleranceSuppressLeadingZeros(False)
         assert ent.altToleranceSuppressLeadingZeros() is False
 
@@ -153,7 +153,7 @@ class TestAcadDimRadialLarge:
         ent.setAltUnitsFormat(Ax.AcDimUnits.acDimEngineering)
         assert isinstance(ent.altToleranceSuppressTrailingZeros(), bool)
         ent.setAltToleranceSuppressTrailingZeros(True)
-        ent.setAltToleranceSuppressTrailingZeros(False)
+        assert ent.altToleranceSuppressTrailingZeros() is True
         ent.setAltToleranceSuppressTrailingZeros(False)
         assert ent.altToleranceSuppressTrailingZeros() is False
 
@@ -163,7 +163,7 @@ class TestAcadDimRadialLarge:
         ent.setAltUnitsFormat(Ax.AcDimUnits.acDimEngineering)
         assert isinstance(ent.altToleranceSuppressZeroFeet(), bool)
         ent.setAltToleranceSuppressZeroFeet(True)
-        ent.setAltToleranceSuppressZeroFeet(False)
+        assert ent.altToleranceSuppressZeroFeet() is True
         ent.setAltToleranceSuppressZeroFeet(False)
         assert ent.altToleranceSuppressZeroFeet() is False
 
@@ -173,7 +173,7 @@ class TestAcadDimRadialLarge:
         ent.setAltUnitsFormat(Ax.AcDimUnits.acDimEngineering)
         assert isinstance(ent.altToleranceSuppressZeroInches(), bool)
         ent.setAltToleranceSuppressZeroInches(True)
-        ent.setAltToleranceSuppressZeroInches(False)
+        assert ent.altToleranceSuppressZeroInches() is True
         ent.setAltToleranceSuppressZeroInches(False)
         assert ent.altToleranceSuppressZeroInches() is False
 
@@ -210,6 +210,10 @@ class TestAcadDimRadialLarge:
     def test_arrowheadBlock(self):
         ent = self._create_dim()
         assert isinstance(ent.arrowheadBlock(), str)
+        # Only "" is guaranteed valid here: a named block must exist in
+        # the drawing, and setting a nonexistent name raises RuntimeError.
+        ent.setArrowheadBlock("")
+        assert ent.arrowheadBlock() == ""
 
     @pytest.mark.known_failure_BRX
     def test_arrowheadType(self):
@@ -319,7 +323,7 @@ class TestAcadDimRadialLarge:
         ent.setUnitsFormat(Ax.AcDimLUnits.acDimLEngineering)
         assert isinstance(ent.suppressZeroFeet(), bool)
         ent.setSuppressZeroFeet(True)
-        ent.setSuppressZeroFeet(False)
+        assert ent.suppressZeroFeet() is True
         ent.setSuppressZeroFeet(False)
         assert ent.suppressZeroFeet() is False
 
@@ -328,7 +332,7 @@ class TestAcadDimRadialLarge:
         ent.setUnitsFormat(Ax.AcDimLUnits.acDimLEngineering)
         assert isinstance(ent.suppressZeroInches(), bool)
         ent.setSuppressZeroInches(True)
-        ent.setSuppressZeroInches(False)
+        assert ent.suppressZeroInches() is True
         ent.setSuppressZeroInches(False)
         assert ent.suppressZeroInches() is False
 
@@ -361,7 +365,7 @@ class TestAcadDimRadialLarge:
         ent.setUnitsFormat(Ax.AcDimLUnits.acDimLEngineering)
         assert isinstance(ent.toleranceSuppressZeroFeet(), bool)
         ent.setToleranceSuppressZeroFeet(True)
-        ent.setToleranceSuppressZeroFeet(False)
+        assert ent.toleranceSuppressZeroFeet() is True
         ent.setToleranceSuppressZeroFeet(False)
         assert ent.toleranceSuppressZeroFeet() is False
 
@@ -370,7 +374,7 @@ class TestAcadDimRadialLarge:
         ent.setUnitsFormat(Ax.AcDimLUnits.acDimLEngineering)
         assert isinstance(ent.toleranceSuppressZeroInches(), bool)
         ent.setToleranceSuppressZeroInches(True)
-        ent.setToleranceSuppressZeroInches(False)
+        assert ent.toleranceSuppressZeroInches() is True
         ent.setToleranceSuppressZeroInches(False)
         assert ent.toleranceSuppressZeroInches() is False
 
