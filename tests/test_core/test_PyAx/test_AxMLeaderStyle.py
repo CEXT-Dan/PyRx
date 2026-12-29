@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from pyrx import Ap, Ax, Db
+from pyrx import Ap, Ax, Db, Ge
 
 
 class TestAxMLeaderStyle:
@@ -69,6 +69,9 @@ class TestAxMLeaderStyle:
     def test_block(self):
         assert isinstance(self._get_style().block(), str)
 
+    def test_blockColor(self):
+        assert isinstance(self._get_style().blockColor(), Ax.AcadAcCmColor)
+
     def test_blockConnectionType(self):
         assert isinstance(self._get_style().blockConnectionType(), Ax.AcBlockConnectionType)
 
@@ -118,7 +121,6 @@ class TestAxMLeaderStyle:
     def test_leaderLineColor(self):
         assert isinstance(self._get_style().leaderLineColor(), Ax.AcadAcCmColor)
 
-    @pytest.mark.known_failure_BRX
     def test_leaderLineType(self):
         assert isinstance(self._get_style().leaderLineType(), Ax.AcMLeaderType)
 
@@ -210,6 +212,21 @@ class TestAxMLeaderStyle:
         style.setBlockScale(2.0)
         assert style.blockScale() == 2.0
 
+    @pytest.mark.known_failure_ZRX
+    def test_setBlock(self):
+        style = self._get_style()
+        # Block names an existing block definition; put_Block rejects
+        # names that do not exist in the drawing.
+        block_name = "axmls_block"
+        self.axDoc.blocks().add(Ge.Point3d.kOrigin, block_name)
+        style.setBlock(block_name)
+        assert style.block() == block_name
+
+    def test_setBlockColor(self):
+        style = self._get_style()
+        style.setBlockColor(Ax.AcadAcCmColor(Ax.AcColor.acGreen))
+        assert style.blockColor().colorIndex() == Ax.AcColor.acGreen
+
     def test_setScaleFactor(self):
         style = self._get_style()
         style.setScaleFactor(1.5)
@@ -225,7 +242,6 @@ class TestAxMLeaderStyle:
         style.setDescription("axmls_desc")
         assert style.description() == "axmls_desc"
 
-    @pytest.mark.known_failure_BRX
     def test_setLeaderLineType(self):
         style = self._get_style()
         style.setLeaderLineType(Ax.AcMLeaderType.acSplineLeader)

@@ -3266,19 +3266,21 @@ void PyIAcadMLeaderStyleImpl::SetSecondSegmentAngleConstraint(PyAcSegmentAngleTy
 
 PyAcMLeaderType PyIAcadMLeaderStyleImpl::GetLeaderLineType() const
 {
-#ifdef _BRXTARGET270
-    throw PyNotimplementedByHost{};
-#else
     AcMLeaderType rtval = (AcMLeaderType)PyAcMLeaderType::pyacInVisibleLeader;
+#ifdef _BRXTARGET270
+    // BricsCAD's IAcadMLeaderStyle spells this property LeaderLineType;
+    // ARX/Zcad/Gcad spell it LeaderLinetype (verified against each host's .tlh).
+    PyThrowBadHr(impObj()->get_LeaderLineType(&rtval));
+#else
     PyThrowBadHr(impObj()->get_LeaderLinetype(&rtval));
-    return (PyAcMLeaderType)rtval;
 #endif
+    return (PyAcMLeaderType)rtval;
 }
 
 void PyIAcadMLeaderStyleImpl::SetLeaderLineType(PyAcMLeaderType val) const
 {
 #ifdef _BRXTARGET270
-    throw PyNotimplementedByHost{};
+    PyThrowBadHr(impObj()->put_LeaderLineType((AcMLeaderType)val));
 #else
     PyThrowBadHr(impObj()->put_LeaderLinetype((AcMLeaderType)val));
 #endif
