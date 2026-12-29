@@ -1076,6 +1076,11 @@ PyAcadApplication::PyAcadApplication()
 {
 }
 
+PyAcadApplication::PyAcadApplication(std::shared_ptr<PyAcadApplicationImpl> ptr)
+    : m_pyImp(ptr)
+{
+}
+
 void PyAcadApplication::eval(const std::string& sval) const
 {
     impObj()->Eval(utf8_to_wstr(sval).c_str());

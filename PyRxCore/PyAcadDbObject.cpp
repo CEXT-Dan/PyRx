@@ -22,8 +22,10 @@ void makePyAcadObjectWrapper()
         .def("database", &PyAcadObject::database, DS.ARGS())
         .def("extensionDictionary", &PyAcadObject::extensionDictionary, DS.ARGS())
         .def("hasExtensionDictionary", &PyAcadObject::hasExtensionDictionary, DS.ARGS())
+        .def("document", &PyAcadObject::document, DS.ARGS())
+        .def("application", &PyAcadObject::application, DS.ARGS())
         .def("erase", &PyAcadObject::erase, DS.ARGS())
-        .def("isEqualTo", &PyAcadObject::isEqualTo, DS.ARGS())
+        .def("isEqualTo", &PyAcadObject::isEqualTo, DS.ARGS({ "other: PyAx.AcadObject" }))
         .def("isNull", &PyAcadObject::isNull, DS.ARGS())
         .def("__eq__", &PyAcadObject::operator==, DS.ARGS({ "rhs: PyAx.AcadObject" }))
         .def("__ne__", &PyAcadObject::operator!=, DS.ARGS({ "rhs: PyAx.AcadObject" }))
@@ -193,6 +195,11 @@ PyAcadDictionary PyAcadObject::extensionDictionary() const
 PyAcadDocument PyAcadObject::document() const
 {
     return PyAcadDocument{ impObj()->GetDocument() };
+}
+
+PyAcadApplication PyAcadObject::application() const
+{
+    return PyAcadApplication{ impObj()->GetApplication() };
 }
 
 void PyAcadObject::erase() const

@@ -6,6 +6,7 @@
 class PyDbObjectId;
 class PyDbAcValue;
 class PyIAcadObjectImpl;
+class PyAcadApplication;
 class PyAcadDatabase;
 class PyAcadDocument;
 class PyAcadDictionary;
@@ -80,6 +81,7 @@ public:
     bool                hasExtensionDictionary() const;
     PyAcadDictionary    extensionDictionary() const;
     PyAcadDocument      document() const;
+    PyAcadApplication   application() const;
     void                erase() const;
     bool                isEqualTo(const PyAcadObject& other) const;
     bool                isNull() const;

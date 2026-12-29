@@ -40,6 +40,7 @@ public:
     bool                    GetHasExtensionDictionary() const;
     PyIAcadDictionaryPtr    GetExtensionDictionary() const;
     PyIAcadDocumentPtr      GetDocument() const;
+    PyAcadApplicationPtr    GetApplication() const;
     void                    Erase() const;
     bool                    IsEqualTo(const PyIAcadObjectImpl& other) const;
     bool                    IsNull() const;

@@ -38,6 +38,34 @@ class TestAxObject:
         pnt = axSpace.addPoint(Ge.Point3d(0, 0, 0))
         assert pnt.objectName() == "AcDbPoint"
 
+    def test_document(self):
+        axSpace = self.axDoc.modelSpace()
+        line = axSpace.addLine(Ge.Point3d(0, 0, 0), Ge.Point3d(100, 0, 0))
+        doc = line.document()
+        assert isinstance(doc, Ax.AcadDocument)
+        assert doc.className() == "AcadDocument"
+        assert doc.name() == self.axDoc.name()
+
+    def test_application(self):
+        axSpace = self.axDoc.modelSpace()
+        line = axSpace.addLine(Ge.Point3d(0, 0, 0), Ge.Point3d(100, 0, 0))
+        app = line.application()
+        assert isinstance(app, Ax.AcadApplication)
+        assert app.className() == "AcadApplication"
+        assert app.getName() == self.axApp.getName()
+        assert app.activeDocument().name() == self.axDoc.name()
+
+    def test_isEqualTo(self):
+        axSpace = self.axDoc.modelSpace()
+        line = axSpace.addLine(Ge.Point3d(0, 0, 0), Ge.Point3d(100, 0, 0))
+        pnt = axSpace.addPoint(Ge.Point3d(0, 0, 0))
+        assert line.isEqualTo(line) == True
+        assert line.isEqualTo(pnt) == False
+        assert line == line
+        assert line != pnt
+        with pytest.raises(TypeError):
+            line.isEqualTo()
+
     def test_object_id(self):
         axSpace = self.axDoc.modelSpace()
         line = axSpace.addLine(Ge.Point3d(0, 0, 0), Ge.Point3d(100, 0, 0))

@@ -292,6 +292,7 @@ class PyAcadApplication
 {
 public:
     PyAcadApplication();
+    explicit PyAcadApplication(std::shared_ptr<PyAcadApplicationImpl> ptr);
     virtual ~PyAcadApplication() = default;
 
     void                    eval(const std::string& sval) const;

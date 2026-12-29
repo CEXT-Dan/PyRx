@@ -156,6 +156,13 @@ PyIAcadDocumentPtr PyIAcadObjectImpl::GetDocument() const
     return std::make_unique<PyIAcadDocumentImpl>(static_cast<IAcadDocument*>(lpdsp));
 }
 
+PyAcadApplicationPtr PyIAcadObjectImpl::GetApplication() const
+{
+    LPDISPATCH lpdsp = nullptr;
+    PyThrowBadHr(impObj()->get_Application(&lpdsp));
+    return std::make_unique<PyAcadApplicationImpl>(static_cast<IAcadApplication*>(lpdsp));
+}
+
 void PyIAcadObjectImpl::Erase() const
 {
     PyThrowBadHr(impObj()->Erase());
