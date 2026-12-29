@@ -1428,6 +1428,7 @@ void makePyAcadLineTypesWrapper()
     class_<PyAcadLineTypes, bases<PyAcadObject>>("AcadLineTypes", boost::python::no_init)
         .def("count", &PyAcadLineTypes::count, DS.ARGS())
         .def("add", &PyAcadLineTypes::add, DS.ARGS({ "name: str" }))
+        .def("load", &PyAcadLineTypes::load, DS.ARGS({ "name: str", "filename: str" }))
         .def("item", &PyAcadLineTypes::item, DS.ARGS({ "index: int" }))
         .def("items", &PyAcadLineTypes::items, DS.ARGS())
         .def("cast", &PyAcadLineTypes::cast, DS.SARGS({ "otherObject: PyAx.AcadObject" })).staticmethod("cast")
@@ -1457,6 +1458,11 @@ PyAcadLineType PyAcadLineTypes::item(long index) const
 PyAcadLineType PyAcadLineTypes::add(const std::string& name) const
 {
     return PyAcadLineType{ impObj()->Add(utf8_to_wstr(name).c_str()) };
+}
+
+void PyAcadLineTypes::load(const std::string& name, const std::string& filename) const
+{
+    impObj()->Load(utf8_to_wstr(name).c_str(), utf8_to_wstr(filename).c_str());
 }
 
 boost::python::list PyAcadLineTypes::items() const

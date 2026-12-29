@@ -1353,6 +1353,13 @@ PyIAcadLineTypePtr PyIAcadLineTypesImpl::Add(const CString& name) const
     return std::make_unique<PyIAcadLineTypeImpl>(ptr);
 }
 
+void PyIAcadLineTypesImpl::Load(const CString& name, const CString& fileName) const
+{
+    _bstr_t bstrName{ name };
+    _bstr_t bstrFilename{ name };
+    PyThrowBadHr(impObj()->Load(bstrName, bstrFilename));
+}
+
 PyIAcadLineTypePtrArray PyIAcadLineTypesImpl::GetIter() const
 {
     IUnknownPtr pUnk;

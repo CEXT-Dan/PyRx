@@ -422,6 +422,7 @@ public:
     long                count() const;
     PyAcadLineType      item(long index) const;
     PyAcadLineType      add(const std::string& name) const;
+    void                load(const std::string& name, const std::string& filename) const;
     boost::python::list items() const;
     static PyAcadLineTypes cast(const PyAcadObject& src);
     static std::string className();

@@ -336,6 +336,7 @@ public:
     PyIAcadLineTypePtr      GetItem(long ind) const;
     long                    GetCount() const;
     PyIAcadLineTypePtr      Add(const CString& name) const;
+    void                    Load(const CString& name, const CString& fileName) const;
     PyIAcadLineTypePtrArray GetIter() const;
 public:
     IAcadLineTypes* impObj(const std::source_location& src = std::source_location::current()) const;
