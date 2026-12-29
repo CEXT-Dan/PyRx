@@ -2748,7 +2748,7 @@ bool PyIAcadDimRotatedImpl::GetAltSuppressZeroInches() const
 
 void PyIAcadDimRotatedImpl::SetAltSuppressZeroInches(bool val) const
 {
-    PyThrowBadHr(impObj()->put_AltSuppressZeroInches(val));
+    PyThrowBadHr(impObj()->put_AltSuppressZeroInches(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimRotatedImpl::GetAltToleranceSuppressLeadingZeros() const
@@ -2760,7 +2760,7 @@ bool PyIAcadDimRotatedImpl::GetAltToleranceSuppressLeadingZeros() const
 
 void PyIAcadDimRotatedImpl::SetAltToleranceSuppressLeadingZeros(bool val) const
 {
-    PyThrowBadHr(impObj()->put_AltToleranceSuppressLeadingZeros(val));
+    PyThrowBadHr(impObj()->put_AltToleranceSuppressLeadingZeros(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimRotatedImpl::GetAltToleranceSuppressTrailingZeros() const
@@ -2772,7 +2772,7 @@ bool PyIAcadDimRotatedImpl::GetAltToleranceSuppressTrailingZeros() const
 
 void PyIAcadDimRotatedImpl::SetAltToleranceSuppressTrailingZeros(bool val) const
 {
-    PyThrowBadHr(impObj()->put_AltToleranceSuppressTrailingZeros(val));
+    PyThrowBadHr(impObj()->put_AltToleranceSuppressTrailingZeros(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimRotatedImpl::GetAltToleranceSuppressZeroFeet() const
@@ -2784,7 +2784,7 @@ bool PyIAcadDimRotatedImpl::GetAltToleranceSuppressZeroFeet() const
 
 void PyIAcadDimRotatedImpl::SetAltToleranceSuppressZeroFeet(bool val) const
 {
-    PyThrowBadHr(impObj()->put_AltToleranceSuppressZeroFeet(val));
+    PyThrowBadHr(impObj()->put_AltToleranceSuppressZeroFeet(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimRotatedImpl::GetAltToleranceSuppressZeroInches() const
@@ -2796,7 +2796,7 @@ bool PyIAcadDimRotatedImpl::GetAltToleranceSuppressZeroInches() const
 
 void PyIAcadDimRotatedImpl::SetAltToleranceSuppressZeroInches(bool val) const
 {
-    PyThrowBadHr(impObj()->put_AltToleranceSuppressZeroInches(val));
+    PyThrowBadHr(impObj()->put_AltToleranceSuppressZeroInches(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimRotatedImpl::GetSuppressZeroFeet() const
@@ -2808,7 +2808,7 @@ bool PyIAcadDimRotatedImpl::GetSuppressZeroFeet() const
 
 void PyIAcadDimRotatedImpl::SetSuppressZeroFeet(bool val) const
 {
-    PyThrowBadHr(impObj()->put_SuppressZeroFeet(val));
+    PyThrowBadHr(impObj()->put_SuppressZeroFeet(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimRotatedImpl::GetSuppressZeroInches() const
@@ -2820,7 +2820,7 @@ bool PyIAcadDimRotatedImpl::GetSuppressZeroInches() const
 
 void PyIAcadDimRotatedImpl::SetSuppressZeroInches(bool val) const
 {
-    PyThrowBadHr(impObj()->put_SuppressZeroInches(val));
+    PyThrowBadHr(impObj()->put_SuppressZeroInches(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimRotatedImpl::GetToleranceSuppressZeroFeet() const
@@ -2832,7 +2832,7 @@ bool PyIAcadDimRotatedImpl::GetToleranceSuppressZeroFeet() const
 
 void PyIAcadDimRotatedImpl::SetToleranceSuppressZeroFeet(bool val) const
 {
-    PyThrowBadHr(impObj()->put_ToleranceSuppressZeroFeet(val));
+    PyThrowBadHr(impObj()->put_ToleranceSuppressZeroFeet(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 bool PyIAcadDimRotatedImpl::GetToleranceSuppressZeroInches() const
@@ -2844,7 +2844,7 @@ bool PyIAcadDimRotatedImpl::GetToleranceSuppressZeroInches() const
 
 void PyIAcadDimRotatedImpl::SetToleranceSuppressZeroInches(bool val) const
 {
-    PyThrowBadHr(impObj()->put_ToleranceSuppressZeroInches(val));
+    PyThrowBadHr(impObj()->put_ToleranceSuppressZeroInches(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 PyAcLineWeight PyIAcadDimRotatedImpl::GetDimensionLineWeight() const
