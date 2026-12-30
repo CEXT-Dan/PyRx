@@ -1680,7 +1680,7 @@ void makePyAcadPreferencesDisplayWrapper()
         .def("imageFrameHighlight", &PyAcadPreferencesDisplay::imageFrameHighlight, DS.ARGS())
         .def("setTrueColorImages", &PyAcadPreferencesDisplay::setTrueColorImages, DS.ARGS({ "val:bool" }))
         .def("trueColorImages", &PyAcadPreferencesDisplay::trueColorImages, DS.ARGS())
-        .def("setXRefFadeIntensity", &PyAcadPreferencesDisplay::setXRefFadeIntensity, DS.ARGS({ "val:bool" }))
+        .def("setXRefFadeIntensity", &PyAcadPreferencesDisplay::setXRefFadeIntensity, DS.ARGS({ "val:int" }))
         .def("xrefFadeIntensity", &PyAcadPreferencesDisplay::xrefFadeIntensity, DS.ARGS())
         .def("className", &PyAcadPreferencesDisplay::className, DS.SARGS()).staticmethod("className")
         ;
@@ -1788,7 +1788,7 @@ void PyAcadPreferencesDisplay::setShowRasterImage(bool val) const
 
 bool PyAcadPreferencesDisplay::showRasterImage() const
 {
-    return impObj()->GetDockedVisibleLines();
+    return impObj()->GetShowRasterImage();
 }
 
 void PyAcadPreferencesDisplay::setGraphicsWinModelBackgrndColor(const boost::python::tuple& val) const
