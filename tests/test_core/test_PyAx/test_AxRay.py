@@ -63,19 +63,8 @@ class TestAxRay:
         ent.setSecondPoint(Ge.Point3d(9, 3, 0))
         assert ent.directionVector().isParallelTo(Ge.Vector3d.kXAxis)
 
-    @pytest.mark.known_failure_ZRX
-    @pytest.mark.known_failure_BRX
-    @pytest.mark.known_failure_ARX
-    @pytest.mark.known_failure_GRX
     def test_setDirectionVector(self):
         axSpace = self.axDoc.modelSpace()
         ent = axSpace.addRay(Ge.Point3d(5, 3, 0), Ge.Point3d(5, 5, 0))
-        # Expected: setDirectionVector(v) sets the ray direction to normalize(v),
-        # i.e. setDirectionVector(kXAxis) should make the direction +X.
         ent.setDirectionVector(Ge.Vector3d.kXAxis)
         assert ent.directionVector().isParallelTo(Ge.Vector3d.kXAxis)
-        # OBSERVED BUG: setDirectionVector treats its input as a POINT relative to
-        # the base point, not as a direction vector. With base (5,3,0) and input
-        # (1,0,0) it returned direction (-0.8,-0.6,0) == normalize((1,0,0)-(5,3,0)).
-        # This is a C++/COM-layer issue (PyAcadRay::setDirectionVector ->
-        # IAcadRay::SetDirectionVector), not fixable from the test side.
