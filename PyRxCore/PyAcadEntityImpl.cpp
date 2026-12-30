@@ -3452,7 +3452,7 @@ void PyIAcadRayImpl::SetDirectionVector(const AcGeVector3d& val) const
 {
     _variant_t vtval;
     PyThrowBadHr(AcGeVector3dToVariant(vtval.GetVARIANT(), val));
-    PyThrowBadHr(impObj()->put_SecondPoint(vtval));
+    PyThrowBadHr(impObj()->put_DirectionVector(vtval));
 }
 
 IAcadRay* PyIAcadRayImpl::impObj(const std::source_location& src /*= std::source_location::current()*/) const
