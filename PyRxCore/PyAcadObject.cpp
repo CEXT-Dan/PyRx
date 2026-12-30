@@ -3463,6 +3463,19 @@ PyIAcadShadowDisplayImpl* PyAcadShadowDisplay::impObj(const std::source_location
 //PyAcadPlot
 void makePyAcadPlotWrapper()
 {
+    // Only the last .def for an overloaded name contributes the docstring
+    // used for stub generation, so list every overload on the *3 binding
+    // via DS.OVRL (same pattern as AcadDocument::saveAs/close).
+    constexpr const std::string_view plotToFileOverloads = "Overloads:\n"
+        "- filepath: str\n"
+        "- filepath: str, config: PyAx.AcadPlotConfiguration\n"
+        "- filepath: str, config: str\n";
+
+    constexpr const std::string_view plotToDeviceOverloads = "Overloads:\n"
+        "- None: Any\n"
+        "- config: PyAx.AcadPlotConfiguration\n"
+        "- config: str\n";
+
     PyDocString DS("AcadPlot");
     class_<PyAcadPlot>("AcadPlot", boost::python::no_init)
         .def("quietErrorMode", &PyAcadPlot::quietErrorMode, DS.ARGS())
@@ -3473,13 +3486,13 @@ void makePyAcadPlotWrapper()
         .def("setBatchPlotProgress", &PyAcadPlot::setBatchPlotProgress, DS.ARGS({ "val:bool" }))
         .def("setDisplayPlotPreview", &PyAcadPlot::setDisplayPlotPreview, DS.ARGS({ "val:PyAx.AcPreviewMode" }))
         .def("setLayoutsToPlot", &PyAcadPlot::setLayoutsToPlot, DS.ARGS({ "layouts:list[str]" }))
-        .def("startBatchMode", &PyAcadPlot::startBatchMode, DS.ARGS({ "val:bool" }))
+        .def("startBatchMode", &PyAcadPlot::startBatchMode, DS.ARGS({ "entryCount:int" }))
         .def("plotToFile", &PyAcadPlot::plotToFile1)
         .def("plotToFile", &PyAcadPlot::plotToFile2)
-        .def("plotToFile", &PyAcadPlot::plotToFile3, DS.ARGS({ "filepath:str", "config: PyAx.AcadPlotConfiguration | str = ..." }))
+        .def("plotToFile", &PyAcadPlot::plotToFile3, DS.OVRL(plotToFileOverloads))
         .def("plotToDevice", &PyAcadPlot::plotToDevice1)
         .def("plotToDevice", &PyAcadPlot::plotToDevice2)
-        .def("plotToDevice", &PyAcadPlot::plotToDevice3, DS.ARGS({ "config: PyAx.AcadPlotConfiguration | str = ..." }))
+        .def("plotToDevice", &PyAcadPlot::plotToDevice3, DS.OVRL(plotToDeviceOverloads))
         .def("className", &PyAcadPlot::className, DS.SARGS()).staticmethod("className")
         ;
 }
@@ -3534,9 +3547,9 @@ void PyAcadPlot::setLayoutsToPlot(const boost::python::list& layouts) const
     impObj()->SetLayoutsToPlot(wvec);
 }
 
-void PyAcadPlot::startBatchMode(long val) const
+void PyAcadPlot::startBatchMode(long entryCount) const
 {
-    impObj()->StartBatchMode(val);
+    impObj()->StartBatchMode(entryCount);
 }
 
 bool PyAcadPlot::plotToFile1(const std::string& filepath) const
