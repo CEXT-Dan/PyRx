@@ -489,6 +489,8 @@ acPixels: AcPlotPaperUnits  # 2
 acPoint: AcEntityName  # 22
 acPoint2d: AcValueDataType  # 16
 acPoint3d: AcValueDataType  # 32
+acPolicyLegacy: AcPlotPolicy  # 1
+acPolicyNamed: AcPlotPolicy  # 0
 acPolyfaceMesh: AcEntityName  # 39
 acPolygonMesh: AcEntityName  # 25
 acPolyline: AcEntityName  # 23
@@ -1283,6 +1285,10 @@ class AcPlotPaperUnits(_BoostPythonEnum):
     acInches: ClassVar[Self]  # 0
     acMillimeters: ClassVar[Self]  # 1
     acPixels: ClassVar[Self]  # 2
+
+class AcPlotPolicy(_BoostPythonEnum):
+    acPolicyNamed: ClassVar[Self]  # 0
+    acPolicyLegacy: ClassVar[Self]  # 1
 
 class AcPlotRotation(_BoostPythonEnum):
     ac0degrees: ClassVar[Self]  # 0
@@ -5193,7 +5199,7 @@ class AcadPreferencesOutput:
     def defaultPlotToFilePath(self, /) -> str: ...
     def oleQuality(self, /) -> AcOleQuality: ...
     def plotLegacy(self, /) -> bool: ...
-    def plotPolicy(self, /) -> object: ...
+    def plotPolicy(self, /) -> AcPlotPolicy: ...
     def printerPaperSizeAlert(self, /) -> bool: ...
     def printerSpoolAlert(self, /) -> AcPrinterSpoolAlert: ...
     def setAutomaticPlotLog(self, val: bool, /) -> None: ...

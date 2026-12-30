@@ -310,6 +310,12 @@ static BOOST_PYTHON_MODULE(PyAx)
         .export_values()
         ;
 
+    enum_<PyAcPlotPolicy>("AcPlotPolicy")
+        .value("acPolicyNamed", PyAcPlotPolicy::pyacPolicyNamed)
+        .value("acPolicyLegacy", PyAcPlotPolicy::pyacPolicyLegacy)
+        .export_values()
+        ;
+
     enum_<PyAcXRefDemandLoad>("AcXRefDemandLoad")
         .value("acDemandLoadDisabled", PyAcXRefDemandLoad::pyacDemandLoadDisabled)
         .value("acDemandLoadEnabled", PyAcXRefDemandLoad::pyacDemandLoadEnabled)
