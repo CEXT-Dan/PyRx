@@ -4378,7 +4378,7 @@ bool PyIAcadPopupMenuItemImpl::GetCheck() const
 
 void PyIAcadPopupMenuItemImpl::SetCheck(bool val) const
 {
-    PyThrowBadHr(impObj()->put_Enable(val ? VARIANT_TRUE : VARIANT_FALSE));
+    PyThrowBadHr(impObj()->put_Check(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 PyAcMenuItemType PyIAcadPopupMenuItemImpl::GetType() const
