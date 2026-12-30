@@ -5820,8 +5820,7 @@ void PyIAcadSectionImpl::RemoveVertex(int index) const
     PyThrowBadHr(impObj()->RemoveVertex(index));
 }
 
-boost::python::tuple PyIAcadSectionImpl::HitTest(const AcGePoint3d& hit) const
-{
+boost::python::tuple PyIAcadSectionImpl::HitTest(const AcGePoint3d& hit) const {
     PyAutoLockGIL lock;
     _variant_t varPtHit;
     _variant_t vtPtOnSegment;
@@ -5832,7 +5831,12 @@ boost::python::tuple PyIAcadSectionImpl::HitTest(const AcGePoint3d& hit) const
     PyThrowBadHr(AcGePoint3dToVariant(varPtHit.GetVARIANT(), hit));
     PyThrowBadHr(impObj()->HitTest(varPtHit, &bhit, &segmentIndex, &vtPtOnSegment.GetVARIANT(), &subItem));
     PyThrowBadHr(VariantToAcGePoint3d(vtPtOnSegment, rtvtPtOnSegment));
-    return boost::python::make_tuple(bhit ? VARIANT_TRUE : VARIANT_FALSE, segmentIndex, rtvtPtOnSegment, (PyAcSectionSubItem)subItem);
+    return boost::python::make_tuple(
+        bhit != VARIANT_FALSE,
+        segmentIndex,
+        rtvtPtOnSegment,
+        (PyAcSectionSubItem)subItem
+    );
 }
 
 void PyIAcadSectionImpl::CreateJog(const AcGePoint3d& val) const
