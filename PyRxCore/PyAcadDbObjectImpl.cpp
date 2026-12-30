@@ -448,9 +448,8 @@ AcGePoint2d PyIAcadPlotConfigurationImpl::GetPlotOrigin() const
     return origin;
 }
 
-void PyIAcadPlotConfigurationImpl::SetPlotOrigin(const AcGePoint2d& orgin) const
+void PyIAcadPlotConfigurationImpl::SetPlotOrigin(const AcGePoint2d& origin) const
 {
-    AcGePoint2d origin;
     _variant_t vtorigin;
     PyThrowBadHr(AcGePoint2dToVariant(vtorigin, origin));
     PyThrowBadHr(impObj()->put_PlotOrigin(vtorigin));

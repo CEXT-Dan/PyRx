@@ -52,6 +52,13 @@ class TestAxPlotConfiguration:
         config = self._add_config("axplotconfig_configname")
         assert isinstance(config.configName(), str)
 
+    def test_setConfigName(self):
+        config = self._add_config("axplotconfig_setconfigname")
+        devices = config.plotDeviceNames()
+        if devices:
+            config.setConfigName(devices[0])
+            assert config.configName() == devices[0]
+
     # --- modelType ---
 
     def test_modelType(self):
@@ -63,6 +70,10 @@ class TestAxPlotConfiguration:
     def test_centerPlot(self):
         config = self._add_config("axplotconfig_centerplot")
         assert isinstance(config.centerPlot(), bool)
+
+    # NOTE: setCenterPlot(True) is rejected (RuntimeError) on a freshly
+    # added, unconfigured config in AutoCAD; it works after a plot device
+    # and media are configured (see PySamples/PyAx/plot.py). Not tested here.
 
     # --- customScale / setCustomScale ---
 
@@ -133,6 +144,18 @@ class TestAxPlotConfiguration:
         config = self._add_config("axplotconfig_plotorigin")
         origin = config.plotOrigin()
         assert origin is not None
+        assert isinstance(origin, Ge.Point2d)
+
+    def test_setPlotOrigin(self):
+        config = self._add_config("axplotconfig_setplotorigin")
+        # Non-zero point: catches a setter that always writes (0, 0).
+        config.setPlotOrigin(Ge.Point2d(12.5, 34.5))
+        origin = config.plotOrigin()
+        assert origin == Ge.Point2d(12.5, 34.5)
+        assert origin.x == 12.5
+        assert origin.y == 34.5
+        config.setPlotOrigin(Ge.Point2d(1.0, 2.0))
+        assert config.plotOrigin() == Ge.Point2d(1.0, 2.0)
 
     # --- plotRotation / setPlotRotation ---
 
@@ -279,12 +302,23 @@ class TestAxPlotConfiguration:
         config = self._add_config("axplotconfig_stylesheet")
         assert isinstance(config.styleSheet(), str)
 
+    # NOTE: setStyleSheet() from plotStyleTableNames() is rejected
+    # (RuntimeError) on a freshly added, unconfigured config in AutoCAD.
+    # Not tested here.
+
     # --- canonicalMediaName ---
 
     def test_canonicalMediaName(self):
         config = self._add_config("axplotconfig_canonicalmedia")
         name = config.canonicalMediaName()
         assert isinstance(name, str)
+
+    def test_setCanonicalMediaName(self):
+        config = self._add_config("axplotconfig_setcanonicalmedia")
+        names = config.canonicalMediaNames()
+        if names:
+            config.setCanonicalMediaName(names[0])
+            assert config.canonicalMediaName() == names[0]
 
     # --- canonicalMediaNames ---
 
@@ -328,6 +362,8 @@ class TestAxPlotConfiguration:
         config.setWindowToPlot(Ge.Point2d(0, 0), Ge.Point2d(100, 100))
         window = config.windowToPlot()
         assert len(window) == 2
+        assert window[0] == Ge.Point2d(0, 0)
+        assert window[1] == Ge.Point2d(100, 100)
 
     # --- copyFrom ---
 

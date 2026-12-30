@@ -154,7 +154,7 @@ public:
     boost::python::tuple    paperMargins() const;
     boost::python::tuple    paperSize() const;
     AcGePoint2d             plotOrigin() const;
-    void                    setPlotOrigin(const AcGePoint2d& orgin) const;
+    void                    setPlotOrigin(const AcGePoint2d& origin) const;
     boost::python::tuple    windowToPlot() const;
     void                    setWindowToPlot(const AcGePoint2d& lowerLeft, const AcGePoint2d& upperRight) const;
     bool                    plotWithPlotStyles() const;

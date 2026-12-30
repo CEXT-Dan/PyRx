@@ -100,7 +100,7 @@ public:
     void                GetPaperMargins(AcGePoint2d& lowerLeft, AcGePoint2d& upperRight) const;
     void                GetPaperSize(double& width, double& height) const;
     AcGePoint2d         GetPlotOrigin() const;
-    void                SetPlotOrigin(const AcGePoint2d& orgin) const;
+    void                SetPlotOrigin(const AcGePoint2d& origin) const;
     void                GetWindowToPlot(AcGePoint2d& lowerLeft, AcGePoint2d& upperRight) const;
     void                SetWindowToPlot(const AcGePoint2d& lowerLeft, const AcGePoint2d& upperRight) const;
     bool                GetPlotWithPlotStyles() const;

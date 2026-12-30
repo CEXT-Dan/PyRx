@@ -511,9 +511,9 @@ AcGePoint2d PyAcadPlotConfiguration::plotOrigin() const
     return impObj()->GetPlotOrigin();
 }
 
-void PyAcadPlotConfiguration::setPlotOrigin(const AcGePoint2d& orgin) const
+void PyAcadPlotConfiguration::setPlotOrigin(const AcGePoint2d& origin) const
 {
-    impObj()->SetPlotOrigin(orgin);
+    impObj()->SetPlotOrigin(origin);
 }
 
 boost::python::tuple PyAcadPlotConfiguration::windowToPlot() const
