@@ -317,6 +317,13 @@ static BOOST_PYTHON_MODULE(PyAx)
         .export_values()
         ;
 
+    enum_<PyAcARXDemandLoad>("AcARXDemandLoad")
+        .value("acDemanLoadDisable", PyAcARXDemandLoad::pyacDemanLoadDisable)
+        .value("acDemandLoadOnObjectDetect", PyAcARXDemandLoad::pyacDemandLoadOnObjectDetect)
+        .value("acDemandLoadCmdInvoke", PyAcARXDemandLoad::pyacDemandLoadCmdInvoke)
+        .export_values()
+        ;
+
     enum_<PyAcProxyImage>("AcProxyImage")
         .value("acProxyNotShow", PyAcProxyImage::pyacProxyNotShow)
         .value("acProxyShow", PyAcProxyImage::pyacProxyShow)

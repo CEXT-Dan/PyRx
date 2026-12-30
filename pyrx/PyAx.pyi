@@ -235,9 +235,12 @@ acDegrees90: AcSegmentAngleType  # 6
 acDegreesAny: AcSegmentAngleType  # 0
 acDegreesHorz: AcSegmentAngleType  # 12
 acDegreesUnknown: AcRotationAngle  # -1
+acDemanLoadDisable: AcARXDemandLoad  # 0
+acDemandLoadCmdInvoke: AcARXDemandLoad  # 2
 acDemandLoadDisabled: AcXRefDemandLoad  # 0
 acDemandLoadEnabled: AcXRefDemandLoad  # 1
 acDemandLoadEnabledWithCopy: AcXRefDemandLoad  # 2
+acDemandLoadOnObjectDetect: AcARXDemandLoad  # 1
 acDgnUnderlay: AcEntityName  # 47
 acDiagonal: AcDimFractionType  # 1
 acDim3PointAngular: AcEntityName  # 41
@@ -710,6 +713,11 @@ class Ac3DPolylineType(_BoostPythonEnum):
     acSimple3DPoly: ClassVar[Self]  # 0
     acQuadSpline3DPoly: ClassVar[Self]  # 1
     acCubicSpline3DPoly: ClassVar[Self]  # 2
+
+class AcARXDemandLoad(_BoostPythonEnum):
+    acDemanLoadDisable: ClassVar[Self]  # 0
+    acDemandLoadOnObjectDetect: ClassVar[Self]  # 1
+    acDemandLoadCmdInvoke: ClassVar[Self]  # 2
 
 class AcActiveSpace(_BoostPythonEnum):
     acPaperSpace: ClassVar[Self]  # 0
@@ -5142,7 +5150,7 @@ class AcadPreferencesOpenSave:
     @staticmethod
     def className() -> str: ...
     def createBackup(self, /) -> bool: ...
-    def demandLoadARXApp(self, /) -> object: ...
+    def demandLoadARXApp(self, /) -> AcARXDemandLoad: ...
     def fullCRCValidation(self, /) -> bool: ...
     def incrementalSavePercent(self, /) -> int: ...
     def logFileOn(self, /) -> bool: ...
