@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from pyrx import Ap, Ge
+from pyrx import Ap, Ax, Ge
 
 
 class TestAxPolyline:
@@ -91,6 +91,42 @@ class TestAxPolyline:
         assert ent.length() == 300.0
         ent.setClosed(True)
         assert ent.length() == 400.0
+
+    def test_appendVertex(self):
+        pnts = [
+            Ge.Point3d(0, 0, 0),
+            Ge.Point3d(100, 0, 0),
+            Ge.Point3d(100, 100, 0),
+        ]
+        axSpace = self.axDoc.modelSpace()
+        ent = axSpace.addPolyline(pnts)
+        assert ent.coordinates() == pnts
+        ent.appendVertex(Ge.Point3d(0, 100, 0))
+        assert ent.coordinates() == pnts + [Ge.Point3d(0, 100, 0)]
+        assert ent.coordinate(3) == Ge.Point3d(0, 100, 0)
+
+    def test_getType(self):
+        pnts = [
+            Ge.Point3d(0, 0, 0),
+            Ge.Point3d(100, 0, 0),
+            Ge.Point3d(100, 100, 0),
+            Ge.Point3d(0, 100, 0),
+        ]
+        axSpace = self.axDoc.modelSpace()
+        ent = axSpace.addPolyline(pnts)
+        assert ent.getType() == Ax.AcPolylineType.acSimplePoly
+
+    def test_setType(self):
+        pnts = [
+            Ge.Point3d(0, 0, 0),
+            Ge.Point3d(100, 0, 0),
+            Ge.Point3d(100, 100, 0),
+            Ge.Point3d(0, 100, 0),
+        ]
+        axSpace = self.axDoc.modelSpace()
+        ent = axSpace.addPolyline(pnts)
+        ent.setType(Ax.AcPolylineType.acFitCurvePoly)
+        assert ent.getType() == Ax.AcPolylineType.acFitCurvePoly
 
     def test_explode(self):
         pnts = [

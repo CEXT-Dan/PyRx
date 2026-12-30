@@ -834,6 +834,9 @@ public:
 
     boost::python::list     coordinates() const;
     void                    setCoordinates(const boost::python::object& coords) const;
+    void                    appendVertex(const AcGePoint3d& val) const;
+    PyAcPolylineType        getType() const;
+    void                    setType(PyAcPolylineType val) const;
     AcGeVector3d            normal() const;
     void                    setNormal(const AcGeVector3d& val) const;
     double                  thickness() const;

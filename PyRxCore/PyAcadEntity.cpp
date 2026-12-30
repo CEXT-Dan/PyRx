@@ -3304,6 +3304,9 @@ void makePyAcadPolylineWrapper()
     class_<PyAcadPolyline, bases<PyAcadEntity>>("AcadPolyline", boost::python::no_init)
         .def("coordinates", &PyAcadPolyline::coordinates, DS.ARGS())
         .def("setCoordinates", &PyAcadPolyline::setCoordinates, DS.ARGS({ "points:Collection[PyGe.Point3d]" }))
+        .def("appendVertex", &PyAcadPolyline::appendVertex, DS.ARGS({ "vertex:PyGe.Point3d" }))
+        .def("getType", &PyAcadPolyline::getType, DS.ARGS())
+        .def("setType", &PyAcadPolyline::setType, DS.ARGS({ "polyline_type:PyAx.AcPolylineType" }))
         .def("normal", &PyAcadPolyline::normal, DS.ARGS())
         .def("setNormal", &PyAcadPolyline::setNormal, DS.ARGS({ "normal_vector:PyGe.Vector3d" }))
         .def("thickness", &PyAcadPolyline::thickness, DS.ARGS())
@@ -3344,6 +3347,21 @@ boost::python::list PyAcadPolyline::coordinates() const
 void PyAcadPolyline::setCoordinates(const boost::python::object& coords) const
 {
     impObj()->SetCoordinates(py_list_to_std_vector<AcGePoint3d>(coords));
+}
+
+void PyAcadPolyline::appendVertex(const AcGePoint3d& val) const
+{
+    impObj()->AppendVertex(val);
+}
+
+PyAcPolylineType PyAcadPolyline::getType() const
+{
+    return impObj()->GetType();
+}
+
+void PyAcadPolyline::setType(PyAcPolylineType val) const
+{
+    impObj()->SetType(val);
 }
 
 AcGeVector3d PyAcadPolyline::normal() const

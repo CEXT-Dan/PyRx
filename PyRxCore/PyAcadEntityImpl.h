@@ -716,6 +716,7 @@ public:
 
     Point3dCoordinates      GetCoordinates() const;
     void                    SetCoordinates(const Point3dCoordinates& coords) const;
+    void                    AppendVertex(const AcGePoint3d& val) const;
     AcGeVector3d            GetNormal() const;
     void                    SetNormal(const AcGeVector3d& val) const;
     double                  GetThickness() const;

@@ -3226,6 +3226,13 @@ void PyIAcadPolylineImpl::SetCoordinates(const Point3dCoordinates& coords) const
     PyThrowBadHr(impObj()->put_Coordinates(vtcoords));
 }
 
+void PyIAcadPolylineImpl::AppendVertex(const AcGePoint3d& val) const
+{
+    _variant_t vtval;
+    PyThrowBadHr(AcGePoint3dToVariant(vtval.GetVARIANT(), val));
+    PyThrowBadHr(impObj()->AppendVertex(vtval));
+}
+
 AcGeVector3d PyIAcadPolylineImpl::GetNormal() const
 {
     AcGeVector3d val;
