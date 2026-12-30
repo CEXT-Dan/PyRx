@@ -5337,8 +5337,7 @@ void PyIAcadRasterImageImpl::SetTransparency(bool val) const
 void PyIAcadRasterImageImpl::SetClipBoundary(const Point2dCoordinates& val) const
 {
     _variant_t vtcoords;
-    Point2dCoordinates coords;
-    PyThrowBadHr(AcGePoint2dsToVariant(vtcoords, coords));
+    PyThrowBadHr(AcGePoint2dsToVariant(vtcoords, val));
     PyThrowBadHr(impObj()->ClipBoundary(vtcoords));
 }
 

@@ -144,9 +144,6 @@ class TestAxRasterImage:
         ent.setClippingEnabled(False)
         assert ent.clippingEnabled() is False
 
-    @pytest.mark.known_failure_BRX
-    @pytest.mark.known_failure_ARX
-    @pytest.mark.known_failure_GRX
     def test_clipBoundary(self):
         ent = self._add_raster()
         boundary = [
@@ -158,3 +155,5 @@ class TestAxRasterImage:
         ]
         ent.clipBoundary(boundary)
         assert ent.objectName() == "AcDbRasterImage"
+        # Setting a clip boundary enables clipping (there is no boundary getter).
+        assert ent.clippingEnabled() is True
