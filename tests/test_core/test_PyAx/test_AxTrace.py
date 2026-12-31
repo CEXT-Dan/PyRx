@@ -47,6 +47,25 @@ class TestAxTrace:
         assert len(coords) >= 4
         assert set(pnts) <= set(coords)
 
+    def test_coordinate(self):
+        pnts = self._trace_pnts()
+        axSpace = self.axDoc.modelSpace()
+        ent = axSpace.addTrace(pnts)
+        assert ent.coordinate(0) == pnts[0]
+        assert ent.coordinate(1) == pnts[1]
+        assert ent.coordinate(2) == pnts[2]
+        assert ent.coordinate(3) == pnts[3]
+        # singular accessor agrees with the bulk accessor
+        assert ent.coordinate(1) == ent.coordinates()[1]
+
+    def test_setCoordinate(self):
+        axSpace = self.axDoc.modelSpace()
+        ent = axSpace.addTrace(self._trace_pnts())
+        new_pt = Ge.Point3d(50, 0, 0)
+        ent.setCoordinate(1, new_pt)
+        assert ent.coordinate(1) == new_pt
+        assert ent.coordinates()[1] == new_pt
+
     def test_setCoordinates(self):
         axSpace = self.axDoc.modelSpace()
         ent = axSpace.addTrace(self._trace_pnts())

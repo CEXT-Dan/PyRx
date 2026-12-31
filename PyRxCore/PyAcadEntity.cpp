@@ -4494,6 +4494,8 @@ void makePyAcadTraceWrapper()
         .def("setNormal", &PyAcadTrace::setNormal, DS.ARGS({ "normal:PyGe.Vector3d" }))
         .def("thickness", &PyAcadTrace::thickness, DS.ARGS())
         .def("setThickness", &PyAcadTrace::setThickness, DS.ARGS({ "thickness:float" }))
+        .def("coordinate", &PyAcadTrace::coordinate, DS.ARGS({ "index:int" }))
+        .def("setCoordinate", &PyAcadTrace::setCoordinate, DS.ARGS({ "index:int", "point:PyGe.Point3d" }))
         .def("cast", &PyAcadTrace::cast, DS.SARGS({ "otherObject: PyAx.AcadObject" })).staticmethod("cast")
         .def("className", &PyAcadTrace::className, DS.SARGS()).staticmethod("className")
         ;
