@@ -716,7 +716,7 @@ void makePyAcadViewWrapper()
     PyDocString DS("AcadView");
     class_<PyAcadView, bases<PyAcadObject>>("AcadView", boost::python::no_init)
         .def("center", &PyAcadView::center, DS.ARGS())
-        .def("setCenter", &PyAcadView::setCenter, DS.ARGS({ "point: PyGe.Point3d" }))
+        .def("setCenter", &PyAcadView::setCenter, DS.ARGS({ "point: PyGe.Point2d" }))
         .def("height", &PyAcadView::height, DS.ARGS())
         .def("setHeight", &PyAcadView::setHeight, DS.ARGS({ "height_value: float" }))
         .def("width", &PyAcadView::width, DS.ARGS())
@@ -734,7 +734,7 @@ void makePyAcadViewWrapper()
         .def("layerState", &PyAcadView::layerState, DS.ARGS())
         .def("setLayerState", &PyAcadView::setLayerState, DS.ARGS({ "state_name:str" }))
         .def("hasVpAssociation", &PyAcadView::hasVpAssociation, DS.ARGS())
-        .def("setHasVpAssociation", &PyAcadView::setHasVpAssociation, DS.ARGS({ "association_state:str" }))
+        .def("setHasVpAssociation", &PyAcadView::setHasVpAssociation, DS.ARGS({ "association_state: bool" }))
         .def("cast", &PyAcadView::cast, DS.SARGS({ "otherObject: PyAx.AcadObject" })).staticmethod("cast")
         .def("className", &PyAcadView::className, DS.SARGS()).staticmethod("className")
         ;
@@ -750,7 +750,7 @@ AcGePoint3d PyAcadView::center() const
     return impObj()->GetCenter();
 }
 
-void PyAcadView::setCenter(const AcGePoint3d& val) const
+void PyAcadView::setCenter(const AcGePoint2d& val) const
 {
     impObj()->SetCenter(val);
 }

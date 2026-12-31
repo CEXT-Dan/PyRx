@@ -155,7 +155,7 @@ public:
     explicit PyIAcadViewImpl(IAcadView* ptr);
     virtual ~PyIAcadViewImpl() = default;
     AcGePoint3d             GetCenter() const;
-    void                    SetCenter(const AcGePoint3d& val) const;
+    void                    SetCenter(const AcGePoint2d& val) const;
     double                  GetHeight() const;
     void                    SetHeight(double val) const;
     double                  GetWidth() const;

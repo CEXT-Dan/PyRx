@@ -229,7 +229,7 @@ public:
     virtual ~PyAcadView() override = default;
 
     AcGePoint3d     center() const;
-    void            setCenter(const AcGePoint3d& val) const;
+    void            setCenter(const AcGePoint2d& val) const;
     double          height() const;
     void            setHeight(double val) const;
     double          width() const;

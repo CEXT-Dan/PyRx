@@ -629,10 +629,10 @@ AcGePoint3d PyIAcadViewImpl::GetCenter() const
     return rtVal;
 }
 
-void PyIAcadViewImpl::SetCenter(const AcGePoint3d& val) const
+void PyIAcadViewImpl::SetCenter(const AcGePoint2d& val) const
 {
     _variant_t vtval;
-    PyThrowBadHr(AcGePoint3dToVariant(vtval.GetVARIANT(), val));
+    PyThrowBadHr(AcGePoint2dToVariant(vtval.GetVARIANT(), val));
     PyThrowBadHr(impObj()->put_Center(vtval));
 }
 
