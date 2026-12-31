@@ -2652,11 +2652,15 @@
         ],
         [
             "PyAx::AcadUtility::getSubEntity",
-            "tuple"
+            "tuple[PyAx.AcadEntity,PyGe.Point3d,PyGe.Matrix3d,list[PyDb.ObjectId]]"
+        ],
+        [
+            "PyAx::AcadUtility::isRemoteFile",
+            "tuple[bool,str]"
         ],
         [
             "PyAx::AcadUtility::launchBrowserDialog",
-            "tuple"
+            "tuple[bool,str]"
         ],
         [
             "PyAx::AcadViewport::gridSpacing",

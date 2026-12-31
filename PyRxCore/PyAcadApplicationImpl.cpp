@@ -2239,7 +2239,7 @@ AcGePoint3d PyIAcadUtilityImpl::TranslateCoordinates(const AcGePoint3d& point, P
     AcGePoint3d pointout;
     PyThrowBadHr(AcGePoint3dToVariant(vtpoint.GetVARIANT(), point));
     PyThrowBadHr(AcGeVector3dToVariant(vtnormal.GetVARIANT(), normal));
-    PyThrowBadHr(impObj()->TranslateCoordinates(vtpoint, (AcCoordinateSystem)fromCoordSystem, (AcCoordinateSystem)toCoordSystem, displacement, vtMissing, &vtpointout.GetVARIANT()));
+    PyThrowBadHr(impObj()->TranslateCoordinates(vtpoint, (AcCoordinateSystem)fromCoordSystem, (AcCoordinateSystem)toCoordSystem, displacement, vtnormal, &vtpointout.GetVARIANT()));
     PyThrowBadHr(VariantToAcGePoint3d(vtpointout, pointout));
     return pointout;
 }
@@ -2494,7 +2494,8 @@ bool PyIAcadUtilityImpl::IsRemoteFile(const CString& localFile, CString& URL) co
     _bstr_t bstrURL;
     _bstr_t bstrlocalFile{ localFile };
     VARIANT_BOOL rtVal = VARIANT_FALSE;
-    PyThrowBadHr(impObj()->IsRemoteFile(bstrURL, &bstrlocalFile.GetBSTR(), &rtVal));
+    PyThrowBadHr(impObj()->IsRemoteFile(bstrlocalFile, &bstrURL.GetBSTR(), &rtVal));
+    URL = (LPCTSTR)bstrURL;
     return rtVal != VARIANT_FALSE;
 
 }
@@ -2509,6 +2510,7 @@ bool PyIAcadUtilityImpl::LaunchBrowserDialog(const CString& title, const CString
     VARIANT_BOOL rtVal = VARIANT_FALSE;
     VARIANT_BOOL vtbnEnabled = bnEnabled ? VARIANT_TRUE : VARIANT_FALSE;
     PyThrowBadHr(impObj()->LaunchBrowserDialog(&bstrselectedURL.GetBSTR(), bstrtitle, bstrcaption, bstrURL, bstrregkey, vtbnEnabled, &rtVal));
+    selectedURL = (LPCTSTR)bstrselectedURL;
     return rtVal != VARIANT_FALSE;
 }
 

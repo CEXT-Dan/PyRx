@@ -2168,20 +2168,31 @@ void makePyAcadUtilityWrapper()
         "- prompt: str\n"
         "- basePoint:PyGe.Point3d, prompt: str\n";
 
+    constexpr const std::string_view translateCoordinatesOverloads = "Overloads:\n"
+        "- point:PyGe.Point3d, fromCoordSystem:PyAx.AcCoordinateSystem, toCoordSystem:PyAx.AcCoordinateSystem, displacement:int\n"
+        "- point:PyGe.Point3d, fromCoordSystem:PyAx.AcCoordinateSystem, toCoordSystem:PyAx.AcCoordinateSystem, displacement:int, normal:PyGe.Vector3d\n";
+
+    // CreateTypedArray is intentionally not bound: the SDK declares it as a COM
+    // vararg method (VARIANT* varArr, int type, SAFEARRAY* inArgs), which cannot
+    // be represented directly in the DS.ARGS scheme and has no Python wrapper.
+
     PyDocString DS("AcadUtility");
     class_<PyAcadUtility>("AcadUtility", boost::python::no_init)
         .def("angleToReal", &PyAcadUtility::angleToReal, DS.ARGS({ "angle:str","unit:PyAx.AcAngleUnits" }))
         .def("angleToString", &PyAcadUtility::angleToString, DS.ARGS({ "angle:float","unit:PyAx.AcAngleUnits","precision:int" }))
-        .def("distanceToReal", &PyAcadUtility::distanceToReal, DS.ARGS({ "dist:str","unit:PyAx.AcAngleUnits" }))
-        .def("realToString", &PyAcadUtility::realToString, DS.ARGS({ "real:str","unit:PyAx.AcAngleUnits" }))
+        .def("distanceToReal", &PyAcadUtility::distanceToReal, DS.ARGS({ "dist:str","unit:PyAx.AcUnits" }))
+        .def("realToString", &PyAcadUtility::realToString, DS.ARGS({ "real:float","unit:PyAx.AcUnits","precision:int" }))
         .def("translateCoordinates", &PyAcadUtility::translateCoordinates1)
-        .def("translateCoordinates", &PyAcadUtility::translateCoordinates2)
+        .def("translateCoordinates", &PyAcadUtility::translateCoordinates2, DS.OVRL(translateCoordinatesOverloads))
         .def("initializeUserInput", &PyAcadUtility::initializeUserInput, DS.ARGS({ "bits:int","keyWordList:str" }))
         .def("getInteger", &PyAcadUtility::getInteger, DS.ARGS({ "prompt:str" }))
         .def("getReal", &PyAcadUtility::getReal, DS.ARGS({ "prompt:str" }))
         .def("getInput", &PyAcadUtility::getInput, DS.ARGS())
         .def("getKeyword", &PyAcadUtility::getKeyword, DS.ARGS({ "prompt:str" }))
         .def("getString", &PyAcadUtility::getString, DS.ARGS({ "hasSpaces:int", "prompt:str" }))
+        // getAngle1/getPoint1/translateCoordinates1 stay bare: DS.OVRL on the
+        // *2 def carries both signatures, and a DS.ARGS on the *1 def would
+        // duplicate the first signature in the generated .pyi.
         .def("getAngle", &PyAcadUtility::getAngle1)
         .def("getAngle", &PyAcadUtility::getAngle2, DS.OVRL(getAngleOverloads))
         .def("angleFromXAxis", &PyAcadUtility::angleFromXAxis, DS.ARGS({ "startPoint:PyGe.Point3d","endPoint:PyGe.Point3d" }))
