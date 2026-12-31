@@ -858,7 +858,7 @@ void makePyPaperSpaceWrapper()
 {
     PyDocString DS("PaperSpace");
     class_<PyAcadPaperSpace, bases<PyAcadBlock>>("PaperSpace", boost::python::no_init)
-        .def("addPViewport", &PyAcadPaperSpace::addPViewport, DS.ARGS())
+        .def("addPViewport", &PyAcadPaperSpace::addPViewport, DS.ARGS({ "center: PyGe.Point3d", "width: float", "height: float" }))
         .def("cast", &PyAcadPaperSpace::cast, DS.SARGS({ "otherObject: PyAx.AcadObject" })).staticmethod("cast")
         .def("className", &PyAcadPaperSpace::className, DS.SARGS()).staticmethod("className")
         ;
