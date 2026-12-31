@@ -1,6 +1,6 @@
-import wx
 import os
 
+import wx
 from wx import xrc
 
 from pyrx import Ap, Ed, Gs

@@ -50,7 +50,7 @@ def split_class_template(line: str) -> tuple[str, str] | None:
     m = re.search(r"class_\s*<", line)
     if not m:
         return None
-    i = m.start()
+    _i = m.start() #AI check unused
     j = m.end()
     depth, k = 1, j
     while k < len(line) and depth:

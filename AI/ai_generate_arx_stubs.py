@@ -9,7 +9,6 @@ falling back to ai_run.log next to this module.
 import datetime
 import os
 import traceback
-from pyrx import Ap, Ed
 from importlib.machinery import SourceFileLoader
 
 LOG_PATH = os.environ.get("AI_RUN_LOG") or os.path.join(

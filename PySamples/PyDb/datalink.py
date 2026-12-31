@@ -1,6 +1,7 @@
 import os
 import traceback
-from pyrx import Ap, Db, Ed, Ge
+
+from pyrx import Ap, Db, Ge
 
 print("added command MAKEDATALINK")
 print("added command CHECKDATALINK")
