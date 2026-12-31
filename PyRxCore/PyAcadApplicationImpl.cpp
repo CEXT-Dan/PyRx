@@ -2923,7 +2923,7 @@ void PyIAcadSelectionSetImpl::SelectCrossingPolygon(const std::vector<AcGePoint3
 
 void PyIAcadSelectionSetImpl::SelectLast() const
 {
-    PyThrowBadHr(impObj()->Select((AcSelect)PyAcSelect::pyacSelectionSetLast));
+    PyThrowBadHr(impObj()->Select((AcSelect)PyAcSelect::pyacSelectionSetLast, vtMissing, vtMissing, vtMissing, vtMissing));
 }
 
 void PyIAcadSelectionSetImpl::SelectAtPoint(const AcGePoint3d& pt1, const TypedVariants& tvs) const

@@ -175,3 +175,86 @@ class TestAxSelectionSetFilter:
         axSet.removeItems([line1, line2])
         assert axSet.count() == 0
         axSet.delete()
+
+    # No-filter (*1) overloads: previously only the filtered (*2) forms were
+    # exercised, so the reduced-arity bindings had no coverage.
+    def test_selectAll_no_filter(self):
+        axSet = self.axDoc.selectionSets().add("PYRX9")
+        axSet.selectAll()
+        assert axSet.count() >= 2352
+        axSet.delete()
+
+    def test_selectWindow_no_filter(self):
+        axSet = self.axDoc.selectionSets().add("PYRX10")
+        axSet.selectWindow(Ge.Point3d(0, 0, 0), Ge.Point3d(100, 100, 0))
+        assert axSet.count() >= 2352
+        axSet.delete()
+
+    def test_selectCrossing_no_filter(self):
+        axSet = self.axDoc.selectionSets().add("PYRX11")
+        axSet.selectCrossing(Ge.Point3d(0, 0, 0), Ge.Point3d(100, 100, 0))
+        assert axSet.count() >= 2352
+        axSet.delete()
+
+    def test_selectFence_no_filter(self):
+        axSet = self.axDoc.selectionSets().add("PYRX12")
+        axSet.selectFence([Ge.Point3d(5, 0, 0), Ge.Point3d(5, 100, 0)])
+        assert axSet.count() >= 48
+        axSet.delete()
+
+    def test_selectWindowPolygon_no_filter(self):
+        axSet = self.axDoc.selectionSets().add("PYRX13")
+        poly = [
+            Ge.Point3d(0, 0, 0),
+            Ge.Point3d(0, 100, 0),
+            Ge.Point3d(100, 100, 0),
+            Ge.Point3d(100, 0, 0),
+        ]
+        axSet.selectWindowPolygon(poly)
+        assert axSet.count() >= 48
+        axSet.delete()
+
+    def test_selectCrossingPolygon_no_filter(self):
+        axSet = self.axDoc.selectionSets().add("PYRX14")
+        poly = [
+            Ge.Point3d(0, 0, 0),
+            Ge.Point3d(0, 100, 0),
+            Ge.Point3d(100, 100, 0),
+            Ge.Point3d(100, 0, 0),
+        ]
+        axSet.selectCrossingPolygon(poly)
+        assert axSet.count() >= 48
+        axSet.delete()
+
+    def test_selectAtPoint_no_filter(self):
+        axSet = self.axDoc.selectionSets().add("PYRX15")
+        # (5, 10) lies on the setup line from (1, 10) to (10, 10).
+        axSet.selectAtPoint(Ge.Point3d(5, 10, 0))
+        assert axSet.count() >= 1
+        axSet.delete()
+
+    def test_selectLast(self):
+        axSpace = self.axDoc.modelSpace()
+        line = axSpace.addLine(Ge.Point3d(0, 300, 0), Ge.Point3d(100, 300, 0))
+        assert line.objectName() == "AcDbLine"
+        axSet = self.axDoc.selectionSets().add("PYRX16")
+        axSet.selectLast()
+        assert axSet.count() == 1
+        assert axSet.item(0).objectName() == "AcDbLine"
+        axSet.delete()
+
+    def test_erase(self):
+        axSpace = self.axDoc.modelSpace()
+        line1 = axSpace.addLine(Ge.Point3d(0, 200, 0), Ge.Point3d(100, 200, 0))
+        line2 = axSpace.addLine(Ge.Point3d(0, 201, 0), Ge.Point3d(100, 201, 0))
+        axSets = self.axDoc.selectionSets()
+        axSet = axSets.add("PYRX17")
+        sscount = axSets.count()
+        axSet.addItems([line1, line2])
+        assert axSet.count() == 2
+        axSet.erase()
+        # Erase removes the entities in the set, not the set itself.
+        assert axSet.count() == 0
+        assert axSets.count() == sscount
+        axSet.delete()
+        assert axSets.count() == sscount - 1

@@ -2559,6 +2559,35 @@ PyIAcadSecurityParamsImpl* PyAcadSecurityParams::impObj(const std::source_locati
 //PyAcadSelectionSet
 void makePyAcadSelectionSetWrapper()
 {
+    // The *1 overloads take no filter and are bound bare (as in close/extend);
+    // the *2 overloads carry DS.OVRL listing both arities, so the generated
+    // stub is an @overload pair instead of a single signature falsely claiming
+    // a `filter = ...` default (DS.ARGS is docstring-only, no arg() default).
+    constexpr const std::string_view selectAllOverloads = "Overloads:\n"
+        "- None: Any\n"
+        "- filter: Collection[tuple[int, Any]]\n";
+    constexpr const std::string_view selectOnScreenOverloads = "Overloads:\n"
+        "- None: Any\n"
+        "- filter: Collection[tuple[int, Any]]\n";
+    constexpr const std::string_view selectWindowOverloads = "Overloads:\n"
+        "- pt1: PyGe.Point3d, pt2: PyGe.Point3d\n"
+        "- pt1: PyGe.Point3d, pt2: PyGe.Point3d, filter: Collection[tuple[int, Any]]\n";
+    constexpr const std::string_view selectCrossingOverloads = "Overloads:\n"
+        "- pt1: PyGe.Point3d, pt2: PyGe.Point3d\n"
+        "- pt1: PyGe.Point3d, pt2: PyGe.Point3d, filter: Collection[tuple[int, Any]]\n";
+    constexpr const std::string_view selectFenceOverloads = "Overloads:\n"
+        "- pts: Collection[PyGe.Point3d]\n"
+        "- pts: Collection[PyGe.Point3d], filter: Collection[tuple[int, Any]]\n";
+    constexpr const std::string_view selectWindowPolygonOverloads = "Overloads:\n"
+        "- pts: Collection[PyGe.Point3d]\n"
+        "- pts: Collection[PyGe.Point3d], filter: Collection[tuple[int, Any]]\n";
+    constexpr const std::string_view selectCrossingPolygonOverloads = "Overloads:\n"
+        "- pts: Collection[PyGe.Point3d]\n"
+        "- pts: Collection[PyGe.Point3d], filter: Collection[tuple[int, Any]]\n";
+    constexpr const std::string_view selectAtPointOverloads = "Overloads:\n"
+        "- pt1: PyGe.Point3d\n"
+        "- pt1: PyGe.Point3d, filter: Collection[tuple[int, Any]]\n";
+
     PyDocString DS("AcadSelectionSet");
     class_<PyAcadSelectionSet>("AcadSelectionSet", boost::python::no_init)
         .def("count", &PyAcadSelectionSet::count, DS.ARGS())
@@ -2566,28 +2595,29 @@ void makePyAcadSelectionSetWrapper()
         .def("item", &PyAcadSelectionSet::item, DS.ARGS({ "index:int" }))
         .def("name", &PyAcadSelectionSet::name, DS.ARGS())
         .def("highlight", &PyAcadSelectionSet::highlight, DS.ARGS({ "bHighlight:bool" }))
+        .def("erase", &PyAcadSelectionSet::erase, DS.ARGS())
         .def("update", &PyAcadSelectionSet::update, DS.ARGS())
         .def("addItems", &PyAcadSelectionSet::addItems, DS.ARGS({ "entities:Collection[PyAx.AcadEntity]" }))
         .def("removeItems", &PyAcadSelectionSet::removeItems, DS.ARGS({ "entities:Collection[PyAx.AcadEntity]" }))
         .def("clear", &PyAcadSelectionSet::clear, DS.ARGS())
         .def("entities", &PyAcadSelectionSet::entities, DS.ARGS())
         .def("selectAll", &PyAcadSelectionSet::selectAll1)
-        .def("selectAll", &PyAcadSelectionSet::selectAll2, DS.ARGS({ "filter:Collection[tuple[int,Any]] = ..." }))
+        .def("selectAll", &PyAcadSelectionSet::selectAll2, DS.OVRL(selectAllOverloads))
         .def("selectOnScreen", &PyAcadSelectionSet::selectOnScreen1)
-        .def("selectOnScreen", &PyAcadSelectionSet::selectOnScreen2, DS.ARGS({ "filter:Collection[tuple[int,Any]] = ..." }))
+        .def("selectOnScreen", &PyAcadSelectionSet::selectOnScreen2, DS.OVRL(selectOnScreenOverloads))
         .def("selectWindow", &PyAcadSelectionSet::selectWindow1)
-        .def("selectWindow", &PyAcadSelectionSet::selectWindow2, DS.ARGS({ "pt1:PyGe.Point3d", "pt2:PyGe.Point3d", "filter:Collection[tuple[int,Any]] = ..." }))
+        .def("selectWindow", &PyAcadSelectionSet::selectWindow2, DS.OVRL(selectWindowOverloads))
         .def("selectCrossing", &PyAcadSelectionSet::selectCrossing1)
-        .def("selectCrossing", &PyAcadSelectionSet::selectCrossing2, DS.ARGS({ "pt1:PyGe.Point3d", "pt2:PyGe.Point3d", "filter:Collection[tuple[int,Any]] = ..." }))
+        .def("selectCrossing", &PyAcadSelectionSet::selectCrossing2, DS.OVRL(selectCrossingOverloads))
         .def("selectFence", &PyAcadSelectionSet::selectFence1)
-        .def("selectFence", &PyAcadSelectionSet::selectFence2, DS.ARGS({ "pts:Collection[PyGe.Point3d]", "filter:Collection[tuple[int,Any]] = ..." }))
+        .def("selectFence", &PyAcadSelectionSet::selectFence2, DS.OVRL(selectFenceOverloads))
         .def("selectWindowPolygon", &PyAcadSelectionSet::selectWindowPolygon1)
-        .def("selectWindowPolygon", &PyAcadSelectionSet::selectWindowPolygon2, DS.ARGS({ "pts:Collection[PyGe.Point3d]", "filter:Collection[tuple[int,Any]] = ..." }))
+        .def("selectWindowPolygon", &PyAcadSelectionSet::selectWindowPolygon2, DS.OVRL(selectWindowPolygonOverloads))
         .def("selectCrossingPolygon", &PyAcadSelectionSet::selectCrossingPolygon1)
-        .def("selectCrossingPolygon", &PyAcadSelectionSet::selectCrossingPolygon2, DS.ARGS({ "pts:Collection[PyGe.Point3d]", "filter:Collection[tuple[int,Any]] = ..." }))
+        .def("selectCrossingPolygon", &PyAcadSelectionSet::selectCrossingPolygon2, DS.OVRL(selectCrossingPolygonOverloads))
         .def("selectLast", &PyAcadSelectionSet::selectLast, DS.ARGS())
         .def("selectAtPoint", &PyAcadSelectionSet::selectAtPoint1)
-        .def("selectAtPoint", &PyAcadSelectionSet::selectAtPoint2, DS.ARGS({ "pt1:PyGe.Point3d", "filter:Collection[tuple[int,Any]] = ..." }))
+        .def("selectAtPoint", &PyAcadSelectionSet::selectAtPoint2, DS.OVRL(selectAtPointOverloads))
         .def("__getitem__", &PyAcadSelectionSet::item, DS.ARGS({ "index: int" }))
         .def("__iter__", range(&PyAcadSelectionSet::begin, &PyAcadSelectionSet::end))
         .def("className", &PyAcadSelectionSet::className, DS.SARGS()).staticmethod("className")
