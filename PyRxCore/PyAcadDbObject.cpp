@@ -3033,6 +3033,10 @@ std::vector<PyAcadMaterial>::iterator PyAcadMaterials::end()
 //PyAcadTableStyle
 void makePyAcadTableStyleWrapper()
 {
+    constexpr const std::string_view setTemplateIdOverloads = "Overloads:\n"
+        "- id: PyDb.ObjectId\n"
+        "- id: PyDb.ObjectId, option: PyAx.AcMergeCellStyleOption\n";
+
     PyDocString DS("AcadTableStyle");
     class_<PyAcadTableStyle, bases<PyAcadObject>>("AcadTableStyle", boost::python::no_init)
         .def("name", &PyAcadTableStyle::name, DS.ARGS())
@@ -3060,7 +3064,7 @@ void makePyAcadTableStyleWrapper()
         .def("numCellStyles", &PyAcadTableStyle::numCellStyles, DS.ARGS())
         .def("cellStyles", &PyAcadTableStyle::cellStyles, DS.ARGS())
         .def("textStyleId", &PyAcadTableStyle::textStyleId, DS.ARGS({ "cell_style_name:str" }))
-        .def("setTextStyleId", &PyAcadTableStyle::setTextStyleId, DS.ARGS({ "cell_style_name:str", "text_style_id:PyDb.ObjectIdr" }))
+        .def("setTextStyleId", &PyAcadTableStyle::setTextStyleId, DS.ARGS({ "cell_style_name:str", "text_style_id:PyDb.ObjectId" }))
         .def("textHeight", &PyAcadTableStyle::textHeight, DS.ARGS({ "cell_style_name:str" }))
         .def("setTextHeight", &PyAcadTableStyle::setTextHeight, DS.ARGS({ "cell_style_name:str", "height_value:float" }))
         .def("alignment", &PyAcadTableStyle::alignment, DS.ARGS({ "cell_style_name:str" }))
@@ -3076,7 +3080,7 @@ void makePyAcadTableStyleWrapper()
         .def("cellClass", &PyAcadTableStyle::cellClass, DS.ARGS({ "cell_style_name:str" }))
         .def("setCellClass", &PyAcadTableStyle::setCellClass, DS.ARGS({ "cell_style_name:str", "class_value:int" }))
         .def("rotation", &PyAcadTableStyle::rotation, DS.ARGS({ "cell_style_name:str" }))
-        .def("setRotation", &PyAcadTableStyle::setRotation, DS.ARGS({ "cell_style_name:str", "rotation_angle:int" }))
+        .def("setRotation", &PyAcadTableStyle::setRotation, DS.ARGS({ "cell_style_name:str", "rotation_angle:float" }))
         .def("isMergeAllEnabled", &PyAcadTableStyle::isMergeAllEnabled, DS.ARGS({ "cell_style_name:str" }))
         .def("enableMergeAll", &PyAcadTableStyle::enableMergeAll, DS.ARGS({ "cell_style_name:str", "enable_flag:bool" }))
         .def("gridLineWeight", &PyAcadTableStyle::gridLineWeight, DS.ARGS({ "cell_style_name:str","grid_line_type:PyAx.AcGridLineType" }))
@@ -3087,7 +3091,7 @@ void makePyAcadTableStyleWrapper()
         .def("setGridVisibility", &PyAcadTableStyle::setGridVisibility, DS.ARGS({ "cell_style_name:str", "grid_line_type:PyAx.AcGridLineType", "visibility_flag:bool" }))
         .def("templateId", &PyAcadTableStyle::templateId, DS.ARGS())
         .def("setTemplateId", &PyAcadTableStyle::setTemplateId1)
-        .def("setTemplateId", &PyAcadTableStyle::setTemplateId2, DS.ARGS({ "id:PyDb.ObjectId", "option:PyAx.AcMergeCellStyleOption = PyAx.AcMergeCellStyleOption.acMergeCellStyleNone" }))
+        .def("setTemplateId", &PyAcadTableStyle::setTemplateId2, DS.OVRL(setTemplateIdOverloads))
         .def("cast", &PyAcadTableStyle::cast, DS.SARGS({ "otherObject: PyAx.AcadObject" })).staticmethod("cast")
         .def("className", &PyAcadTableStyle::className, DS.SARGS()).staticmethod("className")
         ;

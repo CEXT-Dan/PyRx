@@ -289,9 +289,10 @@ class TestAxTableStyle:
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_GRX
     def test_setRotation(self):
+        # rotation_angle is a double (float), not an int.
         style = self._get_style()
         cs = self._cell_style()
-        style.setRotation(cs, 90)
+        style.setRotation(cs, 90.0)
         assert style.rotation(cs) == 90.0
 
     @pytest.mark.known_failure_ZRX
@@ -378,11 +379,25 @@ class TestAxTableStyle:
         style = self._get_style()
         cs = self._cell_style()
         current = style.textStyleId(cs)
+        assert isinstance(current, Db.ObjectId)
         style.setTextStyleId(cs, current)
+        assert style.textStyleId(cs) == current
 
     @pytest.mark.known_failure_BRX
     @pytest.mark.known_failure_GRX
     def test_setTemplateId(self):
+        # 1-arg form dispatches to put_TemplateId.
         style = self._get_style()
         current = style.templateId()
         style.setTemplateId(current)
+        assert style.templateId() == current
+
+    @pytest.mark.known_failure_BRX
+    @pytest.mark.known_failure_GRX
+    def test_setTemplateId2(self):
+        # 2-arg form dispatches to SetTemplateId(id, option); the
+        # option has no default -- both arguments are required.
+        style = self._get_style()
+        current = style.templateId()
+        style.setTemplateId(current, Ax.AcMergeCellStyleOption.acMergeCellStyleNone)
+        assert style.templateId() == current
