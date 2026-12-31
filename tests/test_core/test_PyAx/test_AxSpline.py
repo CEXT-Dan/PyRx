@@ -125,22 +125,26 @@ class TestAxSpline:
 
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
-    @pytest.mark.known_failure_ARX
     @pytest.mark.known_failure_GRX
     def test_weights(self):
+        # The Weights COM property is only available on a rational spline;
+        # a fit-created spline is non-rational (weights() raises, weight(0)
+        # returns the -1.0 sentinel). setWeight(0, ...) makes it rational.
         ent = self._add_spline()
+        ent.setWeight(0, 2.0)
         ws = ent.weights()
         assert len(ws) == ent.numberOfControlPoints()
-        for w in ws:
-            assert w == 1.0
+        assert ws[0] == 2.0
+        assert all(w == 1.0 for w in ws[1:])
 
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
-    @pytest.mark.known_failure_ARX
     @pytest.mark.known_failure_GRX
     def test_weight(self):
+        # See test_weights: weight(0) is only meaningful once rational.
         ent = self._add_spline()
-        assert ent.weight(0) == 1.0
+        ent.setWeight(0, 2.0)
+        assert ent.weight(0) == 2.0
 
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
@@ -151,16 +155,19 @@ class TestAxSpline:
 
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
-    @pytest.mark.known_failure_ARX
     @pytest.mark.known_failure_GRX
     def test_setWeights(self):
+        # put_Weights likewise requires a rational spline on ARX; make it
+        # rational first, then the whole array can be replaced.
         ent = self._add_spline()
+        ent.setWeight(0, 2.0)
         n = ent.numberOfControlPoints()
         weights = [1.0] * n
         weights[0] = 2.0
         ent.setWeights(weights)
         assert ent.isRational() == True
-        assert ent.weight(0) == 2.0
+        # Verify via weights(): GetWeight(0) throws after put_Weights on ARX.
+        assert ent.weights() == weights
 
     # --- knots ---
 
@@ -168,6 +175,24 @@ class TestAxSpline:
         ent = self._add_spline()
         knots = ent.knots()
         assert len(knots) > 0
+        # Knot values are scalar parameters, not Vector3d triples.
+        assert all(isinstance(knot, float) for knot in knots)
+        assert knots == sorted(knots)
+        assert len(knots) == ent.numberOfControlPoints() + ent.degree() + 1
+
+    def test_setKnots(self):
+        ent = self._add_spline()
+        knots = ent.knots()
+        ent.setKnots(knots)
+        assert ent.knots() == knots
+
+    def test_numberOfFitPoints(self):
+        pnts = [Ge.Point3d(1, 1, 0), Ge.Point3d(5, 5, 0), Ge.Point3d(10, 0, 0)]
+        ent = self._add_spline(pnts)
+        assert ent.numberOfFitPoints() == 3
+        assert ent.numberOfFitPoints() == len(ent.fitPoints())
+        ent.addFitPoint(3, Ge.Point3d(20, 0, 0))
+        assert ent.numberOfFitPoints() == 4
 
     # --- closed / periodic / planar ---
 
@@ -177,7 +202,6 @@ class TestAxSpline:
 
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_BRX
-    @pytest.mark.known_failure_ARX
     @pytest.mark.known_failure_GRX
     def test_setClosed2(self):
         ent = self._add_spline()
@@ -188,15 +212,9 @@ class TestAxSpline:
         ent = self._add_spline()
         assert ent.isPeriodic() == False
 
-    @pytest.mark.known_failure_ARX
     def test_isPlanar(self):
         ent = self._add_spline()
-        result = ent.isPlanar()
-        # Stub declares tuple[bool, Plane]; implementation may return plain bool
-        if isinstance(result, tuple):
-            assert result[0] == True
-        else:
-            assert result == True
+        assert ent.isPlanar() == True
 
     # --- tangents ---
 

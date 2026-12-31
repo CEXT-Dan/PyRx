@@ -2555,8 +2555,12 @@
             "list[PyGe.Point3d]"
         ],
         [
+            "PyAx::AcadSpline::isPlanar",
+            "bool"
+        ],
+        [
             "PyAx::AcadSpline::knots",
-            "list[PyGe.Vector3d]"
+            "list[float]"
         ],
         [
             " PyAx::AcadSpline::offset",

@@ -824,6 +824,7 @@ public:
     virtual ~PyIAcadSplineImpl() override = default;
 
     long                    GetNumberOfControlPoints() const;
+    long                    GetNumberOfFitPoints() const;
     Point3dCoordinates      GetControlPoints() const;
     void                    SetControlPoints(const Point3dCoordinates& coords) const;
     Point3dCoordinates      GetFitPoints() const;
@@ -852,8 +853,8 @@ public:
     PyIAcadEntityPtrArray   Offset(double val) const;
     void                    PurgeFitData() const;
     void                    Reverse() const;
-    Vector3dDirections      GetKnots() const;
-    void                    SetKnots(const Vector3dDirections& val) const;
+    Doubles                 GetKnots() const;
+    void                    SetKnots(const Doubles& val) const;
     Doubles                 GetWeights() const;
     void                    SetWeights(const Doubles& val) const;
     PyAcSplineKnotParameterizationType  GetKnotParameterization() const;

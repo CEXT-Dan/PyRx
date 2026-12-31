@@ -3672,6 +3672,13 @@ long PyIAcadSplineImpl::GetNumberOfControlPoints() const
     return rtval;
 }
 
+long PyIAcadSplineImpl::GetNumberOfFitPoints() const
+{
+    long rtval = 0.0;
+    PyThrowBadHr(impObj()->get_NumberOfFitPoints(&rtval));
+    return rtval;
+}
+
 Point3dCoordinates PyIAcadSplineImpl::GetControlPoints() const
 {
     _variant_t vtcoords;
@@ -3870,19 +3877,19 @@ void PyIAcadSplineImpl::Reverse() const
     PyThrowBadHr(impObj()->Reverse());
 }
 
-Vector3dDirections PyIAcadSplineImpl::GetKnots() const
+Doubles PyIAcadSplineImpl::GetKnots() const
 {
     _variant_t vtcoords;
-    Vector3dDirections coords;
+    Doubles coords;
     PyThrowBadHr(impObj()->get_Knots(&vtcoords));
-    PyThrowBadHr(VariantToAcGeVector3ds(vtcoords, coords));
+    PyThrowBadHr(VariantToDoubleArray(vtcoords, coords));
     return coords;
 }
 
-void PyIAcadSplineImpl::SetKnots(const Vector3dDirections& coords) const
+void PyIAcadSplineImpl::SetKnots(const Doubles& coords) const
 {
     _variant_t vtcoords;
-    PyThrowBadHr(AcGeVector3dsToVariant(vtcoords, coords));
+    PyThrowBadHr(DoubleArrayToVariant(vtcoords, coords));
     PyThrowBadHr(impObj()->put_Knots(vtcoords));
 }
 
@@ -3890,8 +3897,8 @@ Doubles PyIAcadSplineImpl::GetWeights() const
 {
     _variant_t vtcoords;
     Doubles coords;
+    PyThrowBadHr(impObj()->get_Weights(&vtcoords));
     PyThrowBadHr(VariantToDoubleArray(vtcoords, coords));
-    PyThrowBadHr(impObj()->put_Knots(vtcoords));
     return coords;
 }
 
@@ -3998,7 +4005,7 @@ void PyIAcadSplineImpl::SetClosed2(bool val) const
 #if defined(_BRXTARGET270) || defined(_GRXTARGET250) || defined(_ZRXTARGET250)
     throw PyNotimplementedByHost{};
 #else
-    PyThrowBadHr(impObj()->put_Closed2(val));
+    PyThrowBadHr(impObj()->put_Closed2(val ? VARIANT_TRUE : VARIANT_FALSE));
 #endif
 }
 

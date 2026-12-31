@@ -962,6 +962,7 @@ public:
     virtual ~PyAcadSpline() override = default;
 
     long                    numberOfControlPoints() const;
+    long                    numberOfFitPoints() const;
     boost::python::list     controlPoints() const;
     void                    setControlPoints(const boost::python::object& coords) const;
     boost::python::list     fitPoints() const;

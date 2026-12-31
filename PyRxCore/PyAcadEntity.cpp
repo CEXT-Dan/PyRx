@@ -3793,6 +3793,7 @@ void makePyAcadSplineWrapper()
     PyDocString DS("AcadSpline");
     class_<PyAcadSpline, bases<PyAcadEntity>>("AcadSpline", boost::python::no_init)
         .def("numberOfControlPoints", &PyAcadSpline::numberOfControlPoints, DS.ARGS())
+        .def("numberOfFitPoints", &PyAcadSpline::numberOfFitPoints, DS.ARGS())
         .def("controlPoints", &PyAcadSpline::controlPoints, DS.ARGS())
         .def("setControlPoints", &PyAcadSpline::setControlPoints, DS.ARGS({ "points:Collection[PyGe.Point3d]" }))
         .def("fitPoints", &PyAcadSpline::fitPoints, DS.ARGS())
@@ -3822,7 +3823,7 @@ void makePyAcadSplineWrapper()
         .def("purgeFitData", &PyAcadSpline::purgeFitData, DS.ARGS())
         .def("reverse", &PyAcadSpline::reverse, DS.ARGS())
         .def("knots", &PyAcadSpline::knots, DS.ARGS())
-        .def("setKnots", &PyAcadSpline::setKnots, DS.ARGS({ "knots:Collection[PyGe.Vector3d]" }))
+        .def("setKnots", &PyAcadSpline::setKnots, DS.ARGS({ "knots:Collection[float]" }))
         .def("weights", &PyAcadSpline::weights, DS.ARGS())
         .def("setWeights", &PyAcadSpline::setWeights, DS.ARGS({ "weights:Collection[float]" }))
         .def("knotParameterization", &PyAcadSpline::knotParameterization, DS.ARGS())
@@ -3848,6 +3849,11 @@ PyAcadSpline::PyAcadSpline(std::shared_ptr<PyIAcadSplineImpl> ptr)
 long PyAcadSpline::numberOfControlPoints() const
 {
     return impObj()->GetNumberOfControlPoints();
+}
+
+long PyAcadSpline::numberOfFitPoints() const
+{
+    return impObj()->GetNumberOfFitPoints();
 }
 
 boost::python::list PyAcadSpline::controlPoints() const
@@ -3996,12 +4002,16 @@ void PyAcadSpline::reverse() const
 
 boost::python::list PyAcadSpline::knots() const
 {
-    return Vector3dArrayToPyList(impObj()->GetKnots());
+    PyAutoLockGIL lock;
+    boost::python::list pylist;
+    for (const auto item : impObj()->GetKnots())
+        pylist.append(item);
+    return pylist;
 }
 
 void PyAcadSpline::setKnots(const boost::python::object& val) const
 {
-    impObj()->SetKnots(py_list_to_std_vector<AcGeVector3d>(val));
+    impObj()->SetKnots(py_list_to_std_vector<double>(val));
 }
 
 boost::python::list PyAcadSpline::weights() const
