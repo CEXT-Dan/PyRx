@@ -1298,6 +1298,30 @@ void PyIAcadSectionTypeSettingsImpl::SetCurveTangencyLinesLineweight(PyAcLineWei
     PyThrowBadHr(impObj()->put_CurveTangencyLinesLineweight((AcLineWeight)val));
 }
 
+#if defined(_GRXTARGET)
+bool PyIAcadSectionTypeSettingsImpl::GetIntersectionBoundaryVisible() const
+{
+    throw PyNotimplementedByHost();
+}
+
+void PyIAcadSectionTypeSettingsImpl::SetIntersectionBoundaryVisible(bool val) const
+{
+    throw PyNotimplementedByHost();
+}
+#else
+bool PyIAcadSectionTypeSettingsImpl::GetIntersectionBoundaryVisible() const
+{
+    VARIANT_BOOL rtVal = VARIANT_FALSE;
+    PyThrowBadHr(impObj2()->get_IntersectionBoundaryVisible(&rtVal));
+    return rtVal != VARIANT_FALSE;
+}
+
+void PyIAcadSectionTypeSettingsImpl::SetIntersectionBoundaryVisible(bool val) const
+{
+    PyThrowBadHr(impObj2()->put_IntersectionBoundaryVisible(val ? VARIANT_TRUE : VARIANT_FALSE));
+}
+#endif
+
 IAcadSectionTypeSettings* PyIAcadSectionTypeSettingsImpl::impObj(const std::source_location& src /*= std::source_location::current()*/) const
 {
     if (m_pimpl == nullptr) [[unlikely]] {
@@ -1305,6 +1329,20 @@ IAcadSectionTypeSettings* PyIAcadSectionTypeSettingsImpl::impObj(const std::sour
     }
     return static_cast<IAcadSectionTypeSettings*>(m_pimpl.GetInterfacePtr());
 }
+
+#if !defined(_GRXTARGET)
+IAcadSectionTypeSettings2* PyIAcadSectionTypeSettingsImpl::impObj2(const std::source_location& src /*= std::source_location::current()*/) const
+{
+    if (m_pimpl != nullptr)
+    {
+        IAcadSectionTypeSettings2* pObj = nullptr;
+        if (m_pimpl->QueryInterface(IID_IAcadSectionTypeSettings2, (void**)&pObj) == S_OK && pObj) {
+            return pObj;
+        }
+    }
+    throw PyNullObject(src);
+}
+#endif
 
 //------------------------------------------------------------------------------------
 //PyIAcadDatabasePreferencesImpl

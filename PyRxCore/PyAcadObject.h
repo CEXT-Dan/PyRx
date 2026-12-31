@@ -236,6 +236,8 @@ public:
     void                    setCurveTangencyLinesPlotStyleName(const std::string& val) const;
     PyAcLineWeight          curveTangencyLinesLineweight() const;
     void                    setCurveTangencyLinesLineweight(PyAcLineWeight val) const;
+    bool                    intersectionBoundaryVisible() const;
+    void                    setIntersectionBoundaryVisible(bool val) const;
 
     static std::string  className();
 public:

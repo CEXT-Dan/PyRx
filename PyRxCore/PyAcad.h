@@ -187,6 +187,9 @@
 #define IAcadHyperlinks IZcadHyperlinks
 #define IAcadSectionTypeSettingsPtr IZcadSectionTypeSettingsPtr
 #define IAcadSectionTypeSettings IZcadSectionTypeSettings
+#define IAcadSectionTypeSettings2Ptr IZcadSectionTypeSettings2Ptr
+#define IAcadSectionTypeSettings2 IZcadSectionTypeSettings2
+#define IID_IAcadSectionTypeSettings2 IID_IZcadSectionTypeSettings2
 #define IAcadDatabasePreferencesPtr IZcadDatabasePreferencesPtr
 #define IAcadDatabasePreferences IZcadDatabasePreferences
 #define IAcadSummaryInfoPtr IZcadSummaryInfoPtr

@@ -396,6 +396,8 @@ void makePyAcadSectionTypeSettingsWrapper()
         .def("setCurveTangencyLinesPlotStyleName", &PyAcadSectionTypeSettings::setCurveTangencyLinesPlotStyleName, DS.ARGS({ "val:str" }))
         .def("curveTangencyLinesLineweight", &PyAcadSectionTypeSettings::curveTangencyLinesLineweight, DS.ARGS())
         .def("setCurveTangencyLinesLineweight", &PyAcadSectionTypeSettings::setCurveTangencyLinesLineweight, DS.ARGS({ "val:PyAx.AcLineWeight" }))
+        .def("intersectionBoundaryVisible", &PyAcadSectionTypeSettings::intersectionBoundaryVisible, DS.ARGS())
+        .def("setIntersectionBoundaryVisible", &PyAcadSectionTypeSettings::setIntersectionBoundaryVisible, DS.ARGS({ "val:bool" }))
         .def("className", &PyAcadSectionTypeSettings::className, DS.SARGS()).staticmethod("className")
         ;
 }
@@ -893,6 +895,16 @@ PyAcLineWeight PyAcadSectionTypeSettings::curveTangencyLinesLineweight() const
 void PyAcadSectionTypeSettings::setCurveTangencyLinesLineweight(PyAcLineWeight val) const
 {
     impObj()->SetCurveTangencyLinesLineweight(val);
+}
+
+bool PyAcadSectionTypeSettings::intersectionBoundaryVisible() const
+{
+    return impObj()->GetIntersectionBoundaryVisible();
+}
+
+void PyAcadSectionTypeSettings::setIntersectionBoundaryVisible(bool val) const
+{
+    impObj()->SetIntersectionBoundaryVisible(val);
 }
 
 std::string PyAcadSectionTypeSettings::className()

@@ -189,10 +189,14 @@ public:
     void                    SetCurveTangencyLinesPlotStyleName(const CString& val) const;
     PyAcLineWeight          GetCurveTangencyLinesLineweight() const;
     void                    SetCurveTangencyLinesLineweight(PyAcLineWeight val) const;
+    bool                    GetIntersectionBoundaryVisible() const;
+    void                    SetIntersectionBoundaryVisible(bool val) const;
     IAcadSectionTypeSettings* impObj(const std::source_location& src = std::source_location::current()) const;
+#if !defined(_GRXTARGET)
+    IAcadSectionTypeSettings2* impObj2(const std::source_location& src = std::source_location::current()) const;
+#endif
 protected:
     IAcadSectionTypeSettingsPtr m_pimpl;
-    //IAcadSectionTypeSettings2
 };
 
 //------------------------------------------------------------------------------------
