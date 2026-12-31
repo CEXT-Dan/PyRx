@@ -4353,7 +4353,7 @@ void makePyAcadToleranceWrapper()
         .def("scaleFactor", &PyAcadTolerance::scaleFactor, DS.ARGS())
         .def("setScaleFactor", &PyAcadTolerance::setScaleFactor, DS.ARGS({ "factor:float" }))
         .def("dimensionLineColor", &PyAcadTolerance::dimensionLineColor, DS.ARGS())
-        .def("setDimensionLineColor", &PyAcadTolerance::setDimensionLineColor, DS.ARGS({ "color_index:float" }))
+        .def("setDimensionLineColor", &PyAcadTolerance::setDimensionLineColor, DS.ARGS({ "color: PyAx.AcColor" }))
         .def("cast", &PyAcadTolerance::cast, DS.SARGS({ "otherObject: PyAx.AcadObject" })).staticmethod("cast")
         .def("className", &PyAcadTolerance::className, DS.SARGS()).staticmethod("className")
         ;
