@@ -2117,6 +2117,16 @@ void PyAcadApplicationImpl::SetWindowTop(int val) const
     PyThrowBadHr(impObj()->put_WindowTop(val));
 }
 
+bool PyAcadApplicationImpl::IsEqualTo(const PyAcadApplicationImpl& other) const
+{
+    return impObj() == other.impObj();
+}
+
+std::size_t PyAcadApplicationImpl::Hash() const
+{
+    return std::hash<IAcadApplication*>{}(m_pimpl.GetInterfacePtr());
+}
+
 bool PyAcadApplicationImpl::runTest()
 {
     AcAxDocLock lock;

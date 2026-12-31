@@ -340,6 +340,9 @@ public:
     void                    setWindowState(PyAcWindowState val) const;
     int                     getWindowTop() const;
     void                    setWindowTop(int val) const;
+    bool                    isEqualTo(const PyAcadApplication& other) const;
+    bool                    isNotEqualTo(const PyAcadApplication& other) const;
+    std::size_t             hash() const;
     static std::string      className();
 
     //internal 

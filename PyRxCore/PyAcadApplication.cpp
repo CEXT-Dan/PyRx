@@ -1073,6 +1073,9 @@ void makePyAcadApplicationWrapper()
         .def("menuBar", &PyAcadApplication::menuBar, DS.ARGS())
         .def("menuGroups", &PyAcadApplication::menuGroups, DS.ARGS())
         .def("preferences", &PyAcadApplication::preferences, DS.ARGS())
+        .def("__eq__", &PyAcadApplication::isEqualTo, DS.ARGS({ "rhs: PyAx.AcadApplication" }))
+        .def("__ne__", &PyAcadApplication::isNotEqualTo, DS.ARGS({ "rhs: PyAx.AcadApplication" }))
+        .def("__hash__", &PyAcadApplication::hash, DS.ARGS())
         .def("className", &PyAcadApplication::className, DS.SARGS()).staticmethod("className")
         ;
 }
@@ -1299,6 +1302,21 @@ int PyAcadApplication::getWindowTop() const
 void PyAcadApplication::setWindowTop(int val) const
 {
     impObj()->SetWindowTop(val);
+}
+
+bool PyAcadApplication::isEqualTo(const PyAcadApplication& other) const
+{
+    return impObj()->IsEqualTo(*other.impObj());
+}
+
+bool PyAcadApplication::isNotEqualTo(const PyAcadApplication& other) const
+{
+    return !impObj()->IsEqualTo(*other.impObj());
+}
+
+std::size_t PyAcadApplication::hash() const
+{
+    return impObj()->Hash();
 }
 
 std::string PyAcadApplication::className()

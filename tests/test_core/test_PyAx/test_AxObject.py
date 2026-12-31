@@ -53,6 +53,7 @@ class TestAxObject:
         assert isinstance(app, Ax.AcadApplication)
         assert app.className() == "AcadApplication"
         assert app.getName() == self.axApp.getName()
+        assert app == self.axApp
         assert app.activeDocument().name() == self.axDoc.name()
 
     def test_isEqualTo(self):
