@@ -677,7 +677,7 @@ CString PyIAcadTableImpl::GetCellFormat(int row, int col) const
 void PyIAcadTableImpl::SetCellFormat(int row, int col, const CString& val) const
 {
     _bstr_t bstrval{ val };
-    PyThrowBadHr(impObj()->SetCellFormat(row, row, bstrval));
+    PyThrowBadHr(impObj()->SetCellFormat(row, col, bstrval));
 }
 
 AcValue PyIAcadTableImpl::GetCellValue(int row, int col) const

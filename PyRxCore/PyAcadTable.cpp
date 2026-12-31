@@ -46,6 +46,13 @@ void makePyAcadTableWrapper()
         "- row: int, col: int, id:PyDb.ObjectId\n"
         "- row: int, col: int, nContent:int, id:PyDb.ObjectId, nflag:PyAx.AcCellOption\n";
 
+    constexpr const std::string_view autoScaleOverloads = "Overloads:\n"
+        "- row: int, col: int\n"
+        "- row: int, col: int, nContent:int\n";
+
+    constexpr const std::string_view setAutoScaleOverloads = "Overloads:\n"
+        "- row: int, col: int, val:bool\n"
+        "- row: int, col: int, nContent:int, val:bool\n";
 
     PyDocString DS("AcadTable");
     class_<PyAcadTable, bases<PyAcadEntity>>("AcadTable", boost::python::no_init)
@@ -66,15 +73,15 @@ void makePyAcadTableWrapper()
         .def("horzCellMargin", &PyAcadTable::horzCellMargin, DS.ARGS())
         .def("setHorzCellMargin", &PyAcadTable::setHorzCellMargin, DS.ARGS({ "val:float" }))
         .def("insertionPoint", &PyAcadTable::insertionPoint, DS.ARGS())
-        .def("setInsertionPoint", &PyAcadTable::setInsertionPoint, DS.ARGS({ "val:float" }))
-        .def("columnWidth", &PyAcadTable::columnWidth, DS.ARGS())
+        .def("setInsertionPoint", &PyAcadTable::setInsertionPoint, DS.ARGS({ "val:PyGe.Point3d" }))
+        .def("columnWidth", &PyAcadTable::columnWidth, DS.ARGS({ "col:int" }))
         .def("setColumnWidth", &PyAcadTable::setColumnWidth1)
         .def("setColumnWidth", &PyAcadTable::setColumnWidth2, DS.OVRL(setColumnWidthOverloads))
-        .def("rowHeight", &PyAcadTable::rowHeight, DS.ARGS())
+        .def("rowHeight", &PyAcadTable::rowHeight, DS.ARGS({ "row:int" }))
         .def("setRowHeight", &PyAcadTable::setRowHeight1)
         .def("setRowHeight", &PyAcadTable::setRowHeight2, DS.OVRL(setRowHeightOverloads))
-        .def("minimumColumnWidth", &PyAcadTable::minimumColumnWidth, DS.ARGS({ "val:int" }))
-        .def("minimumRowHeight", &PyAcadTable::minimumRowHeight, DS.ARGS({ "val:int" }))
+        .def("minimumColumnWidth", &PyAcadTable::minimumColumnWidth, DS.ARGS({ "col:int" }))
+        .def("minimumRowHeight", &PyAcadTable::minimumRowHeight, DS.ARGS({ "row:int" }))
         .def("minimumTableWidth", &PyAcadTable::minimumTableWidth, DS.ARGS())
         .def("minimumTableHeight", &PyAcadTable::minimumTableHeight, DS.ARGS())
         .def("direction", &PyAcadTable::direction, DS.ARGS())
@@ -86,7 +93,7 @@ void makePyAcadTableWrapper()
         .def("tableStyleOverrides", &PyAcadTable::tableStyleOverrides, DS.ARGS())
         .def("clearTableStyleOverrides", &PyAcadTable::clearTableStyleOverrides, DS.ARGS({ "val:int" }))
         .def("cellType", &PyAcadTable::cellType, DS.ARGS({ "row:int","col:int" }))
-        .def("clearTableStyleOverrides", &PyAcadTable::clearTableStyleOverrides, DS.ARGS({ "row:int","col:int","val:PyAx.AcCellType" }))
+        .def("setCellType", &PyAcadTable::setCellType, DS.ARGS({ "row:int","col:int","val:PyAx.AcCellType" }))
         .def("cellExtents", &PyAcadTable::cellExtents, DS.ARGS({ "row:int","col:int","bOuterCell:bool" }))
         .def("attachmentPoint", &PyAcadTable::attachmentPoint, DS.ARGS({ "row:int","col:int" }))
         .def("cellAlignment", &PyAcadTable::cellAlignment, DS.ARGS({ "row:int","col:int" }))
@@ -108,8 +115,8 @@ void makePyAcadTableWrapper()
         .def("setCellTextHeight", &PyAcadTable::setCellTextHeight, DS.ARGS({ "row:int","col:int","val:float" }))
         .def("textRotation", &PyAcadTable::textRotation, DS.ARGS({ "row:int","col:int" }))
         .def("setTextRotation", &PyAcadTable::setTextRotation, DS.ARGS({ "row:int","col:int","val:PyAx.AcRotationAngle" }))
-        .def("autoScale", &PyAcadTable::autoScale, DS.ARGS({ "row:int","col:int" }))
-        .def("setAutoScale", &PyAcadTable::setAutoScale, DS.ARGS({ "row:int","col:int","val:bool" }))
+        .def("autoScale", &PyAcadTable::autoScale)
+        .def("setAutoScale", &PyAcadTable::setAutoScale)
         .def("blockTableRecordId", &PyAcadTable::blockTableRecordId1)
         .def("blockTableRecordId", &PyAcadTable::blockTableRecordId2, DS.OVRL(blockTableRecordIdOverloads))
         .def("setBlockTableRecordId", &PyAcadTable::setBlockTableRecordId1)
@@ -128,7 +135,7 @@ void makePyAcadTableWrapper()
         .def("setCellGridColor", &PyAcadTable::setCellGridColor, DS.ARGS({ "row:int","col:int","mask:PyAx.AcCellEdgeMask","val:PyAx.AcadAcCmColor" }))
         .def("cellGridVisibility", &PyAcadTable::cellGridVisibility, DS.ARGS({ "row:int","col:int","mask:PyAx.AcCellEdgeMask" }))
         .def("setCellGridVisibility", &PyAcadTable::setCellGridVisibility, DS.ARGS({ "row:int","col:int","mask:PyAx.AcCellEdgeMask","val:bool" }))
-        .def("insertColumns", &PyAcadTable::insertColumns, DS.ARGS({ "col:int","width:float","rows:int" }))
+        .def("insertColumns", &PyAcadTable::insertColumns, DS.ARGS({ "col:int","width:float","cols:int" }))
         .def("deleteColumns", &PyAcadTable::deleteColumns, DS.ARGS({ "col:int","cols:int" }))
         .def("insertRows", &PyAcadTable::insertRows, DS.ARGS({ "row:int","width:float","rows:int" }))
         .def("deleteRows", &PyAcadTable::deleteRows, DS.ARGS({ "row:int","rows:int" }))
@@ -160,7 +167,13 @@ void makePyAcadTableWrapper()
         .def("setCellValue", &PyAcadTable::setCellValue, DS.ARGS({ "row:int","col:int","val:PyDb.AcValue" }))
         .def("value", &PyAcadTable::value, DS.ARGS({ "row:int","col:int","nContent:int" }))
         .def("setValue", &PyAcadTable::setValue, DS.ARGS({ "row:int","col:int","nContent:int","val:PyDb.AcValue" }))
+        .def("setValueFromText", &PyAcadTable::setValueFromText, DS.ARGS({ "row:int","col:int","nContent:int","val:str","nOption:PyAx.AcParseOption" }))
         .def("setCellValueFromText", &PyAcadTable::setCellValueFromText, DS.ARGS({ "row:int","col:int","val:str","nOption:PyAx.AcParseOption" }))
+        .def("resetCellValue", &PyAcadTable::resetCellValue, DS.ARGS({ "row:int","col:int" }))
+        .def("isEmpty", &PyAcadTable::isEmpty, DS.ARGS({ "row:int","col:int" }))
+        .def("createContent", &PyAcadTable::createContent, DS.ARGS({ "row:int","col:int","nIndex:int" }))
+        .def("moveContent", &PyAcadTable::moveContent, DS.ARGS({ "row:int","col:int","nFromIndex:int","nToIndex:int" }))
+        .def("deleteContent", &PyAcadTable::deleteContent, DS.ARGS({ "row:int","col:int" }))
         .def("dataFormat", &PyAcadTable::dataFormat, DS.ARGS({ "row:int","col:int","nContent:int" }))
         .def("setDataFormat", &PyAcadTable::setDataFormat, DS.ARGS({ "row:int","col:int","nContent:int","val:str" }))
         .def("textString", &PyAcadTable::textString, DS.ARGS({ "row:int","col:int","nContent:int" }))
@@ -179,8 +192,8 @@ void makePyAcadTableWrapper()
         .def("setTextHeight", &PyAcadTable::setTextHeight2, DS.ARGS({ "row:int","col:int","nContent:int","val:float" }))
         .def("rotation", &PyAcadTable::rotation, DS.ARGS({ "row:int","col:int","nContent:int" }))
         .def("setRotation", &PyAcadTable::setRotation, DS.ARGS({ "row:int","col:int","nContent:int","val:float" }))
-        .def("autoScale", &PyAcadTable::autoScale, DS.ARGS({ "row:int","col:int","nContent:int" }))
-        .def("setAutoScale", &PyAcadTable::setAutoScale2, DS.ARGS({ "row:int","col:int","nContent:int","val:bool" }))
+        .def("autoScale", &PyAcadTable::autoScale2, DS.OVRL(autoScaleOverloads))
+        .def("setAutoScale", &PyAcadTable::setAutoScale2, DS.OVRL(setAutoScaleOverloads))
         .def("scale", &PyAcadTable::scale, DS.ARGS({ "row:int","col:int","nContent:int" }))
         .def("setScale", &PyAcadTable::setScale, DS.ARGS({ "row:int","col:int","nContent:int","val:float" }))
         .def("removeAllOverrides", &PyAcadTable::removeAllOverrides, DS.ARGS({ "row:int","col:int" }))
@@ -676,12 +689,12 @@ boost::python::tuple PyAcadTable::isMergedCell(int row, int col) const
 
 PyDbObjectId PyAcadTable::fieldId1(int row, int col) const
 {
-    return impObj()->GetFieldId(col, row);
+    return impObj()->GetFieldId(row, col);
 }
 
 void PyAcadTable::setFieldId1(int row, int col, const PyDbObjectId& id) const
 {
-    impObj()->SetFieldId(col, row, id.m_id);
+    impObj()->SetFieldId(row, col, id.m_id);
 }
 
 void PyAcadTable::generateLayout() const
