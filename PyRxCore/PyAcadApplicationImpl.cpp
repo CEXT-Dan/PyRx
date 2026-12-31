@@ -908,6 +908,13 @@ PyIAcadStateImpl::PyIAcadStateImpl(IAcadState* ptr)
 {
 }
 
+PyAcadApplicationPtr PyIAcadStateImpl::GetApplication() const
+{
+    IAcadApplication* ptr = nullptr;
+    PyThrowBadHr(impObj()->get_Application(&ptr));
+    return std::make_unique<PyAcadApplicationImpl>(ptr);
+}
+
 bool PyIAcadStateImpl::getIsQuiescent() const
 {
     VARIANT_BOOL rtVal = VARIANT_FALSE;

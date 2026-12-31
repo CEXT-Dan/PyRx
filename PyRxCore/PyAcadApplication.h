@@ -8,6 +8,7 @@
 
 class PyIAcadStateImpl;
 class PyAcadState;
+class PyAcadApplication;
 class PyAcadApplicationImpl;
 class PyIAcadDocumentsImpl;
 class PyAcadDocuments;
@@ -276,6 +277,7 @@ class PyAcadState
 public:
     explicit PyAcadState(std::shared_ptr<PyIAcadStateImpl> ptr);
     virtual ~PyAcadState() = default;
+    PyAcadApplication   application() const;
     bool                isQuiescent() const;
     static std::string  className();
 public:

@@ -159,6 +159,7 @@ class PyIAcadStateImpl
 public:
     explicit PyIAcadStateImpl(IAcadState* ptr);
     ~PyIAcadStateImpl() = default;
+    PyAcadApplicationPtr GetApplication() const;
     bool getIsQuiescent() const;
 public:
     IAcadState* impObj(const std::source_location& src = std::source_location::current()) const;

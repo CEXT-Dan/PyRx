@@ -991,6 +991,7 @@ void makePyAcadStateWrapper()
 {
     PyDocString DS("AcadState");
     class_<PyAcadState>("AcadState", no_init)
+        .def("application", &PyAcadState::application, DS.ARGS())
         .def("isQuiescent", &PyAcadState::isQuiescent, DS.ARGS())
         .def("className", &PyAcadState::className, DS.SARGS()).staticmethod("className")
         ;
@@ -999,6 +1000,11 @@ void makePyAcadStateWrapper()
 PyAcadState::PyAcadState(std::shared_ptr<PyIAcadStateImpl> ptr)
     : m_pyImp(ptr)
 {
+}
+
+PyAcadApplication PyAcadState::application() const
+{
+    return PyAcadApplication{ impObj()->GetApplication() };
 }
 
 bool PyAcadState::isQuiescent() const
