@@ -3716,6 +3716,8 @@ void makePyAcadSolidWrapper()
         .def("setNormal", &PyAcadSolid::setNormal, DS.ARGS({ "normal:PyGe.Vector3d" }))
         .def("thickness", &PyAcadSolid::thickness, DS.ARGS())
         .def("setThickness", &PyAcadSolid::setThickness, DS.ARGS({ "thickness:float" }))
+        .def("coordinate", &PyAcadSolid::coordinate, DS.ARGS({ "index:int" }))
+        .def("setCoordinate", &PyAcadSolid::setCoordinate, DS.ARGS({ "index:int", "point:PyGe.Point3d" }))
         .def("cast", &PyAcadSolid::cast, DS.SARGS({ "otherObject: PyAx.AcadObject" })).staticmethod("cast")
         .def("className", &PyAcadSolid::className, DS.SARGS()).staticmethod("className")
         ;

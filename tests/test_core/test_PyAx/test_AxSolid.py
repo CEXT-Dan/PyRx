@@ -79,3 +79,26 @@ class TestAxSolid:
         ent = axSpace.addSolid(*self._corner_pnts())
         ent.setThickness(10)
         assert ent.thickness() == 10
+
+    def test_coordinate(self):
+        pnts = self._corner_pnts()
+        axSpace = self.axDoc.modelSpace()
+        ent = axSpace.addSolid(*pnts)
+        for idx, pnt in enumerate(pnts):
+            assert ent.coordinate(idx) == pnt
+
+    def test_setCoordinate(self):
+        pnts = self._corner_pnts()
+        axSpace = self.axDoc.modelSpace()
+        ent = axSpace.addSolid(*pnts)
+        new_pnts = [
+            Ge.Point3d(1, 1, 0),
+            Ge.Point3d(101, 1, 0),
+            Ge.Point3d(101, 101, 0),
+            Ge.Point3d(1, 101, 0),
+        ]
+        for idx, pnt in enumerate(new_pnts):
+            ent.setCoordinate(idx, pnt)
+        for idx, pnt in enumerate(new_pnts):
+            assert ent.coordinate(idx) == pnt
+        assert set(new_pnts) <= set(ent.coordinates())
