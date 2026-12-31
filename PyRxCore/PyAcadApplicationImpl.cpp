@@ -2539,6 +2539,145 @@ PyIAcadSecurityParamsImpl::PyIAcadSecurityParamsImpl(IAcadSecurityParams* ptr)
 {
 }
 
+long PyIAcadSecurityParamsImpl::GetAction() const
+{
+    long val = 0;
+    PyThrowBadHr(impObj()->get_Action(&val));
+    return val;
+}
+
+void PyIAcadSecurityParamsImpl::SetAction(long val) const
+{
+    PyThrowBadHr(impObj()->put_Action(val));
+}
+
+CString PyIAcadSecurityParamsImpl::GetPassword() const
+{
+    _bstr_t bstrVal;
+    PyThrowBadHr(impObj()->get_Password(&bstrVal.GetBSTR()));
+    return (LPCTSTR)bstrVal;
+}
+
+void PyIAcadSecurityParamsImpl::SetPassword(const CString& val) const
+{
+    _bstr_t bstrVal{ val };
+    PyThrowBadHr(impObj()->put_Password(bstrVal));
+}
+
+long PyIAcadSecurityParamsImpl::GetProviderType() const
+{
+    long val = 0;
+    PyThrowBadHr(impObj()->get_ProviderType(&val));
+    return val;
+}
+
+void PyIAcadSecurityParamsImpl::SetProviderType(long val) const
+{
+    PyThrowBadHr(impObj()->put_ProviderType(val));
+}
+
+CString PyIAcadSecurityParamsImpl::GetProviderName() const
+{
+    _bstr_t bstrVal;
+    PyThrowBadHr(impObj()->get_ProviderName(&bstrVal.GetBSTR()));
+    return (LPCTSTR)bstrVal;
+}
+
+void PyIAcadSecurityParamsImpl::SetProviderName(const CString& val) const
+{
+    _bstr_t bstrVal{ val };
+    PyThrowBadHr(impObj()->put_ProviderName(bstrVal));
+}
+
+long PyIAcadSecurityParamsImpl::GetAlgorithm() const
+{
+    long val = 0;
+    PyThrowBadHr(impObj()->get_Algorithm(&val));
+    return val;
+}
+
+void PyIAcadSecurityParamsImpl::SetAlgorithm(long val) const
+{
+    PyThrowBadHr(impObj()->put_Algorithm(val));
+}
+
+long PyIAcadSecurityParamsImpl::GetKeyLength() const
+{
+    long val = 0;
+    PyThrowBadHr(impObj()->get_KeyLength(&val));
+    return val;
+}
+
+void PyIAcadSecurityParamsImpl::SetKeyLength(long val) const
+{
+    PyThrowBadHr(impObj()->put_KeyLength(val));
+}
+
+CString PyIAcadSecurityParamsImpl::GetSubject() const
+{
+    _bstr_t bstrVal;
+    PyThrowBadHr(impObj()->get_Subject(&bstrVal.GetBSTR()));
+    return (LPCTSTR)bstrVal;
+}
+
+void PyIAcadSecurityParamsImpl::SetSubject(const CString& val) const
+{
+    _bstr_t bstrVal{ val };
+    PyThrowBadHr(impObj()->put_Subject(bstrVal));
+}
+
+CString PyIAcadSecurityParamsImpl::GetIssuer() const
+{
+    _bstr_t bstrVal;
+    PyThrowBadHr(impObj()->get_Issuer(&bstrVal.GetBSTR()));
+    return (LPCTSTR)bstrVal;
+}
+
+void PyIAcadSecurityParamsImpl::SetIssuer(const CString& val) const
+{
+    _bstr_t bstrVal{ val };
+    PyThrowBadHr(impObj()->put_Issuer(bstrVal));
+}
+
+CString PyIAcadSecurityParamsImpl::GetSerialNumber() const
+{
+    _bstr_t bstrVal;
+    PyThrowBadHr(impObj()->get_SerialNumber(&bstrVal.GetBSTR()));
+    return (LPCTSTR)bstrVal;
+}
+
+void PyIAcadSecurityParamsImpl::SetSerialNumber(const CString& val) const
+{
+    _bstr_t bstrVal{ val };
+    PyThrowBadHr(impObj()->put_SerialNumber(bstrVal));
+}
+
+CString PyIAcadSecurityParamsImpl::GetComment() const
+{
+    _bstr_t bstrVal;
+    PyThrowBadHr(impObj()->get_Comment(&bstrVal.GetBSTR()));
+    return (LPCTSTR)bstrVal;
+}
+
+void PyIAcadSecurityParamsImpl::SetComment(const CString& val) const
+{
+    _bstr_t bstrVal{ val };
+    PyThrowBadHr(impObj()->put_Comment(bstrVal));
+}
+
+CString PyIAcadSecurityParamsImpl::GetTimeServer() const
+{
+    _bstr_t bstrVal;
+    PyThrowBadHr(impObj()->get_TimeServer(&bstrVal.GetBSTR()));
+    return (LPCTSTR)bstrVal;
+}
+
+void PyIAcadSecurityParamsImpl::SetTimeServer(const CString& val) const
+{
+    _bstr_t bstrVal{ val };
+    PyThrowBadHr(impObj()->put_TimeServer(bstrVal));
+}
+
 IAcadSecurityParams* PyIAcadSecurityParamsImpl::impObj(const std::source_location& src /*= std::source_location::current()*/) const
 {
     if (m_pimpl == nullptr) [[unlikely]] {

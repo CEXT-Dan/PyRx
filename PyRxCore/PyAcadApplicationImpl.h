@@ -428,6 +428,28 @@ class PyIAcadSecurityParamsImpl
 public:
     explicit PyIAcadSecurityParamsImpl(IAcadSecurityParams* ptr);
     virtual ~PyIAcadSecurityParamsImpl() = default;
+    long                    GetAction() const;
+    void                    SetAction(long val) const;
+    CString                 GetPassword() const;
+    void                    SetPassword(const CString& val) const;
+    long                    GetProviderType() const;
+    void                    SetProviderType(long val) const;
+    CString                 GetProviderName() const;
+    void                    SetProviderName(const CString& val) const;
+    long                    GetAlgorithm() const;
+    void                    SetAlgorithm(long val) const;
+    long                    GetKeyLength() const;
+    void                    SetKeyLength(long val) const;
+    CString                 GetSubject() const;
+    void                    SetSubject(const CString& val) const;
+    CString                 GetIssuer() const;
+    void                    SetIssuer(const CString& val) const;
+    CString                 GetSerialNumber() const;
+    void                    SetSerialNumber(const CString& val) const;
+    CString                 GetComment() const;
+    void                    SetComment(const CString& val) const;
+    CString                 GetTimeServer() const;
+    void                    SetTimeServer(const CString& val) const;
     IAcadSecurityParams* impObj(const std::source_location& src = std::source_location::current()) const;
 protected:
     IAcadSecurityParamsPtr m_pimpl;

@@ -567,6 +567,28 @@ public:
     PyAcadSecurityParams() = default;
     PyAcadSecurityParams(std::shared_ptr<PyIAcadSecurityParamsImpl> ptr);
     virtual ~PyAcadSecurityParams() = default;
+    long            action() const;
+    void            setAction(long val) const;
+    std::string     password() const;
+    void            setPassword(const std::string& val) const;
+    long            providerType() const;
+    void            setProviderType(long val) const;
+    std::string     providerName() const;
+    void            setProviderName(const std::string& val) const;
+    long            algorithm() const;
+    void            setAlgorithm(long val) const;
+    long            keyLength() const;
+    void            setKeyLength(long val) const;
+    std::string     subject() const;
+    void            setSubject(const std::string& val) const;
+    std::string     issuer() const;
+    void            setIssuer(const std::string& val) const;
+    std::string     serialNumber() const;
+    void            setSerialNumber(const std::string& val) const;
+    std::string     comment() const;
+    void            setComment(const std::string& val) const;
+    std::string     timeServer() const;
+    void            setTimeServer(const std::string& val) const;
     static std::string className();
 public:
     PyIAcadSecurityParamsImpl* impObj(const std::source_location& src = std::source_location::current()) const;

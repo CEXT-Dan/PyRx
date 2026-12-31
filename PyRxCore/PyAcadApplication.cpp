@@ -2401,6 +2401,28 @@ void makePyAcadSecurityParamsWrapper()
 {
     PyDocString DS("AcadSecurityParams");
     class_<PyAcadSecurityParams>("AcadSecurityParams", boost::python::no_init)
+        .def("action", &PyAcadSecurityParams::action, DS.ARGS())
+        .def("setAction", &PyAcadSecurityParams::setAction, DS.ARGS({ "val:int" }))
+        .def("password", &PyAcadSecurityParams::password, DS.ARGS())
+        .def("setPassword", &PyAcadSecurityParams::setPassword, DS.ARGS({ "val:str" }))
+        .def("providerType", &PyAcadSecurityParams::providerType, DS.ARGS())
+        .def("setProviderType", &PyAcadSecurityParams::setProviderType, DS.ARGS({ "val:int" }))
+        .def("providerName", &PyAcadSecurityParams::providerName, DS.ARGS())
+        .def("setProviderName", &PyAcadSecurityParams::setProviderName, DS.ARGS({ "val:str" }))
+        .def("algorithm", &PyAcadSecurityParams::algorithm, DS.ARGS())
+        .def("setAlgorithm", &PyAcadSecurityParams::setAlgorithm, DS.ARGS({ "val:int" }))
+        .def("keyLength", &PyAcadSecurityParams::keyLength, DS.ARGS())
+        .def("setKeyLength", &PyAcadSecurityParams::setKeyLength, DS.ARGS({ "val:int" }))
+        .def("subject", &PyAcadSecurityParams::subject, DS.ARGS())
+        .def("setSubject", &PyAcadSecurityParams::setSubject, DS.ARGS({ "val:str" }))
+        .def("issuer", &PyAcadSecurityParams::issuer, DS.ARGS())
+        .def("setIssuer", &PyAcadSecurityParams::setIssuer, DS.ARGS({ "val:str" }))
+        .def("serialNumber", &PyAcadSecurityParams::serialNumber, DS.ARGS())
+        .def("setSerialNumber", &PyAcadSecurityParams::setSerialNumber, DS.ARGS({ "val:str" }))
+        .def("comment", &PyAcadSecurityParams::comment, DS.ARGS())
+        .def("setComment", &PyAcadSecurityParams::setComment, DS.ARGS({ "val:str" }))
+        .def("timeServer", &PyAcadSecurityParams::timeServer, DS.ARGS())
+        .def("setTimeServer", &PyAcadSecurityParams::setTimeServer, DS.ARGS({ "val:str" }))
         .def("className", &PyAcadSecurityParams::className, DS.SARGS()).staticmethod("className")
         ;
 }
@@ -2408,6 +2430,116 @@ void makePyAcadSecurityParamsWrapper()
 PyAcadSecurityParams::PyAcadSecurityParams(std::shared_ptr<PyIAcadSecurityParamsImpl> ptr)
     : m_pyImp(ptr)
 {
+}
+
+long PyAcadSecurityParams::action() const
+{
+    return impObj()->GetAction();
+}
+
+void PyAcadSecurityParams::setAction(long val) const
+{
+    impObj()->SetAction(val);
+}
+
+std::string PyAcadSecurityParams::password() const
+{
+    return wstr_to_utf8(impObj()->GetPassword());
+}
+
+void PyAcadSecurityParams::setPassword(const std::string& val) const
+{
+    impObj()->SetPassword(utf8_to_wstr(val).c_str());
+}
+
+long PyAcadSecurityParams::providerType() const
+{
+    return impObj()->GetProviderType();
+}
+
+void PyAcadSecurityParams::setProviderType(long val) const
+{
+    impObj()->SetProviderType(val);
+}
+
+std::string PyAcadSecurityParams::providerName() const
+{
+    return wstr_to_utf8(impObj()->GetProviderName());
+}
+
+void PyAcadSecurityParams::setProviderName(const std::string& val) const
+{
+    impObj()->SetProviderName(utf8_to_wstr(val).c_str());
+}
+
+long PyAcadSecurityParams::algorithm() const
+{
+    return impObj()->GetAlgorithm();
+}
+
+void PyAcadSecurityParams::setAlgorithm(long val) const
+{
+    impObj()->SetAlgorithm(val);
+}
+
+long PyAcadSecurityParams::keyLength() const
+{
+    return impObj()->GetKeyLength();
+}
+
+void PyAcadSecurityParams::setKeyLength(long val) const
+{
+    impObj()->SetKeyLength(val);
+}
+
+std::string PyAcadSecurityParams::subject() const
+{
+    return wstr_to_utf8(impObj()->GetSubject());
+}
+
+void PyAcadSecurityParams::setSubject(const std::string& val) const
+{
+    impObj()->SetSubject(utf8_to_wstr(val).c_str());
+}
+
+std::string PyAcadSecurityParams::issuer() const
+{
+    return wstr_to_utf8(impObj()->GetIssuer());
+}
+
+void PyAcadSecurityParams::setIssuer(const std::string& val) const
+{
+    impObj()->SetIssuer(utf8_to_wstr(val).c_str());
+}
+
+std::string PyAcadSecurityParams::serialNumber() const
+{
+    return wstr_to_utf8(impObj()->GetSerialNumber());
+}
+
+void PyAcadSecurityParams::setSerialNumber(const std::string& val) const
+{
+    impObj()->SetSerialNumber(utf8_to_wstr(val).c_str());
+}
+
+std::string PyAcadSecurityParams::comment() const
+{
+    return wstr_to_utf8(impObj()->GetComment());
+}
+
+void PyAcadSecurityParams::setComment(const std::string& val) const
+{
+    impObj()->SetComment(utf8_to_wstr(val).c_str());
+}
+
+std::string PyAcadSecurityParams::timeServer() const
+{
+    return wstr_to_utf8(impObj()->GetTimeServer());
+}
+
+void PyAcadSecurityParams::setTimeServer(const std::string& val) const
+{
+    impObj()->SetTimeServer(utf8_to_wstr(val).c_str());
 }
 
 std::string PyAcadSecurityParams::className()
