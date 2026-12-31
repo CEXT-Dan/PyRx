@@ -87,14 +87,18 @@ class TestAxTable:
     # --- cell format: row/col must not be swapped ---
 
     def test_setCellFormat(self):
-        # NOTE: on ARX 2028 GetCellFormat returns '' for cells of a newly
-        # created table even after setCellDataType/setCellValue (verified
-        # by probe), so a set/get round-trip cannot be asserted here.
-        # Exercise the binding (row, col) and the getter's return type;
-        # the row/col argument fix itself is in PyAcadTableImpl.cpp.
-        axTable = self._add_table()
-        axTable.setCellFormat(2, 1, "0.00")
-        assert isinstance(axTable.cellFormat(2, 1), str)
+        # Format strings are AutoCAD format codes (e.g. "%lu2%pr2" =
+        # 2 decimal places), not "0.00" / arbitrary strings, which the
+        # host silently rejects. Set the value before the format:
+        # SetCellValue after SetCellFormat clears the format on ARX.
+        # Asymmetric (2, 1) vs (1, 2) also guards the row/col fix.
+        axTable = self.axDoc.modelSpace().addTable(Ge.Point3d(0, 0, 0), 4, 3, 10.0, 30.0)
+        axTable.setCellDataType(2, 1, Ax.AcValueDataType.acDouble, Ax.AcValueUnitType.acUnitless)
+        axTable.setCellValue(2, 1, Db.AcValue(12.3456))
+        axTable.setCellFormat(2, 1, "%lu2%pr2")
+        assert axTable.cellFormat(2, 1) == "%lu2%pr2"
+        assert axTable.text(2, 1) == "12.35"
+        assert axTable.cellFormat(1, 2) == ""
 
     # --- autoScale overloads (2-arg and 3-arg nContent forms) ---
 
