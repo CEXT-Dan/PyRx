@@ -678,7 +678,7 @@ public:
     virtual ~PyAcadViewport() override = default;
 
     AcGePoint3d             center() const;
-    void                    setCenter(const AcGePoint3d& val) const;
+    void                    setCenter(const AcGePoint2d& val) const;
     double                  height() const;
     void                    setHeight(double val) const;
     double                  width() const;
@@ -694,7 +694,7 @@ public:
     bool                    orthoOn() const;
     void                    setOrthoOn(bool val) const;
     AcGePoint3d             snapBasePoint() const;
-    void                    setSnapBasePoint(const AcGePoint3d& val) const;
+    void                    setSnapBasePoint(const AcGePoint2d& val) const;
     bool                    snapOn() const;
     void                    setSnapOn(bool val) const;
     double                  snapRotationAngle() const;
@@ -733,6 +733,7 @@ public:
     long                count() const;
     PyAcadViewport      item(long index) const;
     PyAcadViewport      add(const std::string& name) const;
+    void                deleteConfiguration(const std::string& name) const;
     boost::python::list items() const;
     static PyAcadViewports cast(const PyAcadObject& src);
     static std::string className();

@@ -547,7 +547,7 @@ public:
     virtual ~PyIAcadViewportImpl() = default;
 
     AcGePoint3d         GetCenter() const;
-    void                SetCenter(const AcGePoint3d& val) const;
+    void                SetCenter(const AcGePoint2d& val) const;
     double              GetHeight() const;
     void                SetHeight(double val) const;
     double              GetWidth() const;
@@ -563,7 +563,7 @@ public:
     bool                GetOrthoOn() const;
     void                SetOrthoOn(bool val) const;
     AcGePoint3d         GetSnapBasePoint() const;
-    void                SetSnapBasePoint(const AcGePoint3d& val) const;
+    void                SetSnapBasePoint(const AcGePoint2d& val) const;
     bool                GetSnapOn() const;
     void                SetSnapOn(bool val) const;
     double              GetSnapRotationAngle() const;
@@ -598,6 +598,7 @@ public:
     PyIAcadViewportPtr      GetItem(long ind) const;
     long                    GetCount() const;
     PyIAcadViewportPtr      Add(const CString& name) const;
+    void                    DeleteConfiguration(const CString& name) const;
     PyIAcadViewportPtrArray GetIter() const;
 
     IAcadViewports* impObj(const std::source_location& src = std::source_location::current()) const;

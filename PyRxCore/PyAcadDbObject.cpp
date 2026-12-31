@@ -2402,7 +2402,7 @@ void makePyAcadViewportWrapper()
     PyDocString DS("AcadViewport");
     class_<PyAcadViewport, bases<PyAcadObject>>("AcadViewport", boost::python::no_init)
         .def("center", &PyAcadViewport::center, DS.ARGS())
-        .def("setCenter", &PyAcadViewport::setCenter, DS.ARGS({ "center_point: PyGe.Point3d" }))
+        .def("setCenter", &PyAcadViewport::setCenter, DS.ARGS({ "center_point: PyGe.Point2d" }))
         .def("height", &PyAcadViewport::height, DS.ARGS())
         .def("setHeight", &PyAcadViewport::setHeight, DS.ARGS({ "height_value: float" }))
         .def("width", &PyAcadViewport::width, DS.ARGS())
@@ -2418,7 +2418,7 @@ void makePyAcadViewportWrapper()
         .def("orthoOn", &PyAcadViewport::orthoOn, DS.ARGS())
         .def("setOrthoOn", &PyAcadViewport::setOrthoOn, DS.ARGS({ "enable_ortho: bool" }))
         .def("snapBasePoint", &PyAcadViewport::snapBasePoint, DS.ARGS())
-        .def("setSnapBasePoint", &PyAcadViewport::setSnapBasePoint, DS.ARGS({ "snap_point: PyGe.Point3d" }))
+        .def("setSnapBasePoint", &PyAcadViewport::setSnapBasePoint, DS.ARGS({ "snap_point: PyGe.Point2d" }))
         .def("snapOn", &PyAcadViewport::snapOn, DS.ARGS())
         .def("setSnapOn", &PyAcadViewport::setSnapOn, DS.ARGS({ "enable_snap: bool" }))
         .def("snapRotationAngle", &PyAcadViewport::snapRotationAngle, DS.ARGS())
@@ -2429,7 +2429,7 @@ void makePyAcadViewportWrapper()
         .def("setUCSIconAtOrigin", &PyAcadViewport::setUCSIconAtOrigin, DS.ARGS({ "ucs_at_origin: bool" }))
         .def("lowerLeftCorner", &PyAcadViewport::lowerLeftCorner, DS.ARGS())
         .def("upperRightCorner", &PyAcadViewport::upperRightCorner, DS.ARGS())
-        .def("split", &PyAcadViewport::split, DS.ARGS({ "split_type: PyAx.AcviewportSplitType" }))
+        .def("split", &PyAcadViewport::split, DS.ARGS({ "split_type: PyAx.AcViewportSplitType" }))
         .def("gridSpacing", &PyAcadViewport::gridSpacing, DS.ARGS())
         .def("setGridSpacing", &PyAcadViewport::setGridSpacing, DS.ARGS({ "XSpacing: float", "YSpacing: float" }))
         .def("snapSpacing", &PyAcadViewport::snapSpacing, DS.ARGS())
@@ -2452,7 +2452,7 @@ AcGePoint3d PyAcadViewport::center() const
     return impObj()->GetCenter();
 }
 
-void PyAcadViewport::setCenter(const AcGePoint3d& val) const
+void PyAcadViewport::setCenter(const AcGePoint2d& val) const
 {
     impObj()->SetCenter(val);
 }
@@ -2532,7 +2532,7 @@ AcGePoint3d PyAcadViewport::snapBasePoint() const
     return impObj()->GetSnapBasePoint();
 }
 
-void PyAcadViewport::setSnapBasePoint(const AcGePoint3d& val) const
+void PyAcadViewport::setSnapBasePoint(const AcGePoint2d& val) const
 {
     impObj()->SetSnapBasePoint(val);
 }
@@ -2661,6 +2661,7 @@ void makePyAcadViewportsWrapper()
     class_<PyAcadViewports, bases<PyAcadObject>>("AcadViewports", boost::python::no_init)
         .def("count", &PyAcadViewports::count, DS.ARGS())
         .def("add", &PyAcadViewports::add, DS.ARGS({ "name: str" }))
+        .def("deleteConfiguration", &PyAcadViewports::deleteConfiguration, DS.ARGS({ "name: str" }))
         .def("item", &PyAcadViewports::item, DS.ARGS({ "index: int" }))
         .def("items", &PyAcadViewports::items, DS.ARGS())
         .def("cast", &PyAcadViewports::cast, DS.SARGS({ "otherObject: PyAx.AcadObject" })).staticmethod("cast")
@@ -2690,6 +2691,11 @@ PyAcadViewport PyAcadViewports::item(long index) const
 PyAcadViewport PyAcadViewports::add(const std::string& name) const
 {
     return PyAcadViewport{ impObj()->Add(utf8_to_wstr(name).c_str()) };
+}
+
+void PyAcadViewports::deleteConfiguration(const std::string& name) const
+{
+    impObj()->DeleteConfiguration(utf8_to_wstr(name).c_str());
 }
 
 boost::python::list PyAcadViewports::items() const

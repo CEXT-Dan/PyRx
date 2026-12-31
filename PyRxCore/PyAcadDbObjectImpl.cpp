@@ -2141,10 +2141,10 @@ AcGePoint3d PyIAcadViewportImpl::GetCenter() const
     return rtVal;
 }
 
-void PyIAcadViewportImpl::SetCenter(const AcGePoint3d& val) const
+void PyIAcadViewportImpl::SetCenter(const AcGePoint2d& val) const
 {
     _variant_t vtval;
-    PyThrowBadHr(AcGePoint3dToVariant(vtval.GetVARIANT(), val));
+    PyThrowBadHr(AcGePoint2dToVariant(vtval.GetVARIANT(), val));
     PyThrowBadHr(impObj()->put_Center(vtval));
 }
 
@@ -2232,13 +2232,13 @@ void PyIAcadViewportImpl::SetGridOn(bool val) const
 bool PyIAcadViewportImpl::GetOrthoOn() const
 {
     VARIANT_BOOL rtVal = VARIANT_FALSE;
-    PyThrowBadHr(impObj()->get_GridOn(&rtVal));
+    PyThrowBadHr(impObj()->get_OrthoOn(&rtVal));
     return rtVal != VARIANT_FALSE;
 }
 
 void PyIAcadViewportImpl::SetOrthoOn(bool val) const
 {
-    PyThrowBadHr(impObj()->put_GridOn(val ? VARIANT_TRUE : VARIANT_FALSE));
+    PyThrowBadHr(impObj()->put_OrthoOn(val ? VARIANT_TRUE : VARIANT_FALSE));
 }
 
 AcGePoint3d PyIAcadViewportImpl::GetSnapBasePoint() const
@@ -2250,10 +2250,10 @@ AcGePoint3d PyIAcadViewportImpl::GetSnapBasePoint() const
     return rtVal;
 }
 
-void PyIAcadViewportImpl::SetSnapBasePoint(const AcGePoint3d& val) const
+void PyIAcadViewportImpl::SetSnapBasePoint(const AcGePoint2d& val) const
 {
     _variant_t vtval;
-    PyThrowBadHr(AcGePoint3dToVariant(vtval.GetVARIANT(), val));
+    PyThrowBadHr(AcGePoint2dToVariant(vtval.GetVARIANT(), val));
     PyThrowBadHr(impObj()->put_SnapBasePoint(vtval));
 }
 
@@ -2401,6 +2401,17 @@ PyIAcadViewportPtr PyIAcadViewportsImpl::Add(const CString& name) const
     IAcadViewport* ptr = nullptr;
     PyThrowBadHr(impObj()->Add(bstrVal, &ptr));
     return std::make_unique<PyIAcadViewportImpl>(ptr);
+}
+
+void PyIAcadViewportsImpl::DeleteConfiguration(const CString& name) const
+{
+#ifdef _GRXTARGET270
+    // IGcadViewports has no DeleteConfiguration in the GRX27 SDK.
+    throw PyNotimplementedByHost{};
+#else
+    _bstr_t bstrVal{ name };
+    PyThrowBadHr(impObj()->DeleteConfiguration(bstrVal));
+#endif
 }
 
 PyIAcadViewportPtrArray PyIAcadViewportsImpl::GetIter() const
