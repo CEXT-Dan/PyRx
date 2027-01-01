@@ -617,6 +617,10 @@ void makePyBrFaceWrapper()
         .def("getArea", &PyBrFace::getArea, DS.ARGS())
         .def("getAreaWithTol", &PyBrFace::getAreaWithTol, DS.ARGS({ "tolRequired: float" }))
         .def("getShell", &PyBrFace::getShell, DS.ARGS())
+#if !defined(_BRXTARGET270)
+        .def("getSurfaceAsNurb", &PyBrFace::getSurfaceAsNurb, DS.ARGS())
+#endif
+        .def("getSurfaceAsTrimmedNurbs", &PyBrFace::getSurfaceAsTrimmedNurbs, DS.ARGS())
         .def("className", &PyBrFace::className, DS.SARGS()).staticmethod("className")
         .def("desc", &PyBrFace::desc, DS.SARGS(15560)).staticmethod("desc")
         ;
@@ -692,6 +696,33 @@ PyBrShell PyBrFace::getShell() const
     PyThrowBadBr(impObj()->getShell(shell));
     return PyBrShell(shell);
 #endif
+}
+
+#if !defined(_BRXTARGET270)
+PyGeNurbSurface PyBrFace::getSurfaceAsNurb() const
+{
+    AcGeNurbSurface nurb;
+    PyThrowBadBr(impObj()->getSurfaceAsNurb(nurb));
+    return PyGeNurbSurface(nurb);
+}
+#endif
+
+boost::python::list PyBrFace::getSurfaceAsTrimmedNurbs() const
+{
+    Adesk::UInt32 numNurbs = 0;
+    AcGeExternalBoundedSurface** ppNurbs = nullptr;
+    PyThrowBadBr(impObj()->getSurfaceAsTrimmedNurbs(numNurbs, ppNurbs));
+    PyAutoLockGIL lock;
+    boost::python::list pylist;
+    if (ppNurbs != nullptr) {
+        // The pointer ctor transfers ownership of each element to the
+        // returned wrapper (PyGeEntity3d autoDelete=true); only the
+        // pointer array itself remains SDK-allocated.
+        for (Adesk::UInt32 idx = 0; idx < numNurbs; ++idx)
+            pylist.append(PyGeExternalBoundedSurface(ppNurbs[idx]));
+        delete[] ppNurbs;
+    }
+    return pylist;
 }
 
 PyRxClass PyBrFace::desc()

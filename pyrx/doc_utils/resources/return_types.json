@@ -2151,6 +2151,10 @@
             "PyGe.Surface"
         ],
         [
+            "PyBr::Face::getSurfaceAsTrimmedNurbs",
+            "list[PyGe.ExternalBoundedSurface]"
+        ],
+        [
             "PyAx::AcadBlock::entities",
             "list[PyAx.AcadEntity]"
         ],
