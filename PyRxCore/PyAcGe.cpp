@@ -1054,7 +1054,7 @@ static void makePyGeVector2dWrapper()
         .def("__len__", &AcGeVector2dLen, DS.ARGS())
         .def("__neg__", &negAcGeVector2d, DS.ARGS())
         .def("__pos__", &posAcGeVector2d, DS.ARGS())
-        .def("__abs__", &posAcGeVector2d, DS.ARGS())
+        .def("__abs__", &absAcGeVector2d, DS.ARGS())
         .def("__init__", make_constructor(&PyGeVector2dInitTuple))
         ;
 }
@@ -2201,7 +2201,7 @@ static void makePyGeVector3dWrapper()
         .def("__len__", &AcGeVector3dLen, DS.ARGS())
         .def("__neg__", &negAcGeVector3d, DS.ARGS())
         .def("__pos__", &posAcGeVector3d, DS.ARGS())
-        .def("__abs__", &posAcGeVector3d, DS.ARGS())
+        .def("__abs__", &absAcGeVector3d, DS.ARGS())
         .def("__init__", make_constructor(&PyGeVector3dInitTuple))
         .def("__init__", make_constructor(&PyGeVector3dInitAcGePlanarEnt))
         ;
