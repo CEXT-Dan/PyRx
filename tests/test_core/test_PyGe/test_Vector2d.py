@@ -23,6 +23,14 @@ class TestVector2d:
         v = Ge.Vector2d(1, 1)
         v = 10.0 * v
         assert v == Ge.Vector2d(10, 10)
+        
+    def test_vector2d_neg(self):
+        v = Ge.Vector2d(1.2, -2.3)
+        neg_v = -v
+        assert neg_v == Ge.Vector2d(-1.2, 2.3)
+        assert v == Ge.Vector2d(1.2, -2.3)
+        assert -(-v) == v
+        assert -Ge.Vector2d.kIdentity == Ge.Vector2d(0.0, 0.0)
 
     def test_vector2d_rmul2(self):
         v = Ge.Vector2d(1, 1)

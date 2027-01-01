@@ -895,7 +895,11 @@ bool PyDbAssocAction::isRelevantDependencyChange(const PyDbAssocDependency& pDep
 
 bool PyDbAssocAction::hasDependencyCachedValue(const PyDbAssocDependency& pDependency) const
 {
+#if defined(_BRXTARGET260)
+    throw PyNotimplementedByHost();
+#else
     return impObj()->hasDependencyCachedValue(pDependency.impObj());
+#endif
 }
 
 bool PyDbAssocAction::areDependenciesOnTheSameThing(const PyDbAssocDependency& pDependency1, const PyDbAssocDependency& pDependency2) const

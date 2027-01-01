@@ -24,6 +24,14 @@ class TestVector3d:
         m.setToRotation(math.pi, Ge.Vector3d.kZAxis, Ge.Point3d.kOrigin)
         v = m * v
         assert v == Ge.Vector3d(-1.0, -1.0, 1.0)
+        
+    def test_vector3d_neg(self):
+        v = Ge.Vector3d(1.2, -2.3, 4.5)
+        neg_v = -v
+        assert neg_v == Ge.Vector3d(-1.2, 2.3, -4.5)
+        assert v == Ge.Vector3d(1.2, -2.3, 4.5)  # ensures original is not mutated
+        assert -(-v) == v
+        assert -Ge.Vector3d.kIdentity == Ge.Vector3d(0.0, 0.0, 0.0)
 
     def test_vector3d_len(self):
         pO = Ge.Vector3d(-1.0, -1.0, 1.0)

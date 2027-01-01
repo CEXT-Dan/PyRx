@@ -967,6 +967,17 @@ static AcGeVector2d negAcGeVector2d(const AcGeVector2d& v)
     return -v;
 }
 
+static AcGeVector2d posAcGeVector2d(const AcGeVector2d& v)
+{
+    return v;
+}
+
+static double absAcGeVector2d(const AcGeVector2d& v)
+{
+    return v.length();
+}
+
+
 static boost::shared_ptr<AcGeVector2d> PyGeVector2dInitTuple(const boost::python::object& iterable)
 {
     if (extract<AcGeVector2d>(iterable).check())
@@ -1042,6 +1053,8 @@ static void makePyGeVector2dWrapper()
         .def("__hash__", &AcGeVector2dHash, DS.ARGS())
         .def("__len__", &AcGeVector2dLen, DS.ARGS())
         .def("__neg__", &negAcGeVector2d, DS.ARGS())
+        .def("__pos__", &posAcGeVector2d, DS.ARGS())
+        .def("__abs__", &posAcGeVector2d, DS.ARGS())
         .def("__init__", make_constructor(&PyGeVector2dInitTuple))
         ;
 }
@@ -2089,6 +2102,16 @@ static AcGeVector3d negAcGeVector3d(const AcGeVector3d& v)
     return -v;
 }
 
+static AcGeVector3d posAcGeVector3d(const AcGeVector3d& v)
+{
+    return v;
+}
+
+static double absAcGeVector3d(const AcGeVector3d& v)
+{
+    return v.length();
+}
+
 static boost::shared_ptr<AcGeVector3d> PyGeVector3dInitAcGePlanarEnt(const PyGePlanarEnt& plane, const AcGeVector2d& pnt)
 {
     return boost::shared_ptr<AcGeVector3d>(new AcGeVector3d(*plane.impObj(), pnt));
@@ -2177,6 +2200,8 @@ static void makePyGeVector3dWrapper()
         .def("__setitem__", &AcGeVector3dSetItem, DS.ARGS({ "idx: int","val: float" }))
         .def("__len__", &AcGeVector3dLen, DS.ARGS())
         .def("__neg__", &negAcGeVector3d, DS.ARGS())
+        .def("__pos__", &posAcGeVector3d, DS.ARGS())
+        .def("__abs__", &posAcGeVector3d, DS.ARGS())
         .def("__init__", make_constructor(&PyGeVector3dInitTuple))
         .def("__init__", make_constructor(&PyGeVector3dInitAcGePlanarEnt))
         ;
