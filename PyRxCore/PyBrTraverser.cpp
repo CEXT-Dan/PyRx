@@ -372,7 +372,7 @@ void PyBrepFaceTraverser::setFace(const PyBrFace& face) const
 
 void PyBrepFaceTraverser::setBrepAndFace(const PyBrFace& face) const
 {
-    PyThrowBadBr(impObj()->setFace(*face.impObj()));
+    PyThrowBadBr(impObj()->setBrepAndFace(*face.impObj()));
 }
 
 boost::python::list PyBrepFaceTraverser::getFaces()
