@@ -1538,7 +1538,7 @@ PyRxClass PyBrVertexLoopTraverser::desc()
 
 std::string  PyBrVertexLoopTraverser::className()
 {
-    return std::string{ "AcBrBrVertexLoopTraverser" };
+    return std::string{ "AcBrVertexLoopTraverser" };
 }
 
 AcBrVertexLoopTraverser* PyBrVertexLoopTraverser::impObj(const std::source_location& src /*= std::source_location::current()*/) const
