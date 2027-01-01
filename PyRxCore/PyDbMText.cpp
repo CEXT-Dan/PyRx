@@ -877,8 +877,10 @@ void PyDbText::setNormal(const AcGeVector3d& val) const
 
 AcGeVector3d PyDbText::direction() const
 {
+    const AcGeVector3d normal = impObj()->normal();
     AcGeVector3d v = AcGeVector3d::kXAxis;
-    return v.rotateBy(impObj()->rotation(), impObj()->normal());
+    v.rotateBy(impObj()->rotation(), AcGeVector3d::kZAxis);
+    return v.transformBy(AcGeMatrix3d::planeToWorld(normal));
 }
 
 double PyDbText::thickness() const

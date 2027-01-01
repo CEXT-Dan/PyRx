@@ -12,3 +12,5 @@ binding: PyRxCore/PyDbMText.cpp:732
 - [WARNING] SIG_DEF_VS_CPP — PyRxCore/PyDbMText.cpp:747 vs pyrx/doc_utils/resources/docstrings.json:34320
   Evidence: `.def("direction", &PyDbText::direction, DS.ARGS(6859))` at PyRxCore/PyDbMText.cpp:747 uses helpkey 6859, which resolves to `acdbmtext__direction` at pyrx/doc_utils/resources/docstrings.json:34320-34322, not to an `AcDbText` entry — there is no `acdbtext__direction` entry in the `acdbtext__*` range at pyrx/doc_utils/resources/docstrings.json:48644-48867, and every other `Text` binding uses its own `acdbtext__*` helpkey (9726-9767). The propagated pyi docstring at pyrx/PyDb.pyi:32187-32191 is the verbatim `AcDbMText::direction` text. The runtime signature is unaffected; only the doc-id attribution is wrong.
   Proposed fix: Drop the helpkey — `DS.ARGS()` — for this binding, or add a dedicated `acdbtext__direction` docstring entry and use its id; then regenerate the `.pyi`.
+
+Note: Fixed DbText::direction() and added test

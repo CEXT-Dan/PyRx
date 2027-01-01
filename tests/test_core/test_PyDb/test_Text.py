@@ -221,3 +221,46 @@ class TestDbText:
         t.setTextString("this is a test")
         result = t.correctSpelling()  # Returns int
         assert isinstance(result, int)
+    
+    def test_direction_xy_rotation(self):
+        """Test text direction on the default XY plane with rotation"""
+        import math
+        t = Db.Text()
+        assert t.direction() == Ge.Vector3d.kXAxis
+        t.setRotation(math.pi / 2)
+        assert t.direction() == Ge.Vector3d.kYAxis
+        t.setRotation(math.pi)
+        assert t.direction() == Ge.Vector3d(-1, 0, 0)
+
+    def test_direction_tilted_plane(self):
+        """Test text direction when normal is off the XY plane (OCS vs WCS)"""
+        import math
+        t = Db.Text()
+        # Set normal to +X; Arbitrary Axis Algorithm sets OCS X-axis to +Y and OCS Y-axis to +Z
+        t.setNormal(Ge.Vector3d.kXAxis)
+        t.setRotation(0.0)
+        assert t.direction() == Ge.Vector3d.kYAxis
+        # Rotating 90 deg around +X normal moves direction from +Y to +Z
+        t.setRotation(math.pi / 2)
+        assert t.direction() == Ge.Vector3d.kZAxis
+
+    def test_direction_3d_transform(self):
+        """Test text direction after arbitrary 3D rotations in X, Y, and Z"""
+        import math
+        t = Db.Text()
+        expected_dir = Ge.Vector3d.kXAxis
+        # Compose rotations around X, Y, and Z axes
+        xf = Ge.Matrix3d()
+        xf.setToRotation(math.radians(30), Ge.Vector3d.kXAxis)
+        xf_y = Ge.Matrix3d()
+        xf_y.setToRotation(math.radians(45), Ge.Vector3d.kYAxis)
+        xf = xf_y * xf
+        xf_z = Ge.Matrix3d()
+        xf_z.setToRotation(math.radians(60), Ge.Vector3d.kZAxis)
+        xf = xf_z * xf
+        t.transformBy(xf)
+        expected_dir.transformBy(xf)
+        # Verify direction matches transformed X-axis and remains orthogonal to normal
+        assert t.direction() == expected_dir
+        assert t.direction().isPerpendicularTo(t.normal())
+
