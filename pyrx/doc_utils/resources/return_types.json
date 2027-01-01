@@ -2144,7 +2144,7 @@
         ],
         [
             "PyBr::Brep::getSurface",
-            "PyGe.Surface"
+            "PyDb.Surface"
         ],
         [
             "PyBr::Face::getSurface",

@@ -99,6 +99,14 @@ class TestBrep:
         types = [shell.getType() for shell in st.getShells()]
         assert types == [Br.ShellType.kShellExterior]
 
+    def test_BrepGetSurfaceReturnsDbSurface(self, db_brep: Db.Database):
+        for handle in ("1962", "195e"):
+            objId = db_brep.getObjectId(False, Db.Handle(handle))
+            brep = Br.Brep(Db.Entity(objId))
+            surf = brep.getSurface()
+            assert isinstance(surf, Db.Surface), handle
+            assert surf.isA() == Db.Surface.desc(), handle
+
     def test_BrepVertexTraverserList(self, db_brep: Db.Database):
         objHnd = Db.Handle("1392")
         objId = db_brep.getObjectId(False, objHnd)
