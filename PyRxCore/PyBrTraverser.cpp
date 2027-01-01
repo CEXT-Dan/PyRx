@@ -3,6 +3,8 @@
 #include "PyBrEntity.h"
 #include "PyGeCurve2d.h"
 #include "PyGeCurve3d.h"
+#include "PyGeSplineEnt2d.h"
+#include "PyGeSplineEnt3d.h"
 
 using namespace boost::python;
 
@@ -990,6 +992,10 @@ void makePyBrLoopEdgeTraverserWrapper()
         .def("getEdgeOrientToLoop", &PyBrLoopEdgeTraverser::getEdgeOrientToLoop, DS.ARGS())
         .def("getParamCurve", &PyBrLoopEdgeTraverser::getParamCurve, DS.ARGS())
         .def("getOrientedCurve", &PyBrLoopEdgeTraverser::getOrientedCurve, DS.ARGS())
+#if !defined(_BRXTARGET270)
+        .def("getParamCurveAsNurb", &PyBrLoopEdgeTraverser::getParamCurveAsNurb, DS.ARGS())
+        .def("getOrientedCurveAsNurb", &PyBrLoopEdgeTraverser::getOrientedCurveAsNurb, DS.ARGS())
+#endif
         .def("setLoopAndEdge", &PyBrLoopEdgeTraverser::setLoopAndEdge, DS.ARGS({ "val: PyBr.EdgeLoopTraverser" }))
         .def("setLoopTraverser", &PyBrLoopEdgeTraverser::setLoopTraverser, DS.ARGS({ "val: PyBr.FaceLoopTraverser" }))
         .def("setLoop", &PyBrLoopEdgeTraverser::setLoop, DS.ARGS({ "val: PyBr.Loop" }))
@@ -1055,6 +1061,22 @@ PyGeCurve3d PyBrLoopEdgeTraverser::getOrientedCurve() const
     return PyGeCurve3d{ curve };
 }
 
+#if !defined(_BRXTARGET270)
+PyGeNurbCurve2d PyBrLoopEdgeTraverser::getParamCurveAsNurb() const
+{
+    AcGeNurbCurve2d nurb;
+    PyThrowBadBr(impObj()->getParamCurveAsNurb(nurb));
+    return PyGeNurbCurve2d(nurb);
+}
+
+PyGeNurbCurve3d PyBrLoopEdgeTraverser::getOrientedCurveAsNurb() const
+{
+    AcGeNurbCurve3d nurb;
+    PyThrowBadBr(impObj()->getOrientedCurveAsNurb(nurb));
+    return PyGeNurbCurve3d(nurb);
+}
+#endif
+
 void PyBrLoopEdgeTraverser::setLoopAndEdge(const PyBrEdgeLoopTraverser& edgeLoop) const
 {
     PyThrowBadBr(impObj()->setLoopAndEdge(*edgeLoop.impObj()));
@@ -1082,7 +1104,7 @@ PyRxClass PyBrLoopEdgeTraverser::desc()
 
 std::string  PyBrLoopEdgeTraverser::className()
 {
-    return std::string{ "AcBrBrLoopEdgeTraverser" };
+    return std::string{ "AcBrLoopEdgeTraverser" };
 }
 
 AcBrLoopEdgeTraverser* PyBrLoopEdgeTraverser::impObj(const std::source_location& src /*= std::source_location::current()*/) const

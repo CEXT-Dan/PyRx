@@ -5,6 +5,8 @@
 
 class PyGeCurve2d;
 class PyGeCurve3d;
+class PyGeNurbCurve2d;
+class PyGeNurbCurve3d;
 
 class PyBrBrep;
 class PyBrEdge;
@@ -289,14 +291,10 @@ public:
     PyGeCurve2d         getParamCurve() const;
     PyGeCurve3d	        getOrientedCurve() const;
     
-    //TODO: 
-    //AcBr::ErrorStatus   getParamCurveAsNurb(AcGeNurbCurve2d& nurb,
-    //    const double& fitTolRequired = *(double*)NULL,
-    //    double& fitTolAchieved = *(double*)NULL) const;
-    
-    //AcBr::ErrorStatus	getOrientedCurveAsNurb(AcGeNurbCurve3d& nurb,
-    //    const double& fitTolRequired = *(double*)NULL,
-    //    double& fitTolAchieved = *(double*)NULL) const;
+#if !defined(_BRXTARGET270)
+    PyGeNurbCurve2d     getParamCurveAsNurb() const;
+    PyGeNurbCurve3d     getOrientedCurveAsNurb() const;
+#endif
 
     void                setLoopAndEdge(const PyBrEdgeLoopTraverser& edgeLoop) const;
     void                setLoopTraverser(const PyBrFaceLoopTraverser& faceLoop) const;
