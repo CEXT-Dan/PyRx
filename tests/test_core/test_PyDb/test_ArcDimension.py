@@ -99,6 +99,22 @@ class TestDbArcDimension:
         dim.setHasLeader(False)
         assert dim.hasLeader() == False
 
+    @pytest.mark.known_failure_BRX
+    def test_is_partial(self):
+        """Tests setting and getting whether the dimension is partial."""
+        center = Ge.Point3d(0.0, 0.0, 0.0)
+        xLine1 = Ge.Point3d(5.0, 0.0, 0.0)
+        xLine2 = Ge.Point3d(3.53, 3.53, 0.0)
+        arcPoint = Ge.Point3d(0.0, 6.0, 0.0)
+
+        dim = Db.ArcDimension(center, xLine1, xLine2, arcPoint)
+
+        dim.setIsPartial(True)
+        assert dim.isPartial() == True
+
+        dim.setIsPartial(False)
+        assert dim.isPartial() == False
+
     def test_extension_lines(self):
         """Tests extension line points."""
         center = Ge.Point3d(0.0, 0.0, 0.0)

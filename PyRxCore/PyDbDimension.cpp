@@ -1665,6 +1665,9 @@ void PyDbArcDimension::setCenterPoint(const AcGePoint3d& ctrPt) const
     return PyThrowBadEs(impObj()->setCenterPoint(ctrPt));
 }
 
+// BRX (all targets <= 270): the SDK header declares isPartial()/setIsPartial(),
+// but the BRX library does not export them, so calling impObj() fails to link
+// (LNK2019 unresolved external). Keep the guard until Bricsys exports them.
 bool PyDbArcDimension::isPartial() const
 {
 #if defined(_BRXTARGET270)
