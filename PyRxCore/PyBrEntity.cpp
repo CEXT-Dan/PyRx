@@ -161,6 +161,7 @@ void makePyBrEntityWrapper()
         .def("setValidationLevel", &PyBrEntity::setValidationLevel, DS.ARGS({ "val: PyBr.ValidationLevel" }))
         .def("brepChanged", &PyBrEntity::brepChanged, DS.ARGS())
         .def("getMassProps", &PyBrEntity::getMassProps1)
+        .def("getMassProps", &PyBrEntity::getMassPropsDensity)
         .def("getMassProps", &PyBrEntity::getMassProps2, DS.ARGS({ "density: float = ...","tolRequired: float = ..." }))
         .def("getVolume", &PyBrEntity::getVolume1)
         .def("getVolume", &PyBrEntity::getVolume2, DS.ARGS({ "tolRequired: float = ..." }))
@@ -237,10 +238,11 @@ boost::python::list PyBrEntity::getLineContainment(const PyGeLinearEnt3d& line, 
     PyThrowBadBr(impObj()->getLineContainment(*line.impObj(), numHitsWanted, numHitsFound, hits));
     PyAutoLockGIL lock;
     boost::python::list pylist;
-    if (hits == nullptr)
-        return pylist;
-    for (size_t idx = 0; idx < numHitsFound; idx++)
-        pylist.append(PyBrHit(hits[idx]));
+    if (hits != nullptr) {
+        for (size_t idx = 0; idx < numHitsFound; idx++)
+            pylist.append(PyBrHit(hits[idx]));
+        delete[] hits;
+    }
     return pylist;
 }
 
@@ -278,6 +280,15 @@ boost::python::tuple PyBrEntity::getMassProps1() const
     PyThrowBadBr(impObj()->getMassProps(props));
     PyAutoLockGIL lock;
     return boost::python::make_tuple(props, boost::python::object());
+}
+
+boost::python::tuple PyBrEntity::getMassPropsDensity(double density) const
+{
+    double tolAchieved = 0.0;
+    AcBrMassProps props;
+    PyThrowBadBr(impObj()->getMassProps(props, density, *(double*)NULL, tolAchieved));
+    PyAutoLockGIL lock;
+    return boost::python::make_tuple(props, tolAchieved);
 }
 
 boost::python::tuple PyBrEntity::getMassProps2(double density, double tolRequired) const
@@ -318,7 +329,7 @@ boost::python::tuple PyBrEntity::getSurfaceArea2(double tolRequired) const
 {
     double area = 0.0;
     double tolAchieved = 0.0;
-    PyThrowBadBr(impObj()->getVolume(area, tolRequired, tolAchieved));
+    PyThrowBadBr(impObj()->getSurfaceArea(area, tolRequired, tolAchieved));
     PyAutoLockGIL lock;
     return boost::python::make_tuple(area, tolAchieved);
 }

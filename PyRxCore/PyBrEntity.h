@@ -67,6 +67,7 @@ public:
     AcBr::ValidationLevel	    getValidationLevel() const;
     Adesk::Boolean		        brepChanged() const;
     boost::python::tuple        getMassProps1() const;
+    boost::python::tuple        getMassPropsDensity(double density) const;
     boost::python::tuple        getMassProps2(double density, double tolRequired) const;
     boost::python::tuple        getVolume1() const;
     boost::python::tuple        getVolume2(double tolRequired) const;
