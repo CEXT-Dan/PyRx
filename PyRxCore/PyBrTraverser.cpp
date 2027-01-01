@@ -1376,7 +1376,7 @@ PyRxClass PyBrShellFaceTraverser::desc()
 
 std::string  PyBrShellFaceTraverser::className()
 {
-    return std::string{ "AcBrBrShellFaceTraverser" };
+    return std::string{ "AcBrShellFaceTraverser" };
 }
 
 AcBrShellFaceTraverser* PyBrShellFaceTraverser::impObj(const std::source_location& src /*= std::source_location::current()*/) const
