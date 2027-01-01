@@ -2325,7 +2325,11 @@ AcGePoint2d PyIAcadViewportImpl::GetUpperRightCorner() const
 
 void PyIAcadViewportImpl::Split(PyAcViewportSplitType val) const
 {
+#if defined(_BRXTARGET270)
+    throw PyNotimplementedByHost();
+#else
     PyThrowBadHr(impObj()->Split((AcViewportSplitType)val));
+#endif
 }
 
 void PyIAcadViewportImpl::GetGridSpacing(double& XSpacing, double& YSpacing) const

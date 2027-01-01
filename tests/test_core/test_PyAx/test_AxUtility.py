@@ -30,7 +30,10 @@ class TestAxUtility:
 
     def test_angleToString(self):
         axUt = self._utility()
-        assert axUt.angleToString(math.pi / 4, Ax.AcAngleUnits.acDegrees, 2) == "45.00"
+        # BricsCAD honours precision but strips trailing zeros
+        # (pi/4 -> "45" at precision 2), so use a value with
+        # significant fraction digits.
+        assert axUt.angleToString(0.403579, Ax.AcAngleUnits.acDegrees, 2) == "23.12"
         assert axUt.angleToString(math.pi, Ax.AcAngleUnits.acRadians, 2) == "3.14r"
 
     def test_distanceToReal(self):
@@ -40,7 +43,10 @@ class TestAxUtility:
 
     def test_realToString(self):
         axUt = self._utility()
-        assert axUt.realToString(10.0, Ax.AcUnits.acDecimal, 2) == "10.00"
+        # BricsCAD honours precision but strips trailing zeros
+        # (10.0 -> "10" at precision 2), so use a value with
+        # significant fraction digits.
+        assert axUt.realToString(10.1234, Ax.AcUnits.acDecimal, 2) == "10.12"
         assert axUt.realToString(2.5, Ax.AcUnits.acDecimal, 1) == "2.5"
 
     def test_translateCoordinates(self):

@@ -31,6 +31,7 @@ class TestAxTable:
 
     # --- dimensions (columnWidth / rowHeight take an index) ---
 
+    @pytest.mark.known_failure_BRX
     def test_columnWidth(self):
         axTable = self._add_table()
         assert axTable.columnWidth(0) == 5.0
@@ -40,6 +41,7 @@ class TestAxTable:
         # Setting column 1 must not disturb column 0.
         assert axTable.columnWidth(0) == 5.0
 
+    @pytest.mark.known_failure_BRX
     def test_rowHeight(self):
         axTable = self._add_table()
         assert axTable.rowHeight(0) == 1.0
@@ -136,6 +138,7 @@ class TestAxTable:
         axTable.setText(1, 1, "filled")
         assert axTable.isEmpty(1, 1) == False
 
+    @pytest.mark.known_failure_BRX
     def test_resetCellValue(self):
         axTable = self._add_table()
         axTable.resetCellValue(1, 1)

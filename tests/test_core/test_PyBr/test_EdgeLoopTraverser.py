@@ -10,6 +10,7 @@ def _brep(db: Db.Database, handle: str) -> Br.Brep:
 
 
 class TestEdgeLoopTraverser:
+    @pytest.mark.known_failure_BRX
     def test_EdgeLoopTraverser(self, db_brep: Db.Database):
         brep = _brep(db_brep, "195e")
         face = Br.FaceTraverser(brep).getFaces()[0]

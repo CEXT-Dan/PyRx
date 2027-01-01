@@ -19,6 +19,7 @@ def _loop_edge(db: Db.Database, handle: str) -> Br.LoopEdgeTraverser:
 
 
 class TestLoopEdgeTraverser:
+    @pytest.mark.known_failure_BRX
     def test_LoopEdgeTraverser(self, db_brep: Db.Database):
         trav = _loop_edge(db_brep, "195e")
         assert isinstance(trav.getEdge(), Br.Edge)

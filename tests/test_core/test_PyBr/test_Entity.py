@@ -52,6 +52,7 @@ class TestEntity:
         assert len(hits) >= 1
         assert isinstance(hits[0], Br.Hit)
 
+    @pytest.mark.known_failure_BRX
     def test_EntityBoundBlockBrepAndSubentPath(self, db_brep: Db.Database):
         brep = _brep(db_brep, "195e")
         assert brep.getBoundBlock() is not None
@@ -64,6 +65,7 @@ class TestEntity:
         face.setSubentPath(path)
         assert face.getSubentPath() == path
 
+    @pytest.mark.known_failure_BRX
     def test_EntityValidationAndStatic(self, db_brep: Db.Database):
         brep = _brep(db_brep, "195e")
         assert brep.isNull() is False

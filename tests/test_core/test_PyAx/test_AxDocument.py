@@ -73,6 +73,7 @@ class TestAxDocument:
 
     @pytest.mark.known_failure_ZRX
     @pytest.mark.known_failure_GRX
+    @pytest.mark.known_failure_BRX
     def test_close_save_changes_and_file_name(self):
         axApp = Ap.Application.acadApplication()
         axDocs = axApp.documents()

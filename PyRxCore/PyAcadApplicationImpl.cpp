@@ -2232,25 +2232,32 @@ CString PyIAcadUtilityImpl::RealToString(double angle, PyAcUnits unit, int preci
 
 AcGePoint3d PyIAcadUtilityImpl::TranslateCoordinates(const AcGePoint3d& point, PyAcCoordinateSystem fromCoordSystem, PyAcCoordinateSystem toCoordSystem, int displacement) const
 {
-    _variant_t vtpoint;
-    _variant_t vtpointout;
-    AcGePoint3d pointout;
-    PyThrowBadHr(AcGePoint3dToVariant(vtpoint.GetVARIANT(), point));
-    PyThrowBadHr(impObj()->TranslateCoordinates(vtpoint, (AcCoordinateSystem)fromCoordSystem, (AcCoordinateSystem)toCoordSystem, displacement, vtMissing, &vtpointout.GetVARIANT()));
-    PyThrowBadHr(VariantToAcGePoint3d(vtpointout, pointout));
-    return pointout;
+    return TranslateCoordinates(point, fromCoordSystem, toCoordSystem, displacement, AcGeVector3d::kZAxis);
 }
 
 AcGePoint3d PyIAcadUtilityImpl::TranslateCoordinates(const AcGePoint3d& point, PyAcCoordinateSystem fromCoordSystem, PyAcCoordinateSystem toCoordSystem, int displacement, const AcGeVector3d& normal) const
 {
     _variant_t vtpoint;
     _variant_t vtnormal;
-    _variant_t vtpointout;
-    AcGePoint3d pointout;
+    VARIANT varout;
+    VariantInit(&varout);
+
     PyThrowBadHr(AcGePoint3dToVariant(vtpoint.GetVARIANT(), point));
     PyThrowBadHr(AcGeVector3dToVariant(vtnormal.GetVARIANT(), normal));
-    PyThrowBadHr(impObj()->TranslateCoordinates(vtpoint, (AcCoordinateSystem)fromCoordSystem, (AcCoordinateSystem)toCoordSystem, displacement, vtnormal, &vtpointout.GetVARIANT()));
-    PyThrowBadHr(VariantToAcGePoint3d(vtpointout, pointout));
+    PyThrowBadHr(impObj()->TranslateCoordinates(
+        vtpoint,
+        (AcCoordinateSystem)fromCoordSystem,
+        (AcCoordinateSystem)toCoordSystem,
+        displacement,
+        vtnormal,
+        &varout));
+
+    AcGePoint3d pointout;
+    HRESULT hr = VariantToAcGePoint3d(varout, pointout);
+#if !defined(_BRXTARGET)
+    VariantClear(&varout);
+#endif
+    PyThrowBadHr(hr);
     return pointout;
 }
 

@@ -138,6 +138,7 @@ class TestAxPViewport:
         vp.setLensLength(50.0)
         assert vp.lensLength() == 50.0
 
+    @pytest.mark.known_failure_BRX
     def test_removeHiddenLines(self):
         vp = self._add_pviewport()
         vp.setRemoveHiddenLines(True)

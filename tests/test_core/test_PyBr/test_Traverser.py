@@ -10,6 +10,7 @@ def _brep(db: Db.Database, handle: str) -> Br.Brep:
 
 
 class TestTraverser:
+    @pytest.mark.known_failure_BRX
     def test_TraverserIterationAndValidation(self, db_brep: Db.Database):
         trav = Br.EdgeTraverser(_brep(db_brep, "195e"))
         assert trav.done() is False

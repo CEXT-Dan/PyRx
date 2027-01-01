@@ -512,9 +512,7 @@ void makePyBrEdgeWrapper()
         .def("getOrientToCurve", &PyBrEdge::getOrientToCurve, DS.ARGS())
         .def("getVertex1", &PyBrEdge::getVertex1, DS.ARGS())
         .def("getVertex2", &PyBrEdge::getVertex2, DS.ARGS())
-#if !defined(_BRXTARGET270)
         .def("getCurveAsNurb", &PyBrEdge::getCurveAsNurb, DS.ARGS())
-#endif
         .def("className", &PyBrEdge::className, DS.SARGS()).staticmethod("className")
         .def("desc", &PyBrEdge::desc, DS.SARGS(15560)).staticmethod("desc")
         ;
@@ -577,14 +575,16 @@ PyBrVertex PyBrEdge::getVertex2() const
     return PyBrVertex(vertex);
 }
 
-#if !defined(_BRXTARGET270)
 PyGeNurbCurve3d PyBrEdge::getCurveAsNurb() const
 {
+#if defined(_BRXTARGET270)
+    throw PyNotimplementedByHost();
+#else
     AcGeNurbCurve3d nurb;
     PyThrowBadBr(impObj()->getCurveAsNurb(nurb));
     return PyGeNurbCurve3d(nurb);
-}
 #endif
+}
 
 PyRxClass PyBrEdge::desc()
 {
@@ -617,9 +617,7 @@ void makePyBrFaceWrapper()
         .def("getArea", &PyBrFace::getArea, DS.ARGS())
         .def("getAreaWithTol", &PyBrFace::getAreaWithTol, DS.ARGS({ "tolRequired: float" }))
         .def("getShell", &PyBrFace::getShell, DS.ARGS())
-#if !defined(_BRXTARGET270)
         .def("getSurfaceAsNurb", &PyBrFace::getSurfaceAsNurb, DS.ARGS())
-#endif
         .def("getSurfaceAsTrimmedNurbs", &PyBrFace::getSurfaceAsTrimmedNurbs, DS.ARGS())
         .def("className", &PyBrFace::className, DS.SARGS()).staticmethod("className")
         .def("desc", &PyBrFace::desc, DS.SARGS(15560)).staticmethod("desc")
@@ -698,14 +696,16 @@ PyBrShell PyBrFace::getShell() const
 #endif
 }
 
-#if !defined(_BRXTARGET270)
 PyGeNurbSurface PyBrFace::getSurfaceAsNurb() const
 {
+#if defined(_BRXTARGET270)
+    throw PyNotimplementedByHost();
+#else
     AcGeNurbSurface nurb;
     PyThrowBadBr(impObj()->getSurfaceAsNurb(nurb));
     return PyGeNurbSurface(nurb);
-}
 #endif
+}
 
 boost::python::list PyBrFace::getSurfaceAsTrimmedNurbs() const
 {

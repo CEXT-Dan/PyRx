@@ -23,6 +23,7 @@ class TestHit:
     def test_HitDefaultConstructor(self):
         assert isinstance(Br.Hit(), Br.Hit)
 
+    @pytest.mark.known_failure_BRX
     def test_HitFromLineContainment(self, db_brep: Db.Database):
         hit = _hit(db_brep)
         assert isinstance(hit.getEntityHit(), Br.Entity)

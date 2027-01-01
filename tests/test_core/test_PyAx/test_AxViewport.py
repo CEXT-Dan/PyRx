@@ -236,6 +236,7 @@ class TestAxViewport:
 
     # --- split / setView ---
 
+    @pytest.mark.known_failure_BRX
     def test_split(self):
         viewport = self._make_viewport("axviewport_split")
         assert viewport.split(Ax.AcViewportSplitType.acViewport2Horizontal) is None

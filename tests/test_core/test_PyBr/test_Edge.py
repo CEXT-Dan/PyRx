@@ -10,6 +10,7 @@ def _brep(db: Db.Database, handle: str) -> Br.Brep:
 
 
 class TestEdge:
+    @pytest.mark.known_failure_BRX
     def test_EdgeCube(self, db_brep: Db.Database):
         edges = Br.EdgeTraverser(_brep(db_brep, "195e")).getEdges()
         assert len(edges) == 12

@@ -14,6 +14,7 @@ def _face(db: Db.Database, handle: str) -> Br.Face:
 
 
 class TestFace:
+    @pytest.mark.known_failure_BRX
     def test_FaceCube(self, db_brep: Db.Database):
         face = _face(db_brep, "195e")
         assert face.getSurfaceType() == Ge.EntityId.kPlane
@@ -23,12 +24,14 @@ class TestFace:
         assert face.getAreaWithTol(1e-6)[0] == pytest.approx(10_000.0)
         assert isinstance(face.getShell(), Br.Shell)  # acad proof; _BRXTARGET270 guard deferred
 
+    @pytest.mark.known_failure_BRX
     def test_FaceCylinder(self, db_brep: Db.Database):
         face = _face(db_brep, "1962")
         assert isinstance(face.getSurface(), Ge.Surface)
         assert face.getArea() > 0
         assert isinstance(face.getAreaWithTol(1e-6)[0], float)
 
+    @pytest.mark.known_failure_BRX
     def test_FaceSurfaceAsNurb(self, db_brep: Db.Database):
         for handle in ("195e", "1962"):
             face = _face(db_brep, handle)

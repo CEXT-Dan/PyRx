@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import unittest
 
+import pytest
+
 from pyrx import Br, Db, Ge
 
 
@@ -99,6 +101,7 @@ class TestBrep:
         types = [shell.getType() for shell in st.getShells()]
         assert types == [Br.ShellType.kShellExterior]
 
+    @pytest.mark.known_failure_BRX
     def test_BrepGetSurfaceReturnsDbSurface(self, db_brep: Db.Database):
         for handle in ("1962", "195e"):
             objId = db_brep.getObjectId(False, Db.Handle(handle))

@@ -753,7 +753,11 @@ void PyIAcadTableImpl::SetCellValueFromText(int row, int col, const CString& val
 
 void PyIAcadTableImpl::ResetCellValue(int row, int col) const
 {
+#if defined(_BRXTARGET270)
+    throw PyNotimplementedByHost();
+#else
     PyThrowBadHr(impObj()->ResetCellValue(row, col));
+#endif
 }
 
 bool PyIAcadTableImpl::IsEmpty(int row, int col) const

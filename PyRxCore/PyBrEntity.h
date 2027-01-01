@@ -142,9 +142,7 @@ public:
     PyBrVertex      getVertex1() const;
     PyBrVertex      getVertex2() const;
 
-#if !defined(_BRXTARGET270)
     PyGeNurbCurve3d     getCurveAsNurb() const;
-#endif
 
     static PyRxClass            desc();
     static std::string          className();
@@ -170,9 +168,7 @@ public:
     double                  getArea() const;
     boost::python::tuple    getAreaWithTol(double tolRequired) const;
     PyBrShell               getShell() const;
-#if !defined(_BRXTARGET270)
     PyGeNurbSurface         getSurfaceAsNurb() const;
-#endif
     boost::python::list     getSurfaceAsTrimmedNurbs() const;
     static PyRxClass        desc();
     static std::string      className();

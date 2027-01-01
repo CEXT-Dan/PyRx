@@ -291,10 +291,8 @@ public:
     PyGeCurve2d         getParamCurve() const;
     PyGeCurve3d	        getOrientedCurve() const;
     
-#if !defined(_BRXTARGET270)
     PyGeNurbCurve2d     getParamCurveAsNurb() const;
     PyGeNurbCurve3d     getOrientedCurveAsNurb() const;
-#endif
 
     void                setLoopAndEdge(const PyBrEdgeLoopTraverser& edgeLoop) const;
     void                setLoopTraverser(const PyBrFaceLoopTraverser& faceLoop) const;

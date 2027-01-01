@@ -992,10 +992,8 @@ void makePyBrLoopEdgeTraverserWrapper()
         .def("getEdgeOrientToLoop", &PyBrLoopEdgeTraverser::getEdgeOrientToLoop, DS.ARGS())
         .def("getParamCurve", &PyBrLoopEdgeTraverser::getParamCurve, DS.ARGS())
         .def("getOrientedCurve", &PyBrLoopEdgeTraverser::getOrientedCurve, DS.ARGS())
-#if !defined(_BRXTARGET270)
         .def("getParamCurveAsNurb", &PyBrLoopEdgeTraverser::getParamCurveAsNurb, DS.ARGS())
         .def("getOrientedCurveAsNurb", &PyBrLoopEdgeTraverser::getOrientedCurveAsNurb, DS.ARGS())
-#endif
         .def("setLoopAndEdge", &PyBrLoopEdgeTraverser::setLoopAndEdge, DS.ARGS({ "val: PyBr.EdgeLoopTraverser" }))
         .def("setLoopTraverser", &PyBrLoopEdgeTraverser::setLoopTraverser, DS.ARGS({ "val: PyBr.FaceLoopTraverser" }))
         .def("setLoop", &PyBrLoopEdgeTraverser::setLoop, DS.ARGS({ "val: PyBr.Loop" }))
@@ -1061,21 +1059,27 @@ PyGeCurve3d PyBrLoopEdgeTraverser::getOrientedCurve() const
     return PyGeCurve3d{ curve };
 }
 
-#if !defined(_BRXTARGET270)
 PyGeNurbCurve2d PyBrLoopEdgeTraverser::getParamCurveAsNurb() const
 {
+#if defined(_BRXTARGET270)
+    throw PyNotimplementedByHost();
+#else
     AcGeNurbCurve2d nurb;
     PyThrowBadBr(impObj()->getParamCurveAsNurb(nurb));
     return PyGeNurbCurve2d(nurb);
+#endif
 }
 
 PyGeNurbCurve3d PyBrLoopEdgeTraverser::getOrientedCurveAsNurb() const
 {
+#if defined(_BRXTARGET270)
+    throw PyNotimplementedByHost();
+#else
     AcGeNurbCurve3d nurb;
     PyThrowBadBr(impObj()->getOrientedCurveAsNurb(nurb));
     return PyGeNurbCurve3d(nurb);
-}
 #endif
+}
 
 void PyBrLoopEdgeTraverser::setLoopAndEdge(const PyBrEdgeLoopTraverser& edgeLoop) const
 {
