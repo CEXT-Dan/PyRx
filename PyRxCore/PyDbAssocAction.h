@@ -195,7 +195,6 @@ public:
     void                setActionBody(const PyDbObjectId& actionBodyId) const;
     bool                isActionBodyAProxy() const;
     AcDbAssocStatus     status() const;
-    void                setStatus1(AcDbAssocStatus newStatus) const;
     void                setStatus2(AcDbAssocStatus newStatus, bool notifyOwningNetwork, bool setInOwnedActions) const;
     PyDbObjectId        owningNetwork() const;
     void                setOwningNetwork(const PyDbObjectId& networkId, bool alsoSetAsDatabaseOwner) const;
@@ -257,6 +256,7 @@ public:
     static boost::python::list getActionsDependentOnObject(const PyDbObject& pObject, bool readDependenciesWanted, bool writeDependenciesWanted);
     static void             removeActionsControllingObject1(const PyDbObjectId& objectToRemoveActionsFrom);
     static void             removeActionsControllingObject2(const PyDbObjectId& objectToRemoveActionsFrom, int readOnlyDependencyHandling, const PyDbObjectId& objectToRedirectReadOnlyDependenciesTo);
+    static void             removeActionsControllingObject3(const PyDbObjectId& objectToRemoveActionsFrom, int readOnlyDependencyHandling);
     static void             markDependentActionsToEvaluate(const PyDbObjectId& actionId);
     static bool             doesObjectHaveActiveActions(const PyDbObject& pObject);
     static PyDbObjectId     getActionBody(const PyDbObjectId& actionId);

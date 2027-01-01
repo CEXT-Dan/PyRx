@@ -662,13 +662,18 @@ void makePyDbAssocActionWrapper()
         "- id: PyDb.ObjectId, mode: PyDb.OpenMode\n"
         "- id: PyDb.ObjectId, mode: PyDb.OpenMode, erased: bool\n";
 
+    // Note: in the second addParam overload, paramId is an out-parameter:
+    // the caller's value is ignored and overwritten with the newly created id.
+    // The OVRL text cannot express this (it is parsed into a stub signature),
+    // so it is documented here instead.
     constexpr const std::string_view paramOverloads = "Overloads:\n"
         "- paramId: PyDb.ObjectId\n"
         "- paramName: str, paramClass: PyRx.RxClass, paramId: PyDb.ObjectId\n";
 
     constexpr const std::string_view removeActionsControllingObjectOverloads = "Overloads:\n"
         "- objectToRemoveActionsFrom: PyDb.ObjectId\n"
-        "- objectToRemoveActionsFrom: PyDb.ObjectId, readOnlyDependencyHandling:bool, objectToRedirectReadOnlyDependenciesTo:PyDb.ObjectId\n";
+        "- objectToRemoveActionsFrom: PyDb.ObjectId, readOnlyDependencyHandling: int\n"
+        "- objectToRemoveActionsFrom: PyDb.ObjectId, readOnlyDependencyHandling: int, objectToRedirectReadOnlyDependenciesTo: PyDb.ObjectId\n";
 
 
     PyDocString DS("AssocAction");
@@ -683,12 +688,11 @@ void makePyDbAssocActionWrapper()
         .def("setActionBody", &PyDbAssocAction::setActionBody, DS.ARGS({ "actionBodyId:PyDb.ObjectId" }))
         .def("isActionBodyAProxy", &PyDbAssocAction::isActionBodyAProxy, DS.ARGS())
         .def("status", &PyDbAssocAction::status, DS.ARGS())
-        .def("setStatus", &PyDbAssocAction::setStatus1)
-        .def("setStatus", &PyDbAssocAction::setStatus2, DS.ARGS({ "newStatus:PyDb.AssocStatus" ,"notifyOwningNetwork:bool = True","setInOwnedActions:bool = False" }))
+        .def("setStatus", &PyDbAssocAction::setStatus2, DS.ARGS({ "newStatus:PyDb.AssocStatus" ,"notifyOwningNetwork:bool = True","setInOwnedActions:bool = False" }), arg("notifyOwningNetwork") = true, arg("setInOwnedActions") = false)
         .def("owningNetwork", &PyDbAssocAction::owningNetwork, DS.ARGS())
         .def("setOwningNetwork", &PyDbAssocAction::setOwningNetwork, DS.ARGS({ "networkId:PyDb.ObjectId","alsoSetAsDatabaseOwner:bool" }))
         .def("getDependencies", &PyDbAssocAction::getDependencies, DS.ARGS({ "readDependenciesWanted:bool","writeDependenciesWanted:bool" }))
-        .def("addDependency", &PyDbAssocAction::addDependency, DS.ARGS({ "actionBodyId:PyDb.ObjectId","setThisActionAsOwningAction:bool" }))
+        .def("addDependency", &PyDbAssocAction::addDependency, DS.ARGS({ "actionBodyId:PyDb.ObjectId","setThisActionAsOwningAction:bool = True" }), arg("setThisActionAsOwningAction") = true)
         .def("appendDependency", &PyDbAssocAction::appendDependency, DS.ARGS({ "dependencyClass:PyRx.RxClass","dependencyBodyClass:PyRx.RxClass","isReadDep:bool","isWriteDep:bool","order:int" }))
         .def("removeDependency", &PyDbAssocAction::removeDependency, DS.ARGS({ "dependencyId:PyDb.ObjectId","alsoEraseIt:bool" }))
         .def("removeAllDependencies", &PyDbAssocAction::removeAllDependencies, DS.ARGS({ "alsoEraseThem:bool" }))
@@ -700,18 +704,18 @@ void makePyDbAssocActionWrapper()
         .def("areDependenciesOnTheSameThing", &PyDbAssocAction::areDependenciesOnTheSameThing, DS.ARGS({ "dependency1:PyDb.AssocDependency", "dependency2:PyDb.AssocDependency" }))
         .def("areDependenciesEqual", &PyDbAssocAction::areDependenciesEqual, DS.ARGS({ "dependency1:PyDb.AssocDependency", "dependency2:PyDb.AssocDependency" }))
         .def("dependentObjectCloned", &PyDbAssocAction::dependentObjectCloned, DS.ARGS({ "dependency:PyDb.AssocDependency", "dbObj:PyDb.DbObject","newObj:PyDb.DbObject" }))
-        .def("addMoreObjectsToDeepClone", &PyDbAssocAction::addMoreObjectsToDeepClone, DS.ARGS({ "idMap:PyDb.PIdMapping","additionalObjectsToClone:list[PyDb.DbObject]" }))
-        .def("postProcessAfterDeepClone", &PyDbAssocAction::postProcessAfterDeepClone, DS.ARGS({ "idMap:PyDb.PIdMapping" }))
-        .def("postProcessAfterDeepCloneCancel", &PyDbAssocAction::postProcessAfterDeepCloneCancel, DS.ARGS({ "idMap:PyDb.PIdMapping" }))
+        .def("addMoreObjectsToDeepClone", &PyDbAssocAction::addMoreObjectsToDeepClone, DS.ARGS({ "idMap:PyDb.IdMapping","additionalObjectsToClone:list[PyDb.DbObject]" }))
+        .def("postProcessAfterDeepClone", &PyDbAssocAction::postProcessAfterDeepClone, DS.ARGS({ "idMap:PyDb.IdMapping" }))
+        .def("postProcessAfterDeepCloneCancel", &PyDbAssocAction::postProcessAfterDeepCloneCancel, DS.ARGS({ "idMap:PyDb.IdMapping" }))
         .def("isActionEvaluationInProgress", &PyDbAssocAction::isActionEvaluationInProgress, DS.ARGS())
         .def("evaluateDependencies", &PyDbAssocAction::evaluateDependencies, DS.ARGS())
         .def("evaluateDependency", &PyDbAssocAction::evaluateDependency, DS.ARGS({ "dependency:PyDb.AssocDependency" }))
         .def("ownedDependencyStatusChanged", &PyDbAssocAction::ownedDependencyStatusChanged, DS.ARGS({ "ownedDependency:PyDb.AssocDependency","previousStatus:PyDb.AssocStatus" }))
-        .def("transformActionBy", &PyDbAssocAction::transformActionBy, DS.ARGS({ "transform:PyGe.AcGeMatrix3d" }))
+        .def("transformActionBy", &PyDbAssocAction::transformActionBy, DS.ARGS({ "transform:PyGe.Matrix3d" }))
         .def("isEqualTo", &PyDbAssocAction::isEqualTo, DS.ARGS({ "otherAction:PyDb.AssocAction" }))
         .def("evaluationPriority", &PyDbAssocAction::evaluationPriority, DS.ARGS())
         .def("getDependentActionsToEvaluate", &PyDbAssocAction::getDependentActionsToEvaluate, DS.ARGS({ "refActionsToEvaluateCallback:PyDb.ActionsToEvaluateCallback" }))
-        .def("evaluate", &PyDbAssocAction::evaluate, DS.ARGS({ "refEvaluate:PyDb.ActionsToEvaluateCallback" }))
+        .def("evaluate", &PyDbAssocAction::evaluate, DS.ARGS({ "refEvaluate:PyDb.AssocEvaluationCallback" }))
         .def("objectThatOwnsNetworkInstance", &PyDbAssocAction::objectThatOwnsNetworkInstance, DS.ARGS())
         .def("dragStatus", &PyDbAssocAction::dragStatus, DS.ARGS({ "status:PyDb.DragStat" }))
         .def("removeAllParams", &PyDbAssocAction::removeAllParams, DS.ARGS({ "alsoEraseThem:bool" }))
@@ -719,16 +723,16 @@ void makePyDbAssocActionWrapper()
         .def("ownedParams", &PyDbAssocAction::ownedParams, DS.ARGS())
         .def("addParam", &PyDbAssocAction::addParam1)
         .def("addParam", &PyDbAssocAction::addParam2, DS.OVRL(paramOverloads))
-        .def("removeParam", &PyDbAssocAction::removeParam, DS.ARGS({ "paramName:str","alsoEraseIt:bool" }))
+        .def("removeParam", &PyDbAssocAction::removeParam, DS.ARGS({ "paramId:PyDb.ObjectId","alsoEraseIt:bool" }))
         .def("paramsAtName", &PyDbAssocAction::paramsAtName, DS.ARGS({ "paramName:str" }))
         .def("paramAtName", &PyDbAssocAction::paramAtName1)
         .def("paramAtName", &PyDbAssocAction::paramAtName2, DS.ARGS({ "paramName:str", "index:int = 0" }))
         .def("paramAtIndex", &PyDbAssocAction::paramAtIndex, DS.ARGS({ "index:int" }))
         .def("ownedValueParamNames", &PyDbAssocAction::ownedValueParamNames, DS.ARGS())
         .def("getValueParamArray", &PyDbAssocAction::getValueParamArray, DS.ARGS({ "paramName:str" }))
-        .def("getValueParam", &PyDbAssocAction::getValueParam, DS.ARGS({ "paramName:str","index:int" }))
+        .def("getValueParam", &PyDbAssocAction::getValueParam, DS.ARGS({ "paramName:str","index:int = 0" }), arg("index") = 0)
         .def("setValueParamArray", &PyDbAssocAction::setValueParamArray, DS.ARGS({ "paramName:str","values:list[PyDb.EvalVariant]","expressions:list[str]","evaluatorIds:list[str]","silentMode:bool" }))
-        .def("setValueParam", &PyDbAssocAction::setValueParam, DS.ARGS({ "paramName:str","value:PyDb.EvalVariant","expression:str","evaluatorId:str","silentMode:bool","valueIndex:int" }))
+        .def("setValueParam", &PyDbAssocAction::setValueParam, DS.ARGS({ "paramName:str","value:PyDb.EvalVariant","expression:str","evaluatorId:str","silentMode:bool","valueIndex:int = 0" }), arg("valueIndex") = 0)
         .def("valueParamUnitType", &PyDbAssocAction::valueParamUnitType, DS.ARGS({ "paramName:str" }))
         .def("setValueParamUnitType", &PyDbAssocAction::setValueParamUnitType, DS.ARGS({ "paramName:str","unitType:PyDb.ValueUnitType" }))
         .def("removeValueParam", &PyDbAssocAction::removeValueParam, DS.ARGS({ "paramName:str" }))
@@ -742,7 +746,9 @@ void makePyDbAssocActionWrapper()
 
         .def("getActionsDependentOnObject", &PyDbAssocAction::getActionsDependentOnObject, DS.SARGS({ "pObject:PyDb.DbObject","readDependenciesWanted:bool","writeDependenciesWanted:bool" })).staticmethod("getActionsDependentOnObject")
         .def("removeActionsControllingObject", &PyDbAssocAction::removeActionsControllingObject1)
-        .def("removeActionsControllingObject", &PyDbAssocAction::removeActionsControllingObject2, DS.SOVRL(removeActionsControllingObjectOverloads)).staticmethod("removeActionsControllingObject")
+        .def("removeActionsControllingObject", &PyDbAssocAction::removeActionsControllingObject2)
+        .def("removeActionsControllingObject", &PyDbAssocAction::removeActionsControllingObject3, DS.SOVRL(removeActionsControllingObjectOverloads)).staticmethod("removeActionsControllingObject")
+        .def("markDependentActionsToEvaluate", &PyDbAssocAction::markDependentActionsToEvaluate, DS.SARGS({ "actionId:PyDb.ObjectId" })).staticmethod("markDependentActionsToEvaluate")
         .def("doesObjectHaveActiveActions", &PyDbAssocAction::doesObjectHaveActiveActions, DS.SARGS({ "pObject:PyDb.DbObject" })).staticmethod("doesObjectHaveActiveActions")
         .def("getActionBody", &PyDbAssocAction::getActionBody, DS.SARGS({ "actionId:PyDb.ObjectId" })).staticmethod("getActionBody")
         .def("className", &PyDbAssocAction::className, DS.SARGS()).staticmethod("className")
@@ -809,11 +815,6 @@ AcDbAssocStatus PyDbAssocAction::status() const
     return impObj()->status();
 }
 
-void PyDbAssocAction::setStatus1(AcDbAssocStatus newStatus) const
-{
-    PyThrowBadEs(impObj()->setStatus(newStatus));
-}
-
 void PyDbAssocAction::setStatus2(AcDbAssocStatus newStatus, bool notifyOwningNetwork, bool setInOwnedActions) const
 {
     PyThrowBadEs(impObj()->setStatus(newStatus, notifyOwningNetwork, setInOwnedActions));
@@ -865,6 +866,10 @@ boost::python::list PyDbAssocAction::getDependentObjects(bool readDependenciesWa
     return ObjectIdArrayToPyList(ids);
 }
 
+// BRX (all targets <= 270): the SDK header declares these methods, but the
+// BRX library does not export them, so calling impObj() fails to link
+// (LNK2019 unresolved external). Keep the guards until Bricsys exports
+// them. hasDependencyCachedValue() below is exported and unguarded.
 bool PyDbAssocAction::isOwnedDependency(const PyDbAssocDependency& pDependency) const
 {
 #if defined(_BRXTARGET270)
@@ -890,11 +895,7 @@ bool PyDbAssocAction::isRelevantDependencyChange(const PyDbAssocDependency& pDep
 
 bool PyDbAssocAction::hasDependencyCachedValue(const PyDbAssocDependency& pDependency) const
 {
-#if defined(_BRXTARGET270)
-    throw PyNotimplementedByHost();
-#else
     return impObj()->hasDependencyCachedValue(pDependency.impObj());
-#endif
 }
 
 bool PyDbAssocAction::areDependenciesOnTheSameThing(const PyDbAssocDependency& pDependency1, const PyDbAssocDependency& pDependency2) const
@@ -1191,6 +1192,15 @@ void PyDbAssocAction::removeActionsControllingObject2(const PyDbObjectId& object
     throw PyNotimplementedByHost();
 #else
     PyThrowBadEs(AcDbAssocAction::removeActionsControllingObject(objectToRemoveActionsFrom.m_id, readOnlyDependencyHandling, objectToRedirectReadOnlyDependenciesTo.m_id));
+#endif
+}
+
+void PyDbAssocAction::removeActionsControllingObject3(const PyDbObjectId& objectToRemoveActionsFrom, int readOnlyDependencyHandling)
+{
+#if defined(_ZRXTARGET270)
+    throw PyNotimplementedByHost();
+#else
+    PyThrowBadEs(AcDbAssocAction::removeActionsControllingObject(objectToRemoveActionsFrom.m_id, readOnlyDependencyHandling, AcDbObjectId::kNull));
 #endif
 }
 
