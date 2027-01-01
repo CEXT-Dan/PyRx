@@ -623,12 +623,12 @@ void makePyBrComplexShellTraverserWrapper()
 }
 
 PyBrComplexShellTraverser::PyBrComplexShellTraverser()
-    : PyBrComplexShellTraverser(new AcBrComplexShellTraverser())
+    : PyBrComplexShellTraverser(new AcBrComplexShellTraverser(), true)
 {
 }
 
 PyBrComplexShellTraverser::PyBrComplexShellTraverser(const AcBrComplexShellTraverser& src)
-    : PyBrComplexShellTraverser(new AcBrComplexShellTraverser(src))
+    : PyBrComplexShellTraverser(new AcBrComplexShellTraverser(src), true)
 {
 }
 
@@ -683,7 +683,7 @@ PyRxClass PyBrComplexShellTraverser::desc()
 
 std::string  PyBrComplexShellTraverser::className()
 {
-    return std::string{ "AcBrBrComplexShellTraverser" };
+    return std::string{ "AcBrComplexShellTraverser" };
 }
 
 AcBrComplexShellTraverser* PyBrComplexShellTraverser::impObj(const std::source_location& src /*= std::source_location::current()*/) const
