@@ -6,6 +6,9 @@
 class PyGeBoundBlock3d;
 class PyGeLinearEnt3d;
 class PyGeCurve3d;
+class PyGeNurbCurve3d;
+class PyGeNurbSurface;
+class PyGeExternalBoundedSurface;
 class PyGeExternalCurve3d;
 class PyDb3dSolid;
 class PyDbSurface;
@@ -139,8 +142,9 @@ public:
     PyBrVertex      getVertex1() const;
     PyBrVertex      getVertex2() const;
 
-    //TODO requires AcGeNurbCurve3d wrapper
-    //AcBr::ErrorStatus getCurveAsNurb(AcGeNurbCurve3d& nurb, const double* fitTolRequired = NULL,  double* fitTolAchieved = NULL) const;
+#if !defined(_BRXTARGET270)
+    PyGeNurbCurve3d     getCurveAsNurb() const;
+#endif
 
     static PyRxClass            desc();
     static std::string          className();

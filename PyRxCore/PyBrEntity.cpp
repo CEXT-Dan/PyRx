@@ -6,6 +6,8 @@
 #include "PyDb3dSolid.h"
 #include "PyDbSurface.h"
 #include "PyGeSurface.h"
+#include "PyGeSplineEnt3d.h"
+#include "PyGeSplineEnt2d.h"
 
 using namespace boost::python;
 //-----------------------------------------------------------------------------------------
@@ -510,6 +512,9 @@ void makePyBrEdgeWrapper()
         .def("getOrientToCurve", &PyBrEdge::getOrientToCurve, DS.ARGS())
         .def("getVertex1", &PyBrEdge::getVertex1, DS.ARGS())
         .def("getVertex2", &PyBrEdge::getVertex2, DS.ARGS())
+#if !defined(_BRXTARGET270)
+        .def("getCurveAsNurb", &PyBrEdge::getCurveAsNurb, DS.ARGS())
+#endif
         .def("className", &PyBrEdge::className, DS.SARGS()).staticmethod("className")
         .def("desc", &PyBrEdge::desc, DS.SARGS(15560)).staticmethod("desc")
         ;
@@ -571,6 +576,15 @@ PyBrVertex PyBrEdge::getVertex2() const
     PyThrowBadBr(impObj()->getVertex2(vertex));
     return PyBrVertex(vertex);
 }
+
+#if !defined(_BRXTARGET270)
+PyGeNurbCurve3d PyBrEdge::getCurveAsNurb() const
+{
+    AcGeNurbCurve3d nurb;
+    PyThrowBadBr(impObj()->getCurveAsNurb(nurb));
+    return PyGeNurbCurve3d(nurb);
+}
+#endif
 
 PyRxClass PyBrEdge::desc()
 {
