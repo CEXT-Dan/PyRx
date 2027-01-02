@@ -27,7 +27,7 @@ Embeds Python (3.14) and wxPython (4.3.0) into a loadable ARX module.
 Requires Operating System: Windows 10 (Version 1809, Build 17763 or later) or Windows 11.
 
 > **⚠️ Notice: BricsCAD Support Discontinued**  
-> Due to changes in Bricsys's developer NFR licensing policy, I can no longer build or test against BricsCAD. BricsCAD-specific code is being removed from future releases, though existing versions remain available as-is on GitHub and PyPI. Active development continues for all other supported CAD platforms.
+> Due to changes in Bricsys's developer NFR licensing policy, I can no longer build or test against BricsCAD. existing versions remain available as-is on GitHub and PyPI. Active development continues for all other supported CAD platforms.
 
 ## Installation
 
