@@ -198,7 +198,7 @@ void makePyDbAssocDependencyWrapper()
         .def("dependencyBody", &PyDbAssocDependency::dependencyBody, DS.ARGS())
         .def("setDependencyBody", &PyDbAssocDependency::setDependencyBody, DS.ARGS({ "dependencyBodyId: PyDb.ObjectId" }))
         .def("status", &PyDbAssocDependency::status, DS.ARGS())
-        .def("setStatus", &PyDbAssocDependency::setStatus, DS.ARGS({ "newStatus: PyDb.AssocStatus", "notifyOwningAction: bool" }))
+        .def("setStatus", &PyDbAssocDependency::setStatus, DS.ARGS({ "newStatus: PyDb.AssocStatus", "notifyOwningAction: bool = True" }), arg("notifyOwningAction") = true)
         .def("isReadDependency", &PyDbAssocDependency::isReadDependency, DS.ARGS())
         .def("isWriteDependency", &PyDbAssocDependency::isWriteDependency, DS.ARGS())
         .def("setIsReadDependency", &PyDbAssocDependency::setIsReadDependency, DS.ARGS({ "yesNo: bool" }))
@@ -209,6 +209,7 @@ void makePyDbAssocDependencyWrapper()
         .def("setOrder", &PyDbAssocDependency::setOrder, DS.ARGS({ "newOrder: int" }))
         .def("owningAction", &PyDbAssocDependency::owningAction, DS.ARGS())
         .def("setOwningAction", &PyDbAssocDependency::setOwningAction, DS.ARGS({ "actionId: PyDb.ObjectId" }))
+        .def("dependentOnObject", &PyDbAssocDependency::dependentOnObject, DS.ARGS())
         .def("isDependentOnCompoundObject", &PyDbAssocDependency::isDependentOnCompoundObject, DS.ARGS())
         .def("prevDependencyOnObject", &PyDbAssocDependency::prevDependencyOnObject, DS.ARGS())
         .def("nextDependencyOnObject", &PyDbAssocDependency::nextDependencyOnObject, DS.ARGS())
@@ -225,14 +226,14 @@ void makePyDbAssocDependencyWrapper()
         .def("isEqualTo", &PyDbAssocDependency::isEqualTo, DS.ARGS({ "otherDependency: PyDb.AssocDependency" }))
         .def("isActionEvaluationInProgress", &PyDbAssocDependency::isActionEvaluationInProgress, DS.ARGS())
         .def("evaluate", &PyDbAssocDependency::evaluate, DS.ARGS())
-        .def("erased", &PyDbAssocDependency::erased, DS.ARGS({ "dbObj: PyDb.DbObject", "isErasing: bool" }))
+        .def("erased", &PyDbAssocDependency::erased, DS.ARGS({ "dbObj: PyDb.DbObject", "isErasing: bool = True" }), arg("isErasing") = true)
         .def("modified", &PyDbAssocDependency::modified, DS.ARGS({ "dbObj: PyDb.DbObject" }))
         .def("copied", &PyDbAssocDependency::copied, DS.ARGS({ "dbObj: PyDb.DbObject", "pNewObj: PyDb.DbObject" }))
         .def("setPrevDependencyOnObject", &PyDbAssocDependency::setPrevDependencyOnObject, DS.ARGS({ "depId: PyDb.ObjectId" }))
         .def("setNextDependencyOnObject", &PyDbAssocDependency::setNextDependencyOnObject, DS.ARGS({ "depId: PyDb.ObjectId" }))
-        .def("getFirstDependencyOnObject", &PyDbAssocDependency::getFirstDependencyOnObject, DS.SARGS({ "pObject: PyRx.DbObject" })).staticmethod("getFirstDependencyOnObject")
-        .def("getDependenciesOnObject", &PyDbAssocDependency::getDependenciesOnObject, DS.SARGS({ "pObject: PyRx.DbObject","readDependenciesWanted: bool", "writeDependenciesWanted: bool" })).staticmethod("getDependenciesOnObject")
-        .def("notifyDependenciesOnObject", &PyDbAssocDependency::notifyDependenciesOnObject, DS.SARGS({ "pObject: PyRx.DbObject","newStatus: PyDb.AssocStatus" })).staticmethod("notifyDependenciesOnObject")
+        .def("getFirstDependencyOnObject", &PyDbAssocDependency::getFirstDependencyOnObject, DS.SARGS({ "pObject: PyDb.DbObject" })).staticmethod("getFirstDependencyOnObject")
+        .def("getDependenciesOnObject", &PyDbAssocDependency::getDependenciesOnObject, DS.SARGS({ "pObject: PyDb.DbObject","readDependenciesWanted: bool", "writeDependenciesWanted: bool" })).staticmethod("getDependenciesOnObject")
+        .def("notifyDependenciesOnObject", &PyDbAssocDependency::notifyDependenciesOnObject, DS.SARGS({ "pObject: PyDb.DbObject","newStatus: PyDb.AssocStatus" })).staticmethod("notifyDependenciesOnObject")
         .def("className", &PyDbAssocDependency::className, DS.SARGS()).staticmethod("className")
         .def("desc", &PyDbAssocDependency::desc, DS.SARGS(15560)).staticmethod("desc")
         .def("cloneFrom", &PyDbAssocDependency::cloneFrom, DS.SARGS({ "otherObject: PyRx.RxObject" })).staticmethod("cloneFrom")
@@ -505,12 +506,12 @@ void PyDbAssocDependency::notifyDependenciesOnObject(const PyDbObject& pObject, 
 
 PyRxClass PyDbAssocDependency::desc()
 {
-    return PyRxClass(AcDbAssocAction::desc(), false);
+    return PyRxClass(AcDbAssocDependency::desc(), false);
 }
 
 std::string PyDbAssocDependency::className()
 {
-    return "AcDbAssocAction";
+    return "AcDbAssocDependency";
 }
 
 PyDbAssocDependency PyDbAssocDependency::cloneFrom(const PyRxObject& src)
