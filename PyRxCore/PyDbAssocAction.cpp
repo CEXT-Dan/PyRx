@@ -1439,10 +1439,6 @@ void makePyDbAssocVariableWrapper()
         "- id: PyDb.ObjectId, mode: PyDb.OpenMode\n"
         "- id: PyDb.ObjectId, mode: PyDb.OpenMode, erased: bool\n";
 
-    constexpr const std::string_view setIsMergeableOverloads = "Overloads:\n"
-        "- isMerg: bool\n"
-        "- isMerg: bool, mustMerg: bool, mergeableVariableName: bool\n";
-
     constexpr const std::string_view evaluateExpressionOverloads = "Overloads:\n"
         "- None: Any\n"
         "- expression: str, evaluatorId: str, networkId: PyDb.ObjectId\n"
@@ -1469,12 +1465,11 @@ void makePyDbAssocVariableWrapper()
         .def("setExpression", &PyDbAssocVariable::setExpression2, DS.ARGS({ "newExpression:str","evaluatorId:str","checkForCyclicalDependencies:bool","updateDependenciesOnReferencedSymbol:bool","silentMode:bool = False" }))
         .def("evaluatorId", &PyDbAssocVariable::evaluatorId, DS.ARGS())
         .def("setEvaluatorId", &PyDbAssocVariable::setEvaluatorId, DS.ARGS({ "evalId:str" }))
-        .def("setDescription", &PyDbAssocVariable::setDescription, DS.ARGS())
+        .def("setDescription", &PyDbAssocVariable::setDescription, DS.ARGS({ "newDescription:str" }))
         .def("isMergeable", &PyDbAssocVariable::isMergeable, DS.ARGS())
         .def("mustMerge", &PyDbAssocVariable::mustMerge, DS.ARGS())
         .def("mergeableVariableName", &PyDbAssocVariable::mergeableVariableName, DS.ARGS())
-        .def("setIsMergeable", &PyDbAssocVariable::setIsMergeable1)
-        .def("setIsMergeable", &PyDbAssocVariable::setIsMergeable2, DS.OVRL(setIsMergeableOverloads))
+        .def("setIsMergeable", &PyDbAssocVariable::setIsMergeable2, DS.ARGS({ "isMerg: bool", "mustMerg: bool = False", "mergeableVariableName: str = \"\"" }), arg("mustMerg") = false, arg("mergeableVariableName") = "")
         .def("evaluateExpression", &PyDbAssocVariable::evaluateExpression1)
         .def("evaluateExpression", &PyDbAssocVariable::evaluateExpression2)
         .def("evaluateExpression", &PyDbAssocVariable::evaluateExpression3, DS.OVRL(evaluateExpressionOverloads))
@@ -1623,11 +1618,6 @@ bool PyDbAssocVariable::mustMerge() const
 std::string PyDbAssocVariable::mergeableVariableName() const
 {
     return wstr_to_utf8(impObj()->mergeableVariableName());
-}
-
-void PyDbAssocVariable::setIsMergeable1(bool isMerg) const
-{
-    impObj()->setIsMergeable(isMerg);
 }
 
 void PyDbAssocVariable::setIsMergeable2(bool isMerg, bool mustMerg, const std::string& mergeableVariableName) const

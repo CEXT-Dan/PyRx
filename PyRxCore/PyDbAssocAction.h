@@ -340,7 +340,6 @@ public:
     bool            isMergeable() const;
     bool            mustMerge() const;
     std::string     mergeableVariableName() const;
-    void            setIsMergeable1(bool isMerg) const;
     void            setIsMergeable2(bool isMerg, bool mustMerg, const std::string& mergeableVariableName) const;
     boost::python::tuple  evaluateExpression1() const;
     boost::python::tuple  evaluateExpression2(const boost::python::list& objectIds, const boost::python::list& objectValues) const;
