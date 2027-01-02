@@ -247,6 +247,19 @@ class TestDbBlockReference:
         r.setBlockTransform(identity_matrix)
 
 
+    def test_dynamic_block_queries_non_dynamic(self, db_06457: Db.Database):
+        """Non-dynamic references return kNull / an empty list, not an error."""
+        objHnd = Db.Handle("51f51")
+        objId = db_06457.getObjectId(False, objHnd)
+        r = Db.BlockReference(objId)
+        assert r.isDynamicBlock() == False
+        # Previously these threw eNotThatKindOfClass; they now return the
+        # SDK result (dynamicBlockTableRecord() returns the reference's own
+        # block table record for a non-dynamic, non-anonymous reference).
+        assert isinstance(r.dynamicBlockTableRecord(), Db.ObjectId)
+        assert r.anonymousBlockTableRecord().isNull()
+        assert r.getBlockProperties() == []
+
     def test_treatAsAcDbBlockRefForExplode(self, db_06457: Db.Database):
         """Test the explode treatment flag"""
         objHnd = Db.Handle("212b3")

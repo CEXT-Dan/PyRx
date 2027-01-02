@@ -316,8 +316,6 @@ PyDbObjectId PyDbBlockReference::dynamicBlockTableRecord() const
     if (impObj()->isWriteEnabled())
         PyThrowBadEs(eWasOpenForWrite);
     AcDbDynBlockReference dyn(impObj()->objectId());
-    if (!dyn.isDynamicBlock())
-        PyThrowBadEs(eNotThatKindOfClass);
     return PyDbObjectId{ dyn.dynamicBlockTableRecord() };
 }
 
@@ -326,8 +324,6 @@ PyDbObjectId PyDbBlockReference::anonymousBlockTableRecord() const
     if (impObj()->isWriteEnabled())
         PyThrowBadEs(eWasOpenForWrite);
     AcDbDynBlockReference dyn(impObj()->objectId());
-    if (!dyn.isDynamicBlock())
-        PyThrowBadEs(eNotThatKindOfClass);
     return PyDbObjectId{ dyn.anonymousBlockTableRecord() };
 }
 
@@ -336,8 +332,6 @@ boost::python::list PyDbBlockReference::getBlockProperties() const
     if (impObj()->isWriteEnabled())
         PyThrowBadEs(eWasOpenForWrite);
     AcDbDynBlockReference dyn(impObj()->objectId());
-    if (!dyn.isDynamicBlock())
-        PyThrowBadEs(eNotThatKindOfClass);
     PyAutoLockGIL lock;
     boost::python::list pyList;
     AcDbDynBlockReferencePropertyArray properties;
