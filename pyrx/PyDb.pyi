@@ -6521,10 +6521,27 @@ class Curve(PyDb.Entity):
     def className() -> str: ...
     @staticmethod
     def cloneFrom(otherObject: PyRx.RxObject, /) -> Curve: ...
+    @overload
     @staticmethod
-    def createFromAcGeCurve(
-        curve: PyGe.Curve3d, normal: PyGe.Vector3d = PyGe.Vector3d.kZAxis, tol: PyGe.Tol = ..., /
-    ) -> Curve:
+    def createFromAcGeCurve(curve: PyGe.Curve3d, /) -> Curve:
+        """
+        This is createFromAcGeCurve, a member of class AcDbCurve.
+        """
+    @overload
+    @staticmethod
+    def createFromAcGeCurve(curve: PyGe.Curve3d, normal: PyGe.Vector3d, /) -> Curve:
+        """
+        This is createFromAcGeCurve, a member of class AcDbCurve.
+        """
+    @overload
+    @staticmethod
+    def createFromAcGeCurve(curve: PyGe.Curve3d, normal: PyGe.Vector3d, tol: PyGe.Tol, /) -> Curve:
+        """
+        This is createFromAcGeCurve, a member of class AcDbCurve.
+        """
+    @overload
+    @staticmethod
+    def createFromAcGeCurve(*args) -> Curve:
         """
         This is createFromAcGeCurve, a member of class AcDbCurve.
         """
@@ -6608,9 +6625,64 @@ class Curve(PyDb.Entity):
         Acad::eInvalidInput The area was not calculable (for example, the curve was not planar).
         The default implementation's return value is Acad::eNotImplemented.
         """
+    @overload
+    def getClosestPointTo(self, point3d: PyGe.Point3d, /) -> PyGe.Point3d:
+        """
+        This function projects the curve onto the plane defined by givenPnt and normal, finds the
+        point on the projected curve that is nearest to givenPnt, then projects this nearest point
+        back onto the original curve and sets pointOnCurve to the result. If extend ==
+        Adesk::kTrue, then the curve is extended along its path to find the closest point. Returns
+        Acad::eOk if successful. Return values for errors are dependent on the implementation. In
+        derived classes; this function needs to be able to project the curve onto a plane
+        determined by a point (givenPnt) and a normal vector (normal), extend the curve's
+        projection if necessary (if extend==Adesk::kTrue), find the point on the projected curve
+        that is nearest to givenPnt, then project the point found back onto the original curve (or
+        its path if it was extended) and set pointOnCurve to the end result. Use of AcGe classes
+        may be helpful in doing some of the projection and nearest point calculation work. If the
+        operation is successful, this function returns Acad::eOk. Return values for errors are
+        dependent upon the error and the implementer. See header file acdh.h for a list of possible
+        ErrorStatus values. The default implementation returns Acad::eNotImplemented.
+        """
+    @overload
+    def getClosestPointTo(self, point3d: PyGe.Point3d, extend: bool, /) -> PyGe.Point3d:
+        """
+        This function projects the curve onto the plane defined by givenPnt and normal, finds the
+        point on the projected curve that is nearest to givenPnt, then projects this nearest point
+        back onto the original curve and sets pointOnCurve to the result. If extend ==
+        Adesk::kTrue, then the curve is extended along its path to find the closest point. Returns
+        Acad::eOk if successful. Return values for errors are dependent on the implementation. In
+        derived classes; this function needs to be able to project the curve onto a plane
+        determined by a point (givenPnt) and a normal vector (normal), extend the curve's
+        projection if necessary (if extend==Adesk::kTrue), find the point on the projected curve
+        that is nearest to givenPnt, then project the point found back onto the original curve (or
+        its path if it was extended) and set pointOnCurve to the end result. Use of AcGe classes
+        may be helpful in doing some of the projection and nearest point calculation work. If the
+        operation is successful, this function returns Acad::eOk. Return values for errors are
+        dependent upon the error and the implementer. See header file acdh.h for a list of possible
+        ErrorStatus values. The default implementation returns Acad::eNotImplemented.
+        """
+    @overload
     def getClosestPointTo(
-        self, point3d: PyGe.Point3d, direction: PyGe.Vector3d = ..., extend: bool = False, /
+        self, point3d: PyGe.Point3d, direction: PyGe.Vector3d, extend: bool, /
     ) -> PyGe.Point3d:
+        """
+        This function projects the curve onto the plane defined by givenPnt and normal, finds the
+        point on the projected curve that is nearest to givenPnt, then projects this nearest point
+        back onto the original curve and sets pointOnCurve to the result. If extend ==
+        Adesk::kTrue, then the curve is extended along its path to find the closest point. Returns
+        Acad::eOk if successful. Return values for errors are dependent on the implementation. In
+        derived classes; this function needs to be able to project the curve onto a plane
+        determined by a point (givenPnt) and a normal vector (normal), extend the curve's
+        projection if necessary (if extend==Adesk::kTrue), find the point on the projected curve
+        that is nearest to givenPnt, then project the point found back onto the original curve (or
+        its path if it was extended) and set pointOnCurve to the end result. Use of AcGe classes
+        may be helpful in doing some of the projection and nearest point calculation work. If the
+        operation is successful, this function returns Acad::eOk. Return values for errors are
+        dependent upon the error and the implementer. See header file acdh.h for a list of possible
+        ErrorStatus values. The default implementation returns Acad::eNotImplemented.
+        """
+    @overload
+    def getClosestPointTo(self, *args) -> PyGe.Point3d:
         """
         This function projects the curve onto the plane defined by givenPnt and normal, finds the
         point on the projected curve that is nearest to givenPnt, then projects this nearest point
@@ -6985,13 +7057,25 @@ class Curve(PyDb.Entity):
         """
         Reverses the parameterization of the curve. The start becomes the end and visa versa.
         """
+    @overload
+    def setFromAcGeCurve(self, curve: PyGe.Curve3d, /) -> None:
+        """
+        This is setFromAcGeCurve, a member of class AcDbCurve.
+        """
+    @overload
+    def setFromAcGeCurve(self, curve: PyGe.Curve3d, normal: PyGe.Vector3d, /) -> None:
+        """
+        This is setFromAcGeCurve, a member of class AcDbCurve.
+        """
+    @overload
     def setFromAcGeCurve(
-        self,
-        curve: PyGe.Curve3d,
-        normal: PyGe.Vector3d = PyGe.Vector3d.kZAxis,
-        tol: PyGe.Tol = ...,
-        /,
+        self, curve: PyGe.Curve3d, normal: PyGe.Vector3d, tol: PyGe.Tol, /
     ) -> None:
+        """
+        This is setFromAcGeCurve, a member of class AcDbCurve.
+        """
+    @overload
+    def setFromAcGeCurve(self, *args) -> None:
         """
         This is setFromAcGeCurve, a member of class AcDbCurve.
         """

@@ -13,6 +13,21 @@ void makePyDbCurveWrapper()
         "- newParam: float\n"
         "- extendStart: bool, toPoint: PyGe.Point3d\n";
 
+    constexpr const std::string_view getClosestPointToOverloads = "Overloads:\n"
+        "- point3d: PyGe.Point3d\n"
+        "- point3d: PyGe.Point3d, extend: bool\n"
+        "- point3d: PyGe.Point3d, direction: PyGe.Vector3d, extend: bool\n";
+
+    constexpr const std::string_view setFromAcGeCurveOverloads = "Overloads:\n"
+        "- curve: PyGe.Curve3d\n"
+        "- curve: PyGe.Curve3d, normal: PyGe.Vector3d\n"
+        "- curve: PyGe.Curve3d, normal: PyGe.Vector3d, tol: PyGe.Tol\n";
+
+    constexpr const std::string_view createFromAcGeCurveOverloads = "Overloads:\n"
+        "- curve: PyGe.Curve3d\n"
+        "- curve: PyGe.Curve3d, normal: PyGe.Vector3d\n"
+        "- curve: PyGe.Curve3d, normal: PyGe.Vector3d, tol: PyGe.Tol\n";
+
     PyDocString DS("Curve");
     class_<PyDbCurve, bases<PyDbEntity>>("Curve", boost::python::no_init)
         .def(init<const PyDbObjectId&>())
@@ -40,7 +55,7 @@ void makePyDbCurveWrapper()
         .def("getSecondDeriv", &PyDbCurve::getSecondDeriv2, DS.ARGS({ "param: float|PyGe.Point3d" }, 2791))
         .def("getClosestPointTo", &PyDbCurve::getClosestPointTo1)
         .def("getClosestPointTo", &PyDbCurve::getClosestPointTo2)
-        .def("getClosestPointTo", &PyDbCurve::getClosestPointTo3, DS.ARGS({ "point3d: PyGe.Point3d","direction: PyGe.Vector3d = ...","extend: bool=False" }, 2777))
+        .def("getClosestPointTo", &PyDbCurve::getClosestPointTo3, DS.OVRL(getClosestPointToOverloads, 2777))
         .def("getOffsetCurves", &PyDbCurve::getOffsetCurves, DS.ARGS({ "dist: float" }, 2783))
         .def("getOffsetCurvesGivenPlaneNormal", &PyDbCurve::getOffsetCurvesGivenPlaneNormal, DS.ARGS({ "normal: PyGe.Vector3d", "dist: float" }, 2784))
         .def("getSplitCurves", &PyDbCurve::getSplitCurves, DS.ARGS({ "paramsOrPoints: list" }, 2793))
@@ -60,12 +75,12 @@ void makePyDbCurveWrapper()
         .def("setFromAcGeCurve", &PyDbCurve::setFromAcGeCurve1)
         .def("setFromAcGeCurve", &PyDbCurve::setFromAcGeCurve2)
         .def("setFromAcGeCurve", &PyDbCurve::setFromAcGeCurve3,
-            DS.ARGS({ "curve: PyGe.Curve3d","normal: PyGe.Vector3d = PyGe.Vector3d.kZAxis","tol: PyGe.Tol = ..." }, 2799))
+            DS.OVRL(setFromAcGeCurveOverloads, 2799))
 
         .def("createFromAcGeCurve", &PyDbCurve::createFromAcGeCurve1)
         .def("createFromAcGeCurve", &PyDbCurve::createFromAcGeCurve2)
         .def("createFromAcGeCurve", &PyDbCurve::createFromAcGeCurve3,
-            DS.SARGS({ "curve: PyGe.Curve3d","normal: PyGe.Vector3d = PyGe.Vector3d.kZAxis","tol: PyGe.Tol = ..." }, 2773)).staticmethod("createFromAcGeCurve")
+            DS.SOVRL(createFromAcGeCurveOverloads, 2773)).staticmethod("createFromAcGeCurve")
 
         .def("className", &PyDbCurve::className, DS.SARGS()).staticmethod("className")
         .def("desc", &PyDbCurve::desc, DS.SARGS(15560)).staticmethod("desc")

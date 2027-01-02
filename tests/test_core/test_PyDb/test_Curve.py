@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from pyrx import Db, Ge
 
 
@@ -237,3 +239,96 @@ class TestDbCurve:
         test_point = Ge.Point3d(25, 25, 0)
         closest_point = arc.getClosestPointTo(test_point)
         assert isinstance(closest_point, Ge.Point3d)
+
+    def test_get_closest_point_to_extend(self):
+        """Test getClosestPointTo(point, extend) overload: second argument is bool, not direction"""
+        arc = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(50, 50, 0), Ge.Point3d(100, 0, 0))
+
+        # Without extension, a point beyond the end clamps to the end point
+        closest = arc.getClosestPointTo(Ge.Point3d(150, 0, 0), False)
+        assert closest == Ge.Point3d(100, 0, 0)
+
+        # With extension, still returns a point on the (extended) curve
+        closest_ext = arc.getClosestPointTo(Ge.Point3d(150, 0, 0), True)
+        assert isinstance(closest_ext, Ge.Point3d)
+
+        # Point near the curve with extend=False lies on the curve
+        closest = arc.getClosestPointTo(Ge.Point3d(25, 25, 0), False)
+        assert arc.isOn(closest) == True
+
+    def test_get_closest_point_to_direction(self):
+        """Test getClosestPointTo(point, direction, extend) overload"""
+        arc = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(50, 50, 0), Ge.Point3d(100, 0, 0))
+
+        # Projecting along Z, a point above the plane finds the same
+        # closest point as the in-plane point
+        closest = arc.getClosestPointTo(Ge.Point3d(25, 25, 10), Ge.Vector3d(0, 0, 1), False)
+        assert isinstance(closest, Ge.Point3d)
+        assert abs(closest.z) < 1e-9
+        assert arc.isOn(closest) == True
+        in_plane = arc.getClosestPointTo(Ge.Point3d(25, 25, 0))
+        assert closest.distanceTo(in_plane) < 1e-6
+
+    @pytest.mark.known_failure_ZRX  # createFromAcGeCurve throws PyNotimplementedByHost on ZRX
+    def test_create_from_ac_ge_curve(self):
+        """Test createFromAcGeCurve(geCurve) overload: normal is omitted (SDK computes it)"""
+        arc = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(50, 50, 0), Ge.Point3d(100, 0, 0))
+        result = Db.Curve.createFromAcGeCurve(arc.getAcGeCurve())
+        assert isinstance(result, Db.Curve)
+        assert result.getStartPoint() == Ge.Point3d(0, 0, 0)
+        assert result.getEndPoint() == Ge.Point3d(100, 0, 0)
+
+    @pytest.mark.known_failure_ZRX  # createFromAcGeCurve throws PyNotimplementedByHost on ZRX
+    def test_create_from_ac_ge_curve_with_normal(self):
+        """Test createFromAcGeCurve(geCurve, normal) overload"""
+        arc = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(50, 50, 0), Ge.Point3d(100, 0, 0))
+        result = Db.Curve.createFromAcGeCurve(arc.getAcGeCurve(), Ge.Vector3d.kZAxis)
+        assert isinstance(result, Db.Curve)
+        # This arc runs clockwise viewed from +Z; supplying +Z as normal
+        # reverses its parameterization (geometry and midpoint unchanged).
+        assert result.getStartPoint() == Ge.Point3d(100, 0, 0)
+        assert result.getEndPoint() == Ge.Point3d(0, 0, 0)
+        mid = result.getPointAtParam((result.getStartParam() + result.getEndParam()) / 2.0)
+        assert mid == Ge.Point3d(50, 50, 0)
+
+    @pytest.mark.known_failure_ZRX  # createFromAcGeCurve throws PyNotimplementedByHost on ZRX
+    def test_create_from_ac_ge_curve_with_normal_and_tol(self):
+        """Test createFromAcGeCurve(geCurve, normal, tol) overload"""
+        arc = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(50, 50, 0), Ge.Point3d(100, 0, 0))
+        result = Db.Curve.createFromAcGeCurve(arc.getAcGeCurve(), Ge.Vector3d.kZAxis, Ge.Tol())
+        assert isinstance(result, Db.Curve)
+        # Same +Z-normal reversal as test_create_from_ac_ge_curve_with_normal.
+        assert result.getStartPoint() == Ge.Point3d(100, 0, 0)
+        assert result.getEndPoint() == Ge.Point3d(0, 0, 0)
+        mid = result.getPointAtParam((result.getStartParam() + result.getEndParam()) / 2.0)
+        assert mid == Ge.Point3d(50, 50, 0)
+
+    def test_set_from_ac_ge_curve(self):
+        """Test setFromAcGeCurve(geCurve) overload: normal is omitted (SDK computes it)"""
+        source = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(50, 50, 0), Ge.Point3d(100, 0, 0))
+        target = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(10, 10, 0), Ge.Point3d(20, 0, 0))
+        target.setFromAcGeCurve(source.getAcGeCurve())
+        assert target.getStartPoint() == Ge.Point3d(0, 0, 0)
+        assert target.getEndPoint() == Ge.Point3d(100, 0, 0)
+
+    def test_set_from_ac_ge_curve_with_normal(self):
+        """Test setFromAcGeCurve(geCurve, normal) overload"""
+        source = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(50, 50, 0), Ge.Point3d(100, 0, 0))
+        target = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(10, 10, 0), Ge.Point3d(20, 0, 0))
+        target.setFromAcGeCurve(source.getAcGeCurve(), Ge.Vector3d.kZAxis)
+        # Same +Z-normal reversal as test_create_from_ac_ge_curve_with_normal.
+        assert target.getStartPoint() == Ge.Point3d(100, 0, 0)
+        assert target.getEndPoint() == Ge.Point3d(0, 0, 0)
+        mid = target.getPointAtParam((target.getStartParam() + target.getEndParam()) / 2.0)
+        assert mid == Ge.Point3d(50, 50, 0)
+
+    def test_set_from_ac_ge_curve_with_normal_and_tol(self):
+        """Test setFromAcGeCurve(geCurve, normal, tol) overload"""
+        source = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(50, 50, 0), Ge.Point3d(100, 0, 0))
+        target = Db.Arc(Ge.Point3d(0, 0, 0), Ge.Point3d(10, 10, 0), Ge.Point3d(20, 0, 0))
+        target.setFromAcGeCurve(source.getAcGeCurve(), Ge.Vector3d.kZAxis, Ge.Tol())
+        # Same +Z-normal reversal as test_create_from_ac_ge_curve_with_normal.
+        assert target.getStartPoint() == Ge.Point3d(100, 0, 0)
+        assert target.getEndPoint() == Ge.Point3d(0, 0, 0)
+        mid = target.getPointAtParam((target.getStartParam() + target.getEndParam()) / 2.0)
+        assert mid == Ge.Point3d(50, 50, 0)
