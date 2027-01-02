@@ -59,6 +59,11 @@ public:
     PyGeCurve3d          getEdgeSubentityGeometry(const PyDbEntity& pEntity, const PyDbSubentId& subentId) const;
     PyGeSurface          getFaceSubentityGeometry(const PyDbEntity& pEntity, const PyDbSubentId& subentId) const;
 
+    void                 setVertexSubentityGeometry(const PyDbEntity& pEntity, const PyDbSubentId& subentId, const AcGePoint3d& newVertexPosition) const;
+    void                 setEdgeSubentityGeometry(const PyDbEntity& pEntity, const PyDbSubentId& subentId, const PyGeCurve3d& newEdgeCurve) const;
+    void                 setFaceSubentityGeometry(const PyDbEntity& pEntity, const PyDbSubentId& subentId, const PyGeSurface& newFaceSurface) const;
+    void                 setSubentityGeometry(const PyDbEntity& pEntity, const PyDbSubentId& subentId, const PyGeEntity3d& newSubentityGeometry) const;
+
     static PyRxClass     desc();
     static std::string   className();
 

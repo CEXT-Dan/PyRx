@@ -98,13 +98,17 @@ void makePyDbAssocPersSubentIdPEWrapper()
     class_<PyDbAssocPersSubentIdPE, bases<PyRxObject>>("AssocPersSubentIdPE", boost::python::no_init)
         .def(init<const PyRxObject&>(DS.ARGS({ "obj: PyRx.RxObject" })))
         .def("getAllSubentities", &PyDbAssocPersSubentIdPE::getAllSubentities1)
-        .def("getAllSubentities", &PyDbAssocPersSubentIdPE::getAllSubentities2, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentType : PyDb.SubentType|PyRx.RxObject" }, 2232))
+        .def("getAllSubentities", &PyDbAssocPersSubentIdPE::getAllSubentities2, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentType : PyDb.SubentType|PyRx.RxClass" }, 2232))
         .def("getEdgeVertexSubentities", &PyDbAssocPersSubentIdPE::getEdgeVertexSubentities, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId" }, 2234))
         .def("getSplineEdgeVertexSubentities", &PyDbAssocPersSubentIdPE::getSplineEdgeVertexSubentities, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId" }, 2238))
         .def("getSubentityGeometry", &PyDbAssocPersSubentIdPE::getSubentityGeometry, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId" }, 2240))
         .def("getVertexSubentityGeometry", &PyDbAssocPersSubentIdPE::getVertexSubentityGeometry, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId" }, 2242))
-        .def("getEdgeSubentityGeometry", &PyDbAssocPersSubentIdPE::getEdgeSubentityGeometry, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId" }, 2108))
-        .def("getFaceSubentityGeometry", &PyDbAssocPersSubentIdPE::getFaceSubentityGeometry, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId" }, 2109))
+        .def("getEdgeSubentityGeometry", &PyDbAssocPersSubentIdPE::getEdgeSubentityGeometry, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId" }, 2233))
+        .def("getFaceSubentityGeometry", &PyDbAssocPersSubentIdPE::getFaceSubentityGeometry, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId" }, 2235))
+        .def("setVertexSubentityGeometry", &PyDbAssocPersSubentIdPE::setVertexSubentityGeometry, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId", "newVertexPosition : PyGe.Point3d" }, 2250))
+        .def("setEdgeSubentityGeometry", &PyDbAssocPersSubentIdPE::setEdgeSubentityGeometry, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId", "newEdgeCurve : PyGe.Curve3d" }, 2246))
+        .def("setFaceSubentityGeometry", &PyDbAssocPersSubentIdPE::setFaceSubentityGeometry, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId", "newFaceSurface : PyGe.Surface" }, 2247))
+        .def("setSubentityGeometry", &PyDbAssocPersSubentIdPE::setSubentityGeometry, DS.ARGS({ "primaryEntity : PyDb.Entity" , "subentId: PyDb.SubentId", "newSubentityGeometry : PyGe.Entity3d" }, 2249))
         .def("desc", &PyDbAssocPersSubentIdPE::desc, DS.SARGS(15560)).staticmethod("desc")
         .def("className", &PyDbAssocPersSubentIdPE::className, DS.SARGS()).staticmethod("className")
         ;
@@ -198,6 +202,26 @@ PyGeSurface PyDbAssocPersSubentIdPE::getFaceSubentityGeometry(const PyDbEntity& 
     AcGeSurface* gent = nullptr;
     PyThrowBadEs(impObj()->getFaceSubentityGeometry(pEntity.impObj(), *subentId.impObj(), gent));
     return PyGeSurface(gent);
+}
+
+void PyDbAssocPersSubentIdPE::setVertexSubentityGeometry(const PyDbEntity& pEntity, const PyDbSubentId& subentId, const AcGePoint3d& newVertexPosition) const
+{
+    PyThrowBadEs(impObj()->setVertexSubentityGeometry(pEntity.impObj(), *subentId.impObj(), newVertexPosition));
+}
+
+void PyDbAssocPersSubentIdPE::setEdgeSubentityGeometry(const PyDbEntity& pEntity, const PyDbSubentId& subentId, const PyGeCurve3d& newEdgeCurve) const
+{
+    PyThrowBadEs(impObj()->setEdgeSubentityGeometry(pEntity.impObj(), *subentId.impObj(), newEdgeCurve.impObj()));
+}
+
+void PyDbAssocPersSubentIdPE::setFaceSubentityGeometry(const PyDbEntity& pEntity, const PyDbSubentId& subentId, const PyGeSurface& newFaceSurface) const
+{
+    PyThrowBadEs(impObj()->setFaceSubentityGeometry(pEntity.impObj(), *subentId.impObj(), newFaceSurface.impObj()));
+}
+
+void PyDbAssocPersSubentIdPE::setSubentityGeometry(const PyDbEntity& pEntity, const PyDbSubentId& subentId, const PyGeEntity3d& newSubentityGeometry) const
+{
+    PyThrowBadEs(impObj()->setSubentityGeometry(pEntity.impObj(), *subentId.impObj(), newSubentityGeometry.impObj()));
 }
 
 PyRxClass PyDbAssocPersSubentIdPE::desc()

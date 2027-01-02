@@ -3382,7 +3382,7 @@ class AssocPersSubentIdPE(PyRx.RxObject):
         variable's type qualifier.
         """
     def getAllSubentities(
-        self, primaryEntity: PyDb.Entity, subentType: PyDb.SubentType | PyRx.RxObject, /
+        self, primaryEntity: PyDb.Entity, subentType: PyDb.SubentType | PyRx.RxClass, /
     ) -> list[PyDb.SubentId]:
         """
         Gets all subentities of the given type.
@@ -3391,10 +3391,8 @@ class AssocPersSubentIdPE(PyRx.RxObject):
         self, primaryEntity: PyDb.Entity, subentId: PyDb.SubentId, /
     ) -> PyGe.Curve3d:
         """
-        Gets curves of edge subentities corresponding to the internally held AcDbAssocPersSubentId,
-        which must identify an edge subentity type. Notice that one AcDbAssocPersSubentId may
-        generally correspond to any number of subentities, though in most cases it will be just one
-        subentity. The caller will become the owner of the returned curves.
+        Gets the curve of an edge subentity. The default implementation just returns
+        Acad::eNotImplemented.
         """
     def getEdgeVertexSubentities(
         self, primaryEntity: PyDb.Entity, subentId: PyDb.SubentId, /
@@ -3408,11 +3406,8 @@ class AssocPersSubentIdPE(PyRx.RxObject):
         self, primaryEntity: PyDb.Entity, subentId: PyDb.SubentId, /
     ) -> PyGe.Surface:
         """
-        Gets surfaces of face subentities corresponding to the internally held
-        AcDbAssocPersSubentId, which must identify a face subentity type. Notice that one
-        AcDbAssocPersSubentId may generally correspond to any number of subentities, though in most
-        cases it will be just one subentity. The caller will become the owner of the returned
-        surfaces.
+        Gets the surface of a face subentity. The default implementation just returns
+        Acad::eNotImplemented.
         """
     def getSplineEdgeVertexSubentities(
         self, primaryEntity: PyDb.Entity, subentId: PyDb.SubentId, /
@@ -3437,6 +3432,46 @@ class AssocPersSubentIdPE(PyRx.RxObject):
     ) -> PyGe.Point3d:
         """
         Gets the coordinates of a vertex subentity. The default implementation just returns
+        Acad::eNotImplemented.
+        """
+    def setEdgeSubentityGeometry(
+        self, primaryEntity: PyDb.Entity, subentId: PyDb.SubentId, newEdgeCurve: PyGe.Curve3d, /
+    ) -> None:
+        """
+        Changes the curve of an edge subentity. The subentity can also be transformed, but the
+        existing AcDbEntity protocol can be used. The default implementation just returns
+        Acad::eNotImplemented.
+        """
+    def setFaceSubentityGeometry(
+        self, primaryEntity: PyDb.Entity, subentId: PyDb.SubentId, newFaceSurface: PyGe.Surface, /
+    ) -> None:
+        """
+        Changes the surface of a face subentity. The subentity can also be transformed, but the
+        existing AcDbEntity protocol can be used. The default implementation just returns
+        Acad::eNotImplemented.
+        """
+    def setSubentityGeometry(
+        self,
+        primaryEntity: PyDb.Entity,
+        subentId: PyDb.SubentId,
+        newSubentityGeometry: PyGe.Entity3d,
+        /,
+    ) -> None:
+        """
+        Changes the geometry of a subentity. The subentity can also be transformed, but the
+        existing AcDbEntity protocol can be used. The default implementation returns
+        eNotImplemented.
+        """
+    def setVertexSubentityGeometry(
+        self,
+        primaryEntity: PyDb.Entity,
+        subentId: PyDb.SubentId,
+        newVertexPosition: PyGe.Point3d,
+        /,
+    ) -> None:
+        """
+        Changes the geometry of a vertex subentity. The subentity can also be transformed, but the
+        existing AcDbEntity protocol can be used. The default implementation returns
         Acad::eNotImplemented.
         """
 
