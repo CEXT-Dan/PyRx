@@ -948,11 +948,16 @@ AcDbEvalConnectable* PyDbEvalConnectable::impObj(const std::source_location& src
 void makePyDbDbBlockUserParameterWrapper()
 {
 #if defined(_ARXTARGET)
+    constexpr const std::string_view ctords = "Overloads:\n"
+        "- None: Any\n"
+        "- id: PyDb.ObjectId\n"
+        "- id: PyDb.ObjectId, mode: PyDb.OpenMode\n";
+
     PyDocString DS("BlockUserParameter");
-    class_<PyDbDbBlockUserParameter, bases<PyDbEvalExpr>>("BlockUserParameter")
+    class_<PyDbDbBlockUserParameter, bases<PyDbEvalConnectable>>("BlockUserParameter")
         .def(init<>())
         .def(init<const PyDbObjectId&>())
-        .def(init<const PyDbObjectId&, AcDb::OpenMode>(DS.ARGS({ "id: PyDb.ObjectId", "mode: PyDb.OpenMode=PyDb.OpenMode.kForRead" })))
+        .def(init<const PyDbObjectId&, AcDb::OpenMode>(DS.CTOR(ctords)))
 
         //AcDbBlockElement
         .def("name", &PyDbDbBlockUserParameter::name, DS.ARGS())
@@ -1080,7 +1085,7 @@ PyDbObjectId PyDbDbBlockUserParameter::assocVarId() const
     PyThrowBadEs(pObj->dwgOutFields(&memoryFiler));
     if (memoryFiler.size() == kBegin || memoryFiler.size() < kEnd)
         PyThrowBadEs(Acad::eFilerError);
-    PyThrowBadEs(memoryFiler.seek(19, SEEK_SET));
+    PyThrowBadEs(memoryFiler.seek(kAssocVarId, SEEK_SET));
     if (memoryFiler.peekType(FilerToken::Type::kSoftPointerId))
         PyThrowBadEs(memoryFiler.readSoftPointerId(&id));
     else
