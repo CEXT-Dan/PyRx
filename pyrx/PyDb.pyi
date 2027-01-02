@@ -3602,6 +3602,8 @@ class AttributeDefinition(PyDb.Text):
     @overload
     def __init__(self, /) -> None: ...
     @overload
+    def __init__(self, position: PyGe.Point3d, text: str, tag: str, prompt: str, /) -> None: ...
+    @overload
     def __init__(
         self, position: PyGe.Point3d, text: str, tag: str, prompt: str, styleid: PyDb.ObjectId, /
     ) -> None: ...
@@ -3614,7 +3616,44 @@ class AttributeDefinition(PyDb.Text):
     @overload
     def __init__(self, *args) -> None: ...
     def __reduce__(self, /) -> Any: ...
+    @overload
+    def adjustAlignment(self, /) -> None:
+        """
+        Normally when a text entity is closed, the text's position and alignment points are
+        adjusted according to the text's justification settings and the text style. But, if the
+        text entity is embedded in another entity, it will never be closed in which case it won't
+        automatically be adjusted. Or, if the text is added to a transaction before it's first
+        close(), and the graphics are flushed to the screen before the outermost transaction ends,
+        the text will be displayed before the automatic adjustment takes place. This method allows
+        a way to cause the text to be adjusted on non-database resident text entities or text
+        entities within transactions. If the text entity is not database resident, then pDb must
+        not be NULL, otherwise Acad::eNoDatabase will be returned. If the text entity is database
+        resident, then the entity's database will be used regardless of the value of pDb. When this
+        method is called, the database used must also be the current working database (as returned
+        by acdbHostApplicationServices()->workingDatabase()), the text entity must have non-NULL
+        text string data and a valid text style objectId that resides in the database being used,
+        otherwise Acad::eInvalidContext will be returned. Returns Acad::eOk if successful.
+        """
+    @overload
     def adjustAlignment(self, database: PyDb.Database, /) -> None:
+        """
+        Normally when a text entity is closed, the text's position and alignment points are
+        adjusted according to the text's justification settings and the text style. But, if the
+        text entity is embedded in another entity, it will never be closed in which case it won't
+        automatically be adjusted. Or, if the text is added to a transaction before it's first
+        close(), and the graphics are flushed to the screen before the outermost transaction ends,
+        the text will be displayed before the automatic adjustment takes place. This method allows
+        a way to cause the text to be adjusted on non-database resident text entities or text
+        entities within transactions. If the text entity is not database resident, then pDb must
+        not be NULL, otherwise Acad::eNoDatabase will be returned. If the text entity is database
+        resident, then the entity's database will be used regardless of the value of pDb. When this
+        method is called, the database used must also be the current working database (as returned
+        by acdbHostApplicationServices()->workingDatabase()), the text entity must have non-NULL
+        text string data and a valid text style objectId that resides in the database being used,
+        otherwise Acad::eInvalidContext will be returned. Returns Acad::eOk if successful.
+        """
+    @overload
+    def adjustAlignment(self, *args) -> None:
         """
         Normally when a text entity is closed, the text's position and alignment points are
         adjusted according to the text's justification settings and the text style. But, if the
@@ -3637,7 +3676,20 @@ class AttributeDefinition(PyDb.Text):
     def className() -> str: ...
     @staticmethod
     def cloneFrom(otherObject: PyRx.RxObject, /) -> AttributeDefinition: ...
+    @overload
+    def convertIntoMTextAttributeDefinition(self, /) -> None:
+        """
+        Converts this attribute definition into a multi-line attribute definition. Returns
+        Acad::eOk if successful; otherwise, returns an AutoCAD error status.
+        """
+    @overload
     def convertIntoMTextAttributeDefinition(self, flag: bool, /) -> None:
+        """
+        Converts this attribute definition into a multi-line attribute definition. Returns
+        Acad::eOk if successful; otherwise, returns an AutoCAD error status.
+        """
+    @overload
+    def convertIntoMTextAttributeDefinition(self, *args) -> None:
         """
         Converts this attribute definition into a multi-line attribute definition. Returns
         Acad::eOk if successful; otherwise, returns an AutoCAD error status.

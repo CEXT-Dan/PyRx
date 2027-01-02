@@ -64,7 +64,58 @@ class TestAttributeDefinition:
         
         attdef = Db.AttributeDefinition(position, text, tag, prompt, styleid)
         assert isinstance(attdef, Db.AttributeDefinition)
-        
+
+    def test_create_with_parameters_no_style(self):
+        """4-argument form uses AcDbObjectId::kNull as the text style."""
+        position = Ge.Point3d(10, 20, 0)
+        attdef = Db.AttributeDefinition(position, "test_text", "test_tag", "Enter value")
+        assert isinstance(attdef, Db.AttributeDefinition)
+        assert attdef.position() == position
+        assert attdef.textString() == "test_text"
+        assert attdef.tag() == "test_tag"
+        assert attdef.prompt() == "Enter value"
+        assert attdef.textStyle().isNull() == True
+
+    @pytest.mark.known_failure_IRX
+    @pytest.mark.known_failure_GRX
+    def test_convertIntoMTextAttributeDefinition_no_argument(self):
+        """No-argument form defaults to converting (Adesk::kTrue)."""
+        db = Db.curDb()
+        attdef = Db.AttributeDefinition()
+        attdef.setDatabaseDefaults(db)
+        attdef.setTag("TEST")
+        attdef.setPosition(Ge.Point3d(0.0, 0.0, 0.0))
+        attdef.setPrompt("TEST")
+        assert attdef.isMTextAttributeDefinition() == False
+        attdef.convertIntoMTextAttributeDefinition()
+        assert attdef.isMTextAttributeDefinition() == True
+
+    def test_adjustAlignment_no_argument(self):
+        """No-argument form uses the entity's database (nullptr in the SDK)."""
+        # Non-database-resident: SDK requires a database, so nullptr fails.
+        attdef = Db.AttributeDefinition()
+        with pytest.raises(RuntimeError):
+            attdef.adjustAlignment()
+
+        db = Db.curDb()
+        attdef = Db.AttributeDefinition()
+        attdef.setDatabaseDefaults(db)
+        attdef.setTag("TEST")
+        attdef.setPosition(Ge.Point3d(0.0, 0.0, 0.0))
+        attdef.setTextString("TEST")
+        attdef_id = db.addToModelspace(attdef)
+        assert not attdef_id.isNull()
+        attdef.close()
+
+        # Database-resident: the entity's database is used, no argument needed.
+        resident = Db.AttributeDefinition(attdef_id, Db.OpenMode.kForWrite)
+        resident.adjustAlignment()
+        resident.close()
+
+        to_erase = Db.AttributeDefinition(attdef_id, Db.OpenMode.kForWrite)
+        to_erase.erase()
+        to_erase.close()
+
     def test_position_and_set_position(self):
         """Test getting and setting position"""
         attdef = Db.AttributeDefinition()

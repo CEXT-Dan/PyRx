@@ -1085,14 +1085,24 @@ void makePyDbAttributeDefinitionWrapper()
 {
     constexpr const std::string_view ctords = "Overloads:\n"
         "- None: Any\n"
+        "- position: PyGe.Point3d, text: str, tag: str, prompt: str\n"
         "- position: PyGe.Point3d, text: str, tag: str, prompt: str, styleid: PyDb.ObjectId\n"
         "- id: PyDb.ObjectId\n"
         "- id: PyDb.ObjectId, mode: PyDb.OpenMode\n"
         "- id: PyDb.ObjectId, mode: PyDb.OpenMode, erased: bool\n";
 
+    constexpr const std::string_view adjustAlignmentOverloads = "Overloads:\n"
+        "- None: Any\n"
+        "- database: PyDb.Database\n";
+
+    constexpr const std::string_view convertIntoMTextAttributeDefinitionOverloads = "Overloads:\n"
+        "- None: Any\n"
+        "- flag: bool\n";
+
     PyDocString DS("AttributeDefinition");
     class_<PyDbAttributeDefinition, bases<PyDbText>>("AttributeDefinition")
         .def(init<>())
+        .def(init<const AcGePoint3d&, const std::string&, const std::string&, const std::string&>())
         .def(init<const AcGePoint3d&, const std::string&, const std::string&, const std::string&, const PyDbObjectId&>())
         .def(init<const PyDbObjectId&>())
         .def(init<const PyDbObjectId&, AcDb::OpenMode>())
@@ -1111,11 +1121,13 @@ void makePyDbAttributeDefinitionWrapper()
         .def("setPreset", &PyDbAttributeDefinition::setPreset, DS.ARGS({ "flag : bool" }, 2403))
         .def("fieldLength", &PyDbAttributeDefinition::fieldLength, DS.ARGS(2386))
         .def("setFieldLength", &PyDbAttributeDefinition::setFieldLength, DS.ARGS({ "length : int" }, 2398))
-        .def("adjustAlignment", &PyDbAttributeDefinition::adjustAlignment, DS.ARGS({ "database : PyDb.Database" }, 2384))
+        .def("adjustAlignment", &PyDbAttributeDefinition::adjustAlignment1)
+        .def("adjustAlignment", &PyDbAttributeDefinition::adjustAlignment2, DS.OVRL(adjustAlignmentOverloads, 2384))
         .def("lockPositionInBlock", &PyDbAttributeDefinition::lockPositionInBlock, DS.ARGS(2394))
         .def("setLockPositionInBlock", &PyDbAttributeDefinition::setLockPositionInBlock, DS.ARGS({ "flag : bool" }, 2400))
         .def("isMTextAttributeDefinition", &PyDbAttributeDefinition::isMTextAttributeDefinition, DS.ARGS(2391))
-        .def("convertIntoMTextAttributeDefinition", &PyDbAttributeDefinition::convertIntoMTextAttributeDefinition, DS.ARGS({ "flag : bool" }, 2385))
+        .def("convertIntoMTextAttributeDefinition", &PyDbAttributeDefinition::convertIntoMTextAttributeDefinition1)
+        .def("convertIntoMTextAttributeDefinition", &PyDbAttributeDefinition::convertIntoMTextAttributeDefinition2, DS.OVRL(convertIntoMTextAttributeDefinitionOverloads, 2385))
         .def("updateMTextAttributeDefinition", &PyDbAttributeDefinition::updateMTextAttributeDefinition, DS.ARGS(2410))
         .def("getMTextAttributeDefinition", &PyDbAttributeDefinition::getMTextAttributeDefinition, DS.ARGS(2387))
         .def("setMTextAttributeDefinition", &PyDbAttributeDefinition::setMTextAttributeDefinition, DS.ARGS({ "mtext : PyDb.MText" }, 2401))
@@ -1128,6 +1140,11 @@ void makePyDbAttributeDefinitionWrapper()
 
 PyDbAttributeDefinition::PyDbAttributeDefinition()
     : PyDbText(new AcDbAttributeDefinition(), true)
+{
+}
+
+PyDbAttributeDefinition::PyDbAttributeDefinition(const AcGePoint3d& position, const std::string& text, const std::string& tag, const std::string& prompt)
+    : PyDbText(new AcDbAttributeDefinition(position, AsWStr(text), AsWStr(tag), AsWStr(prompt), AcDbObjectId::kNull), true)
 {
 }
 
@@ -1226,7 +1243,12 @@ void PyDbAttributeDefinition::setFieldLength(Adesk::UInt16 val) const
     return PyThrowBadEs(impObj()->setFieldLength(val));
 }
 
-void PyDbAttributeDefinition::adjustAlignment(const PyDbDatabase& pDb) const
+void PyDbAttributeDefinition::adjustAlignment1() const
+{
+    return PyThrowBadEs(impObj()->adjustAlignment(nullptr));
+}
+
+void PyDbAttributeDefinition::adjustAlignment2(const PyDbDatabase& pDb) const
 {
     return PyThrowBadEs(impObj()->adjustAlignment(pDb.impObj()));
 }
@@ -1272,7 +1294,12 @@ void PyDbAttributeDefinition::setMTextAttributeDefinition(const PyDbMText& mt) c
 #endif
 }
 
-void PyDbAttributeDefinition::convertIntoMTextAttributeDefinition(Adesk::Boolean val) const
+void PyDbAttributeDefinition::convertIntoMTextAttributeDefinition1() const
+{
+    return PyThrowBadEs(impObj()->convertIntoMTextAttributeDefinition(Adesk::kTrue));
+}
+
+void PyDbAttributeDefinition::convertIntoMTextAttributeDefinition2(Adesk::Boolean val) const
 {
     return PyThrowBadEs(impObj()->convertIntoMTextAttributeDefinition(val));
 }

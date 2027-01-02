@@ -155,6 +155,7 @@ class PyDbAttributeDefinition : public PyDbText
 {
 public:
     PyDbAttributeDefinition();
+    PyDbAttributeDefinition(const AcGePoint3d& position, const std::string& text, const std::string& tag, const std::string& prompt);
     PyDbAttributeDefinition(const AcGePoint3d& position, const std::string& text, const std::string& tag, const std::string& prompt, const PyDbObjectId& style);
     PyDbAttributeDefinition(AcDbAttributeDefinition* ptr, bool autoDelete);
     PyDbAttributeDefinition(const PyDbObjectId& id, AcDb::OpenMode mode, bool erased);
@@ -175,13 +176,15 @@ public:
     void                setPreset(Adesk::Boolean val) const;
     Adesk::UInt16       fieldLength() const;
     void                setFieldLength(Adesk::UInt16 val) const;
-    void                adjustAlignment(const PyDbDatabase& pDb) const;
+    void                adjustAlignment1() const;
+    void                adjustAlignment2(const PyDbDatabase& pDb) const;
     bool                lockPositionInBlock() const;
     void                setLockPositionInBlock(bool bValue) const;
     bool                isMTextAttributeDefinition() const;
     PyDbMText           getMTextAttributeDefinition() const;
     void                setMTextAttributeDefinition(const PyDbMText& mt) const;
-    void                convertIntoMTextAttributeDefinition(Adesk::Boolean val) const;
+    void                convertIntoMTextAttributeDefinition1() const;
+    void                convertIntoMTextAttributeDefinition2(Adesk::Boolean val) const;
     void                updateMTextAttributeDefinition() const;
     static std::string  className();
     static PyRxClass    desc();
