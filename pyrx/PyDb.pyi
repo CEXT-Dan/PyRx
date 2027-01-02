@@ -3318,6 +3318,9 @@ class AssocNetwork(PyDb.AssocAction):
     def __init__(self, *args) -> None: ...
     def __reduce__(self, /) -> Any: ...
     def addAction(self, actionId: PyDb.ObjectId, alsoSetAsDatabaseOwner: bool, /) -> None: ...
+    def addActions(
+        self, actionIds: list[PyDb.ObjectId], alsoSetAsDatabaseOwner: bool, /
+    ) -> None: ...
     def assocNetworkIterator(self, /) -> list: ...
     @staticmethod
     def cast(otherObject: PyRx.RxObject, /) -> AssocNetwork: ...
@@ -3339,14 +3342,14 @@ class AssocNetwork(PyDb.AssocAction):
     def getActionsToEvaluate(self, /) -> list: ...
     @staticmethod
     def getInstanceFromDatabase(
-        db: PyDb.Database, createIfDoesNotExist: bool, dictionaryKey: str, /
+        db: PyDb.Database, createIfDoesNotExist: bool, dictionaryKey: str = "", /
     ) -> ObjectId: ...
     @staticmethod
     def getInstanceFromObject(
         owningId: PyDb.ObjectId,
         createIfDoesNotExist: bool,
-        addToTopLevelNetwork: bool,
-        dictionaryKey: str,
+        addToTopLevelNetwork: bool = True,
+        dictionaryKey: str = "",
         /,
     ) -> ObjectId: ...
     def ownedActionStatusChanged(
@@ -3356,11 +3359,11 @@ class AssocNetwork(PyDb.AssocAction):
     def removeAllActions(self, alsoEraseThem: bool, /) -> None: ...
     @staticmethod
     def removeInstanceFromDatabase(
-        db: PyDb.Database, alsoEraseIt: bool, dictionaryKey: str, /
+        db: PyDb.Database, alsoEraseIt: bool, dictionaryKey: str = "", /
     ) -> None: ...
     @staticmethod
     def removeInstanceFromObject(
-        owningObjectId: PyDb.ObjectId, alsoEraseIt: bool, dictionaryKey: str, /
+        owningObjectId: PyDb.ObjectId, alsoEraseIt: bool, dictionaryKey: str = "", /
     ) -> None: ...
 
 class AssocPersSubentIdPE(PyRx.RxObject):
