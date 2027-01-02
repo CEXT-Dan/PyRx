@@ -1452,7 +1452,7 @@ Adesk::Boolean PyDbAttribute::isPreset() const
 
 Adesk::UInt16 PyDbAttribute::fieldLength() const
 {
-    return impObj()->isPreset();
+    return impObj()->fieldLength();
 }
 
 void PyDbAttribute::setFieldLength(Adesk::UInt16 val) const

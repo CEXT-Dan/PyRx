@@ -85,6 +85,17 @@ class TestDbAttributeReference:
         att.setLockPositionInBlock(False)
         assert att.lockPositionInBlock() == False
 
+    def test_field_length(self):
+        """fieldLength() returns the field length, not the preset flag."""
+        att = Db.AttributeReference()
+        # Values other than 0/1 discriminate against returning isPreset().
+        att.setFieldLength(50)
+        assert att.fieldLength() == 50
+        att.setFieldLength(0)
+        assert att.fieldLength() == 0
+        att.setFieldLength(1)
+        assert att.fieldLength() == 1
+
     def test_mtext_attribute_methods(self):
         """Test multi-line attribute related methods"""
         pass
