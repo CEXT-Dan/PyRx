@@ -494,8 +494,10 @@ public:
     void                setPathName(const std::string& pString) const;
     AcGePoint3d         origin() const;
     void                setOrigin(const AcGePoint3d& pt) const;
-    void                openBlockBegin(PyDbBlockBegin& pBlockBegin, AcDb::OpenMode openMode) const;
-    void                openBlockEnd(PyDbBlockEnd& pBlockBegin, AcDb::OpenMode openMode) const;
+    PyDbBlockBegin       openBlockBegin1() const;
+    PyDbBlockBegin       openBlockBegin2(AcDb::OpenMode openMode) const;
+    PyDbBlockEnd         openBlockEnd1() const;
+    PyDbBlockEnd         openBlockEnd2(AcDb::OpenMode openMode) const;
     bool                hasAttributeDefinitions() const;
     bool                  hasPreviewIcon() const;
     boost::python::object getPreviewIcon() const;
@@ -526,8 +528,9 @@ public:
     AcDb::UnitsValue    blockInsertUnits() const;
     int                 postProcessAnnotativeBTR(bool bqueryOnly, bool bScale) const;
     void                addAnnoScalestoBlkRefs(bool bScale) const;
-    PyDbSortentsTable   getSortentsTable1() const;
-    PyDbSortentsTable   getSortentsTable2(AcDb::OpenMode openMode, bool createIfNecessary) const;
+    PyDbSortentsTable    getSortentsTable1() const;
+    PyDbSortentsTable    getSortentsTable3(AcDb::OpenMode openMode) const;
+    PyDbSortentsTable    getSortentsTable2(AcDb::OpenMode openMode, bool createIfNecessary) const;
     std::string         effectiveName() const;
 
     static std::string  className();

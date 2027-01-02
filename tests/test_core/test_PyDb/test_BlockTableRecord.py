@@ -277,23 +277,84 @@ class TestBlockTableRecord:
         # Test setting insert units (should not raise exceptions)
         btr.setBlockInsertUnits(Db.UnitsValue.kUnitsUndefined)
 
-    def test_block_table_record_get_block_references(self):
-        """Test the getBlockReferences method"""
-        pass
-        # btr = Db.BlockTableRecord()
+    def test_block_table_record_get_block_references(self, db_06457: Db.Database):
+        """Test the getBlockReferences method, including the 0-arg form."""
+        btr = Db.BlockTableRecord(db_06457.modelSpaceId())
+        refs = btr.getBlockReferences()
+        assert isinstance(refs, list)
+        assert all(isinstance(r, Db.BlockReference) for r in refs)
+        refs_with_mode = btr.getBlockReferences(Db.OpenMode.kForRead)
+        assert len(refs_with_mode) == len(refs)
 
-        # # Test getting block references (should return list or fail gracefully)
-        # refs = btr.getBlockReferences(Db.OpenMode.kForRead)
-        # assert isinstance(refs, list)
+    def test_block_table_record_get_block_reference_ids(self, db_06457: Db.Database):
+        """Test getBlockReferenceIds with 0, 1 and 2 arguments (SDK defaults)."""
+        btr = Db.BlockTableRecord(db_06457.modelSpaceId())
+        ids0 = btr.getBlockReferenceIds()
+        ids1 = btr.getBlockReferenceIds(True)
+        ids2 = btr.getBlockReferenceIds(True, False)
+        assert isinstance(ids0, list)
+        assert ids0 == ids1 == ids2
+        assert isinstance(btr.getErasedBlockReferenceIds(), list)
 
-    def test_block_table_record_get_block_reference_ids(self):
-        """Test the getBlockReferenceIds method"""
-        pass
-        # btr = Db.BlockTableRecord()
+    def test_getSortentsTable_defaults(self):
+        """1-arg form defaults createIfNecessary to False."""
+        model = Db.BlockTableRecord(Db.curDb().modelSpaceId())
+        created = model.getSortentsTable(Db.OpenMode.kForWrite, True)
+        created.close()
+        one_arg = model.getSortentsTable(Db.OpenMode.kForWrite)
+        assert isinstance(one_arg, Db.SortentsTable)
+        one_arg.close()
 
-        # # Test getting block reference IDs
-        # ids = btr.getBlockReferenceIds(True, False)
-        # assert isinstance(ids, list)
+    def test_openBlockBeginEnd_defaults(self):
+        """openBlockBegin/openBlockEnd return the opened object, defaulting to kForRead."""
+        btr = Db.BlockTableRecord(Db.curDb().modelSpaceId())
+        begin = btr.openBlockBegin()
+        assert isinstance(begin, Db.BlockBegin)
+        assert not begin.objectId().isNull()
+        assert isinstance(btr.openBlockBegin(Db.OpenMode.kForRead), Db.BlockBegin)
+        end = btr.openBlockEnd()
+        assert isinstance(end, Db.BlockEnd)
+        assert not end.objectId().isNull()
+        assert isinstance(btr.openBlockEnd(Db.OpenMode.kForRead), Db.BlockEnd)
+
+    def test_objectIds_entity_default(self):
+        """Blocks only hold entities, so 0-arg and Entity-filtered results match."""
+        btr = Db.BlockTableRecord(Db.curDb().modelSpaceId())
+        assert btr.objectIds() == btr.objectIds(Db.Entity.desc())
+        assert len(btr.objectIdArray()) == len(btr.objectIdArray(Db.Entity.desc()))
+
+    def test_xrefDatabase_default(self, db_06457: Db.Database):
+        """xrefDatabase() defaults incUnres to False."""
+        btr = Db.BlockTableRecord(db_06457.modelSpaceId())
+        assert isinstance(btr.xrefDatabase(), Db.Database)
+        assert isinstance(btr.xrefDatabase(False), Db.Database)
+
+    def test_postProcessAnnotativeBTR_arity(self, db_06457: Db.Database):
+        """1-arg form defaults bScale to True (dispatches to the SDK, not TypeError)."""
+        btr = Db.BlockTableRecord(db_06457.modelSpaceId(), Db.OpenMode.kForWrite)
+        # ModelSpace is not annotative, so the SDK returns eInvalidInput;
+        # a missing default would raise TypeError instead.
+        with pytest.raises(RuntimeError):
+            btr.postProcessAnnotativeBTR(True)
+        with pytest.raises(RuntimeError):
+            btr.postProcessAnnotativeBTR(True, True)
+        btr.close()
+
+    def test_addAnnoScalestoBlkRefs_default(self):
+        """addAnnoScalestoBlkRefs() defaults bScale to False."""
+        btr = Db.BlockTableRecord(Db.curDb().modelSpaceId(), Db.OpenMode.kForWrite)
+        btr.addAnnoScalestoBlkRefs()
+        btr.close()
+
+    def test_assumeOwnershipOf_object_ids(self):
+        """assumeOwnershipOf takes a collection of ObjectIds."""
+        db = Db.curDb()
+        model = db.modelSpace(Db.OpenMode.kForWrite)
+        pt = Db.Point(Ge.Point3d(0, 0, 0))
+        pid = model.appendAcDbEntity(pt)
+        assert not pid.isNull()
+        model.assumeOwnershipOf([pid])
+        pt.close()
 
     def test_all_iterators(self, db_06457: Db.Database):
         model = db_06457.modelSpace()

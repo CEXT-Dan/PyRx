@@ -4609,7 +4609,7 @@ class BlockTableRecord(PyDb.SymbolTableRecord):
         """
     def __iter__(self, /) -> Iterator[PyDb.ObjectId]: ...
     def __reduce__(self, /) -> Any: ...
-    def addAnnoScalestoBlkRefs(self, scale: bool, /) -> None:
+    def addAnnoScalestoBlkRefs(self, scale: bool = False, /) -> None:
         """
         Loops through and adds annotation data to each block reference that points to this block
         table record. Also forces each block reference's user scale to one.
@@ -4632,7 +4632,7 @@ class BlockTableRecord(PyDb.SymbolTableRecord):
         pEntity does not point to an object of a class derived from AcDbEntity (either directly or
         indirectly), then Acad::eNotAnEntity will be returned.
         """
-    def assumeOwnershipOf(self, entities: Collection[PyDb.Entity], /) -> None:
+    def assumeOwnershipOf(self, entities: Collection[PyDb.ObjectId], /) -> None:
         """
         This method causes the invoked block table record to assume the ownership of all the
         entities listed in the input entitiesToMove array, and provides an optimized way of moving
@@ -4738,9 +4738,41 @@ class BlockTableRecord(PyDb.SymbolTableRecord):
         Retrieves the preview icon data from the block table record. If the block table record does
         not have a preview icon, the length of the previewIcon array will be 0. Returns Acad::eOk.
         """
-    def getSortentsTable(
-        self, mode: PyDb.OpenMode = PyDb.OpenMode.kForRead, createIfNecessary: bool = False, /
-    ) -> SortentsTable:
+    @overload
+    def getSortentsTable(self, /) -> SortentsTable:
+        """
+        Returns the sortents table opened as requested, sparing the caller the work of getting the
+        extension dictionary and looking the sortents dictionary up in it. If the dictionary is
+        successfully opened and returned, it is the caller's responsibility to close it.
+        ErrorStatus returns errors if the sortents dictionary cannot be opened; if the sortents
+        dictionary doesn't exist and createIfNecessary is false; if createIfNecessary is true, but
+        the block table record is not open for write; or if its extension dictionary could not be
+        created or opened.
+        """
+    @overload
+    def getSortentsTable(self, mode: PyDb.OpenMode, /) -> SortentsTable:
+        """
+        Returns the sortents table opened as requested, sparing the caller the work of getting the
+        extension dictionary and looking the sortents dictionary up in it. If the dictionary is
+        successfully opened and returned, it is the caller's responsibility to close it.
+        ErrorStatus returns errors if the sortents dictionary cannot be opened; if the sortents
+        dictionary doesn't exist and createIfNecessary is false; if createIfNecessary is true, but
+        the block table record is not open for write; or if its extension dictionary could not be
+        created or opened.
+        """
+    @overload
+    def getSortentsTable(self, mode: PyDb.OpenMode, createIfNecessary: bool, /) -> SortentsTable:
+        """
+        Returns the sortents table opened as requested, sparing the caller the work of getting the
+        extension dictionary and looking the sortents dictionary up in it. If the dictionary is
+        successfully opened and returned, it is the caller's responsibility to close it.
+        ErrorStatus returns errors if the sortents dictionary cannot be opened; if the sortents
+        dictionary doesn't exist and createIfNecessary is false; if createIfNecessary is true, but
+        the block table record is not open for write; or if its extension dictionary could not be
+        created or opened.
+        """
+    @overload
+    def getSortentsTable(self, *args) -> SortentsTable:
         """
         Returns the sortents table opened as requested, sparing the caller the work of getting the
         extension dictionary and looking the sortents dictionary up in it. If the dictionary is
@@ -4803,12 +4835,38 @@ class BlockTableRecord(PyDb.SymbolTableRecord):
     def objectIds(self, descList: list[PyRx.RxClass], /) -> list[PyDb.ObjectId]: ...
     @overload
     def objectIds(self, *args) -> list[PyDb.ObjectId]: ...
-    def openBlockBegin(self, val: PyDb.BlockBegin, mode: PyDb.OpenMode, /) -> None:
+    @overload
+    def openBlockBegin(self, /) -> BlockBegin:
         """
         Returns a pointer to the block begin opened in openMode via pBlockBegin. The
         AcDbBlockTableRecordIterator does not return the block begin or the block end.
         """
-    def openBlockEnd(self, val: PyDb.BlockEnd, mode: PyDb.OpenMode, /) -> None:
+    @overload
+    def openBlockBegin(self, mode: PyDb.OpenMode, /) -> BlockBegin:
+        """
+        Returns a pointer to the block begin opened in openMode via pBlockBegin. The
+        AcDbBlockTableRecordIterator does not return the block begin or the block end.
+        """
+    @overload
+    def openBlockBegin(self, *args) -> BlockBegin:
+        """
+        Returns a pointer to the block begin opened in openMode via pBlockBegin. The
+        AcDbBlockTableRecordIterator does not return the block begin or the block end.
+        """
+    @overload
+    def openBlockEnd(self, /) -> BlockEnd:
+        """
+        Returns a pointer to the block end opened in openMode via pBlockEnd. The
+        AcDbBlockTableRecordIterator does not return the block begin or the block end.
+        """
+    @overload
+    def openBlockEnd(self, mode: PyDb.OpenMode, /) -> BlockEnd:
+        """
+        Returns a pointer to the block end opened in openMode via pBlockEnd. The
+        AcDbBlockTableRecordIterator does not return the block begin or the block end.
+        """
+    @overload
+    def openBlockEnd(self, *args) -> BlockEnd:
         """
         Returns a pointer to the block end opened in openMode via pBlockEnd. The
         AcDbBlockTableRecordIterator does not return the block begin or the block end.
@@ -4895,7 +4953,7 @@ class BlockTableRecord(PyDb.SymbolTableRecord):
         """
     def visibleObjectIdArray(self, /) -> ObjectIdArray: ...
     def visibleObjectIds(self, /) -> list[PyDb.ObjectId]: ...
-    def xrefDatabase(self, val: bool, /) -> Database:
+    def xrefDatabase(self, val: bool = False, /) -> Database:
         """
         This function returns a pointer to the AcDbDatabase that defines this block table record's
         contents. If incUnres is true, then a pointer will be returned, even if the xref block

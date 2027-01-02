@@ -2550,6 +2550,19 @@ void makePyDbBlockTableRecordWrapper()
         "desc: PyRx.RxClass=PyDb.Entity\n"
         "descList: list[PyRx.RxClass]\n";
 
+    constexpr const std::string_view openBlockBeginOverloads = "Overloads:\n"
+        "- None: Any\n"
+        "- mode: PyDb.OpenMode\n";
+
+    constexpr const std::string_view openBlockEndOverloads = "Overloads:\n"
+        "- None: Any\n"
+        "- mode: PyDb.OpenMode\n";
+
+    constexpr const std::string_view getSortentsTableOverloads = "Overloads:\n"
+        "- None: Any\n"
+        "- mode: PyDb.OpenMode\n"
+        "- mode: PyDb.OpenMode, createIfNecessary: bool\n";
+
     PyDocString DS("BlockTableRecord");
     class_<PyDbBlockTableRecord, bases<PyDbSymbolTableRecord>>("BlockTableRecord")
         .def(init<>())
@@ -2559,10 +2572,10 @@ void makePyDbBlockTableRecordWrapper()
         .def("appendAcDbEntity", &PyDbBlockTableRecord::appendAcDbEntity, DS.ARGS({ "entity : PyDb.Entity" }, 2553))
         .def("appendAcDbEntities", &PyDbBlockTableRecord::appendAcDbEntities, DS.ARGS({ "entities : Collection[PyDb.Entity]" }, 2553))
         .def("objectIds", &PyDbBlockTableRecord::objectIds)
-        .def("objectIds", &PyDbBlockTableRecord::objectIdsOfType)
+        .def("objectIds", &PyDbBlockTableRecord::objectIdsOfType, arg("desc") = PyRxClass(AcDbEntity::desc(), false))
         .def("objectIds", &PyDbBlockTableRecord::objectIdsOfTypeList, DS.OVRL(objectIdsOverloads))
         .def("objectIdArray", &PyDbBlockTableRecord::objectIdArray1)
-        .def("objectIdArray", &PyDbBlockTableRecord::objectIdArray2)
+        .def("objectIdArray", &PyDbBlockTableRecord::objectIdArray2, arg("desc") = PyRxClass(AcDbEntity::desc(), false))
         .def("objectIdArray", &PyDbBlockTableRecord::objectIdArray3, DS.OVRL(objectIdsOverloads))
         .def("visibleObjectIds", &PyDbBlockTableRecord::visibleObjectIds, DS.ARGS())
         .def("visibleObjectIdArray", &PyDbBlockTableRecord::visibleObjectIdArray, DS.ARGS())
@@ -2572,8 +2585,10 @@ void makePyDbBlockTableRecordWrapper()
         .def("setPathName", &PyDbBlockTableRecord::setPathName, DS.ARGS({ "val : str" }, 2591))
         .def("origin", &PyDbBlockTableRecord::origin, DS.ARGS(2580))
         .def("setOrigin", &PyDbBlockTableRecord::setOrigin, DS.ARGS({ "val : PyGe.Point3d" }, 2590))
-        .def("openBlockBegin", &PyDbBlockTableRecord::openBlockBegin, DS.ARGS({ "val: PyDb.BlockBegin", "mode: PyDb.OpenMode" }, 2578))
-        .def("openBlockEnd", &PyDbBlockTableRecord::openBlockEnd, DS.ARGS({ "val: PyDb.BlockEnd", "mode: PyDb.OpenMode" }, 2579))
+        .def("openBlockBegin", &PyDbBlockTableRecord::openBlockBegin1)
+        .def("openBlockBegin", &PyDbBlockTableRecord::openBlockBegin2, DS.OVRL(openBlockBeginOverloads, 2578))
+        .def("openBlockEnd", &PyDbBlockTableRecord::openBlockEnd1)
+        .def("openBlockEnd", &PyDbBlockTableRecord::openBlockEnd2, DS.OVRL(openBlockEndOverloads, 2579))
         .def("hasAttributeDefinitions", &PyDbBlockTableRecord::hasAttributeDefinitions, DS.ARGS(2569))
         .def("hasPreviewIcon", &PyDbBlockTableRecord::hasPreviewIcon, DS.ARGS(2570))
         .def("getPreviewIcon", &PyDbBlockTableRecord::getPreviewIcon, DS.ARGS(2567))
@@ -2587,23 +2602,24 @@ void makePyDbBlockTableRecordWrapper()
         .def("getLayoutId", &PyDbBlockTableRecord::getLayoutId, DS.ARGS(2566))
         .def("setLayoutId", &PyDbBlockTableRecord::setLayoutId, DS.ARGS({ "val : PyDb.ObjectId" }, 2589))
         .def("getBlockReferenceIds", &PyDbBlockTableRecord::getBlockReferenceIds1)
-        .def("getBlockReferenceIds", &PyDbBlockTableRecord::getBlockReferenceIds2, DS.ARGS({ "directOnly : bool = True" ,"bForceValidity : bool = False" }, 2564))
+        .def("getBlockReferenceIds", &PyDbBlockTableRecord::getBlockReferenceIds2, DS.ARGS({ "directOnly : bool = True" ,"bForceValidity : bool = False" }, 2564), arg("directOnly") = true, arg("bForceValidity") = false)
         .def("getErasedBlockReferenceIds", &PyDbBlockTableRecord::getErasedBlockReferenceIds, DS.ARGS(2565))
-        .def("xrefDatabase", &PyDbBlockTableRecord::xrefDatabase, DS.ARGS({ "val : bool" }, 2594))
+        .def("xrefDatabase", &PyDbBlockTableRecord::xrefDatabase, DS.ARGS({ "val : bool = False" }, 2594), arg("val") = false)
         .def("isUnloaded", &PyDbBlockTableRecord::isUnloaded, DS.ARGS(2575))
         .def("setIsUnloaded", &PyDbBlockTableRecord::setIsUnloaded, DS.ARGS({ "val : bool" }, 2588))
         .def("xrefStatus", &PyDbBlockTableRecord::xrefStatus, DS.ARGS(2595))
-        .def("assumeOwnershipOf", &PyDbBlockTableRecord::assumeOwnershipOf, DS.ARGS({ "entities : Collection[PyDb.Entity]" }, 2554))
+        .def("assumeOwnershipOf", &PyDbBlockTableRecord::assumeOwnershipOf, DS.ARGS({ "entities : Collection[PyDb.ObjectId]" }, 2554))
         .def("blockScaling", &PyDbBlockTableRecord::blockScaling, DS.ARGS(2556))
         .def("setBlockScaling", &PyDbBlockTableRecord::setBlockScaling, DS.ARGS({ "val : PyDb.BlockScaling" }, 2584))
         .def("setExplodable", &PyDbBlockTableRecord::setExplodable, DS.ARGS({ "val : bool" }, 2586))
         .def("explodable", &PyDbBlockTableRecord::explodable, DS.ARGS(2563))
         .def("setBlockInsertUnits", &PyDbBlockTableRecord::setBlockInsertUnits, DS.ARGS({ "val : PyDb.UnitsValue" }, 2583))
         .def("blockInsertUnits", &PyDbBlockTableRecord::blockInsertUnits, DS.ARGS(2555))
-        .def("postProcessAnnotativeBTR", &PyDbBlockTableRecord::postProcessAnnotativeBTR, DS.ARGS({ "bqueryOnly  : bool = False" ,"bScale : bool = True" }, 2582))
-        .def("addAnnoScalestoBlkRefs", &PyDbBlockTableRecord::addAnnoScalestoBlkRefs, DS.ARGS({ "scale : bool" }, 2552))
+        .def("postProcessAnnotativeBTR", &PyDbBlockTableRecord::postProcessAnnotativeBTR, DS.ARGS({ "bqueryOnly  : bool = False" ,"bScale : bool = True" }, 2582), arg("bqueryOnly") = false, arg("bScale") = true)
+        .def("addAnnoScalestoBlkRefs", &PyDbBlockTableRecord::addAnnoScalestoBlkRefs, DS.ARGS({ "scale : bool = False" }, 2552), arg("scale") = false)
         .def("getSortentsTable", &PyDbBlockTableRecord::getSortentsTable1)
-        .def("getSortentsTable", &PyDbBlockTableRecord::getSortentsTable2, DS.ARGS({ "mode: PyDb.OpenMode=PyDb.OpenMode.kForRead", "createIfNecessary:bool = False" }, 2568))
+        .def("getSortentsTable", &PyDbBlockTableRecord::getSortentsTable3)
+        .def("getSortentsTable", &PyDbBlockTableRecord::getSortentsTable2, DS.OVRL(getSortentsTableOverloads, 2568))
         .def("getBlockReferences", &PyDbBlockTableRecord::getBlockReferences1)
         .def("getBlockReferences", &PyDbBlockTableRecord::getBlockReferences2, DS.ARGS({ "mode: PyDb.OpenMode=PyDb.OpenMode.kForRead" }))
         .def("effectiveName", &PyDbBlockTableRecord::effectiveName, DS.ARGS())
@@ -2868,19 +2884,28 @@ void PyDbBlockTableRecord::setOrigin(const AcGePoint3d& pt) const
     return PyThrowBadEs(impObj()->setOrigin(pt));
 }
 
-//TODO: wrong
-void PyDbBlockTableRecord::openBlockBegin(PyDbBlockBegin& pBlockBegin, AcDb::OpenMode openMode) const
+PyDbBlockBegin PyDbBlockTableRecord::openBlockBegin1() const
+{
+    return openBlockBegin2(AcDb::OpenMode::kForRead);
+}
+
+PyDbBlockBegin PyDbBlockTableRecord::openBlockBegin2(AcDb::OpenMode openMode) const
 {
     AcDbBlockBegin* pObj = nullptr;
     PyThrowBadEs(impObj()->openBlockBegin(pObj, openMode));
-    pBlockBegin = PyDbBlockBegin(pObj, false);
+    return PyDbBlockBegin(pObj, false);
 }
 
-void PyDbBlockTableRecord::openBlockEnd(PyDbBlockEnd& pBlockBegin, AcDb::OpenMode openMode) const
+PyDbBlockEnd PyDbBlockTableRecord::openBlockEnd1() const
+{
+    return openBlockEnd2(AcDb::OpenMode::kForRead);
+}
+
+PyDbBlockEnd PyDbBlockTableRecord::openBlockEnd2(AcDb::OpenMode openMode) const
 {
     AcDbBlockEnd* pObj = nullptr;
     PyThrowBadEs(impObj()->openBlockEnd(pObj, openMode));
-    pBlockBegin = PyDbBlockEnd(pObj, false);
+    return PyDbBlockEnd(pObj, false);
 }
 
 bool PyDbBlockTableRecord::hasAttributeDefinitions() const
@@ -2994,21 +3019,21 @@ void PyDbBlockTableRecord::setLayoutId(const PyDbObjectId& id) const
 boost::python::list PyDbBlockTableRecord::getBlockReferenceIds1() const
 {
     AcDbObjectIdArray ids;
-    impObj()->getBlockReferenceIds(ids);
+    PyThrowBadEs(impObj()->getBlockReferenceIds(ids));
     return ObjectIdArrayToPyList(ids);
 }
 
 boost::python::list PyDbBlockTableRecord::getBlockReferenceIds2(bool bDirectOnly, bool bForceValidity) const
 {
     AcDbObjectIdArray ids;
-    impObj()->getBlockReferenceIds(ids, bDirectOnly, bForceValidity);
+    PyThrowBadEs(impObj()->getBlockReferenceIds(ids, bDirectOnly, bForceValidity));
     return ObjectIdArrayToPyList(ids);
 }
 
 boost::python::list PyDbBlockTableRecord::getErasedBlockReferenceIds() const
 {
     AcDbObjectIdArray ids;
-    impObj()->getErasedBlockReferenceIds(ids);
+    PyThrowBadEs(impObj()->getErasedBlockReferenceIds(ids));
     return ObjectIdArrayToPyList(ids);
 }
 
@@ -3017,6 +3042,7 @@ boost::python::list PyDbBlockTableRecord::getBlockReferences1() const
     PyAutoLockGIL lock;
     boost::python::list pylist;
     auto [es, iter] = makeBlockRefIterator(*impObj());
+    PyThrowBadEs(es);
     for (iter->start(); !iter->done(); iter->step())
     {
         AcDbBlockReference* pref = nullptr;
@@ -3115,6 +3141,11 @@ PyDbSortentsTable PyDbBlockTableRecord::getSortentsTable1() const
     AcDbSortentsTable* ptr = nullptr;
     PyThrowBadEs(impObj()->getSortentsTable(ptr, AcDb::OpenMode::kForRead, false));
     return PyDbSortentsTable(ptr, false);
+}
+
+PyDbSortentsTable PyDbBlockTableRecord::getSortentsTable3(AcDb::OpenMode openMode) const
+{
+    return getSortentsTable2(openMode, false);
 }
 
 PyDbSortentsTable PyDbBlockTableRecord::getSortentsTable2(AcDb::OpenMode openMode, bool createIfNecessary) const
