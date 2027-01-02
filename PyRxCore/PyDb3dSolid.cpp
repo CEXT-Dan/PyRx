@@ -651,6 +651,9 @@ void makePyDbBodyWrapper()
         .def(init<>())
         .def(init<const PyDbObjectId&>())
         .def(init<const PyDbObjectId&, AcDb::OpenMode>(DS.CTOR(ctords, 2605)))
+        .def("isNull", &PyDbBody::isNull, DS.ARGS())
+        .def("numChanges", &PyDbBody::numChanges, DS.ARGS())
+        .def("usesGraphicsCache", &PyDbBody::usesGraphicsCache, DS.ARGS())
         .def("className", &PyDbBody::className, DS.SARGS()).staticmethod("className")
         .def("desc", &PyDbBody::desc, DS.SARGS(15560)).staticmethod("desc")
         .def("cloneFrom", &PyDbBody::cloneFrom, DS.SARGS({ "otherObject: PyRx.RxObject" })).staticmethod("cloneFrom")
@@ -676,6 +679,25 @@ PyDbBody::PyDbBody(const PyDbObjectId& id, AcDb::OpenMode mode)
 PyDbBody::PyDbBody(const PyDbObjectId& id)
     : PyDbBody(id, AcDb::OpenMode::kForRead)
 {
+}
+
+Adesk::Boolean PyDbBody::isNull() const
+{
+    return impObj()->isNull();
+}
+
+Adesk::UInt32 PyDbBody::numChanges() const
+{
+    return impObj()->numChanges();
+}
+
+bool PyDbBody::usesGraphicsCache() const
+{
+#if defined(_BRXTARGET270)
+    throw PyNotimplementedByHost();
+#else
+    return impObj()->usesGraphicsCache();
+#endif
 }
 
 std::string PyDbBody::className()

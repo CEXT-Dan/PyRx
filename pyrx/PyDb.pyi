@@ -5054,6 +5054,9 @@ class Body(PyDb.Entity):
         dynamically evaluates the object's actual runtime type, making it independent of the
         variable's type qualifier.
         """
+    def isNull(self, /) -> bool: ...
+    def numChanges(self, /) -> int: ...
+    def usesGraphicsCache(self, /) -> bool: ...
 
 class BoolOperType(_BoostPythonEnum):
     kBoolUnite: ClassVar[Self]  # 0

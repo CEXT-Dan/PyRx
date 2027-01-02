@@ -131,6 +131,9 @@ public:
     PyDbBody(const PyDbObjectId& id);
     PyDbBody(const PyDbObjectId& id, AcDb::OpenMode mode);
     virtual ~PyDbBody() override = default;
+    Adesk::Boolean      isNull() const;
+    Adesk::UInt32       numChanges() const;
+    bool                usesGraphicsCache() const;
     static std::string  className();
     static PyRxClass    desc();
     static PyDbBody     cloneFrom(const PyRxObject& src);
