@@ -5383,7 +5383,7 @@ class Core:
     def __init__(self, /) -> None: ...
     def __reduce__(self, /) -> Any: ...
     @staticmethod
-    def activeDatabaseArray() -> list[PyDb.PyDbDatabase]:
+    def activeDatabaseArray() -> list[PyDb.Database]:
         """
         Get the array of currently active databases.
         """
@@ -5481,7 +5481,7 @@ class Core:
         """
     @staticmethod
     def convertAcDbCurveToGelibCurve(
-        geCurve: PyGe.Curve2d, tol: PyGe.Tol = "tol", /
+        dbCurve: PyDb.Curve, tol: PyGe.Tol = "tol", /
     ) -> PyGe.Curve3d:
         """
         This function takes an AcDbCurve and returns an AcGeCurve3d that is geometrically identical
@@ -5495,8 +5495,15 @@ class Core:
         /,
     ) -> ErrorStatus:
         """
-        This function takes an AcGeCurve3d and returns an AcDbCurve that is geometrically identical
-        to the AcGeCurve3d.
+        Converts fields in a database into dumb text using the evaluated values. After conversion
+        the fields are deleted and the text will no longer update. nOption can be one or more of
+        the following AcFd::ConvertFieldToText enum values: kConvertFieldToTextNone - No option
+        kEvaluateBeforeConversion - Evaluate the field before converting it to text
+        kExcludeEvaluatorsInList - Treat the list of evaluator IDs in pEvalIds as exclusion list.
+        i.e. skip the fields with evaluator IDs found in this list and convert the rest. This flag
+        is used only if pEvalIds is not null. kIgnoreEvaluatorVersion - Ignore the evaluator
+        version while comparing the evaluator id in pEvalIds array. This flag is used only if
+        pEvalIds is not null. Returns Acad::eOk if successful.
         """
     @staticmethod
     def convertGelibCurveToAcDbCurve(
@@ -5677,8 +5684,51 @@ class Core:
         groups) can be lost. To access the object state of a symbol table or symbol table entry,
         pass the entity name to acdbEntGet().
         """
+    @overload
+    @staticmethod
+    def entGetX(id: PyDb.ObjectId, /) -> list[tuple[int, Any]]:
+        """
+        Retrieves the entity specified by ent from the drawing database including extended entity
+        data that is registered to the application, and returns its definition data as a linked
+        list of result buffers. If args is a null pointer, acdbEntGetX() is equivalent to
+        acdbEntGet() and returns only the regular definition data in exactly the same fashion. If
+        the args list is not null, acdbEntGetX() returns the extended entity data for each valid
+        application name in the list. (This saves the application from having to look at or manage
+        the space of extended entity data belonging to other applications.) To be valid, an
+        application name must have been placed in the current drawing's APPID symbol table by a
+        prior call to acdbRegApp(). Names in the args list can be wild-card patterns. The rules for
+        patterns in the apps list are the same as those used by acutWcMatch(). In this case,
+        acdbEntGetX() returns the extended entity data of each application whose name matches the
+        pattern. WarningIf a pattern contains only '*', acdbEntGetX() returns all the extended data
+        belonging to the specified entity, whether or not it belongs to the current application. If
+        it cannot find ent in the current database, acdbEntGetX() returns null. When acdbEntGetX()
+        fails, it sets the system variable ERRNO to a value that indicates the reason for the
+        failure.
+        """
+    @overload
     @staticmethod
     def entGetX(id: PyDb.ObjectId, xdata: list, /) -> list[tuple[int, Any]]:
+        """
+        Retrieves the entity specified by ent from the drawing database including extended entity
+        data that is registered to the application, and returns its definition data as a linked
+        list of result buffers. If args is a null pointer, acdbEntGetX() is equivalent to
+        acdbEntGet() and returns only the regular definition data in exactly the same fashion. If
+        the args list is not null, acdbEntGetX() returns the extended entity data for each valid
+        application name in the list. (This saves the application from having to look at or manage
+        the space of extended entity data belonging to other applications.) To be valid, an
+        application name must have been placed in the current drawing's APPID symbol table by a
+        prior call to acdbRegApp(). Names in the args list can be wild-card patterns. The rules for
+        patterns in the apps list are the same as those used by acutWcMatch(). In this case,
+        acdbEntGetX() returns the extended entity data of each application whose name matches the
+        pattern. WarningIf a pattern contains only '*', acdbEntGetX() returns all the extended data
+        belonging to the specified entity, whether or not it belongs to the current application. If
+        it cannot find ent in the current database, acdbEntGetX() returns null. When acdbEntGetX()
+        fails, it sets the system variable ERRNO to a value that indicates the reason for the
+        failure.
+        """
+    @overload
+    @staticmethod
+    def entGetX(*args) -> list[tuple[int, Any]]:
         """
         Retrieves the entity specified by ent from the drawing database including extended entity
         data that is registered to the application, and returns its definition data as a linked
@@ -6313,6 +6363,36 @@ class Core:
     @staticmethod
     def textFind(
         db: PyDb.Database, findString: str, searchOptions: PyDb.TextFindOptions, /
+    ) -> list[PyDb.ObjectId]:
+        """
+        This function searches the set of entities for text that matches findString. If a match is
+        found, the object ID of the entity is added to the resultSet array. Wildcards are not
+        supported. If selSet is not 0, it is used as the starting set of entities to search.
+        Otherwise, the entities in the database specified by pDatabase are used. The entities in
+        the starting set are filtered based on the criteria specified by the searchOptions flags.
+        If replaceString is NULL, no replacement occurs. searchOptions may be a bitwise combination
+        of any of the following values: AC_SRCH_BLOCK 0x01 If this bit is set, AcDbAttributes and
+        objects of classes derived from AcDbAttribute are searched. AC_SRCH_DIM_TEXT 0x02 If this
+        bit is set, the text in dimensions, and in objects of classes derived from the dimension
+        classes, are searched. AC_SRCH_TEXT 0x04 If this bit is set, then text, MText, and objects
+        of classes derived from AcDbMText and AcDbText (except AcDbAttribute and
+        AcDbAttributeDefinition and any classes derived from them) are searched. AC_SRCH_LINK_NAME
+        0x08 If this bit is set, hyperlink descriptions are searched. AC_SRCH_LINK_URL 0x10 If this
+        bit is set, hyperlinks are searched, AC_SRCH_MATCH_CASE 0x20 If this bit is set, the search
+        is case sensitive. AC_SRCH_WHOLE_WORD 0x40 If this bit is set, only whole word matches will
+        be found. AC_SRCH_DEFAULT 0x1F This value includes AC_SRCH_BLOCK, AC_SRCH_DIM_TEXT,
+        AC_SRCH_TEXT, AC_SRCH_LINK_NAME, and AC_SRCH_LINK_URL Returns true if no errors occur
+        during execution, regardless of whether matches are found. Otherwise, it returns false
+        """
+    @overload
+    @staticmethod
+    def textFind(
+        db: PyDb.Database,
+        findString: str,
+        replaceString: str,
+        searchOptions: PyDb.TextFindOptions,
+        ids: list[PyDb.ObjectId],
+        /,
     ) -> list[PyDb.ObjectId]:
         """
         This function searches the set of entities for text that matches findString. If a match is

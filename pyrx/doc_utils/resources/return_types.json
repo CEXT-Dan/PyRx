@@ -208,7 +208,7 @@
         ],
         [
             "PyDb::Core::activeDatabaseArray",
-            "list[PyDb.PyDbDatabase]"
+            "list[PyDb.Database]"
         ],
         [
             "PyDb::Core::dictNext",

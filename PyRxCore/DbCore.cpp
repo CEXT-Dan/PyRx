@@ -22,8 +22,12 @@ void makeDbCoreWrapper()
 {
     constexpr const std::string_view textFindOverloads = "Overloads:\n"
         "- db: PyDb.Database, findString: str\n"
-        "- db: PyDb.Database, findString: str,searchOptions: PyDb.TextFindOptions\n";
-    "- db: PyDb.Database, findString: str,replaceString: str,searchOptions: PyDb.TextFindOptions,ids: list[PyDb.ObjectId]\n";
+        "- db: PyDb.Database, findString: str,searchOptions: PyDb.TextFindOptions\n"
+        "- db: PyDb.Database, findString: str,replaceString: str,searchOptions: PyDb.TextFindOptions,ids: list[PyDb.ObjectId]\n";
+
+    constexpr const std::string_view entGetXOverloads = "Overloads:\n"
+        "- id: PyDb.ObjectId\n"
+        "- id: PyDb.ObjectId, xdata: list\n";
 
     constexpr const std::string_view evaluateFieldsOverloads = "Overloads:\n"
         "- None: Any\n"
@@ -48,7 +52,7 @@ void makeDbCoreWrapper()
         .def("clearSetupForLayouts", &DbCore::clearSetupForLayouts, DS.SARGS({ "ctxhandle: int" }, 2714)).staticmethod("clearSetupForLayouts")
         .def("convertAcDbCurveToGelibCurve", &DbCore::convertAcDbCurveToGelibCurve1)
         .def("convertAcDbCurveToGelibCurve", &DbCore::convertAcDbCurveToGelibCurve2,
-            DS.SARGS({ "geCurve:PyGe.Curve2d","tol:PyGe.Tol='tol'" }, 2752)).staticmethod("convertAcDbCurveToGelibCurve")
+            DS.SARGS({ "dbCurve:PyDb.Curve","tol:PyGe.Tol='tol'" }, 2752)).staticmethod("convertAcDbCurveToGelibCurve")
         .def("convertGelibCurveToAcDbCurve", &DbCore::convertGelibCurveToAcDbCurve1)
         .def("convertGelibCurveToAcDbCurve", &DbCore::convertGelibCurveToAcDbCurve2)
         .def("convertGelibCurveToAcDbCurve", &DbCore::convertGelibCurveToAcDbCurve3,
@@ -57,7 +61,7 @@ void makeDbCoreWrapper()
             DS.SARGS({ "db: PyDb.Database","vpid: PyDb.ObjectId","name: str","cat: str","labelblock: PyDb.ObjectId" }, 2758)).staticmethod("createViewByViewport")
         .def("convertFieldsToText", &DbCore::convertFieldsToText1)
         .def("convertFieldsToText", &DbCore::convertFieldsToText2,
-            DS.SARGS({ "db:PyDb.Database|list[PyDb.ObjectId]","evalIds:list[str]","nOption:PyDb.ConvertFieldToTextOption" }, 2754)).staticmethod("convertFieldsToText")
+            DS.SARGS({ "db:PyDb.Database|list[PyDb.ObjectId]","evalIds:list[str]","nOption:PyDb.ConvertFieldToTextOption" }, 2753)).staticmethod("convertFieldsToText")
         .def("canonicalToSystemRange", &DbCore::canonicalToSystemRange, DS.SARGS({ "units: int","val: str" }, 2682)).staticmethod("canonicalToSystemRange")
         .def("detachXref", &DbCore::detachXref, DS.SARGS({ "db: PyDb.Database","xrefid: PyDb.ObjectId" }, 3622)).staticmethod("detachXref")
         .def("dictAdd", &DbCore::dictAdd, DS.SARGS({ "dictname: PyDb.ObjectId","symname: str","newid: PyDb.ObjectId" }, 3736)).staticmethod("dictAdd")
@@ -73,7 +77,7 @@ void makeDbCoreWrapper()
         .def("dxfOutAsR12", &DbCore::dxfOutAsR12, DS.SARGS({ "db: PyDb.Database","name: str","precision: int" }, 4189)).staticmethod("dxfOutAsR12")
         .def("entGet", &DbCore::entGet, DS.SARGS({ "id : PyDb.ObjectId" }, 4268)).staticmethod("entGet")
         .def("entGetX", &DbCore::entGetX1)
-        .def("entGetX", &DbCore::entGetX2, DS.SARGS({ "id : PyDb.ObjectId","xdata: list" }, 4269)).staticmethod("entGetX")
+        .def("entGetX", &DbCore::entGetX2, DS.SOVRL(entGetXOverloads, 4269)).staticmethod("entGetX")
         .def("entDel", &DbCore::entDel, DS.SARGS({ "id : PyDb.ObjectId" }, 4267)).staticmethod("entDel")
         .def("entLast", &DbCore::entLast, DS.SARGS(4406)).staticmethod("entLast")
         .def("entMod", &DbCore::entMod, DS.SARGS({ "resultBuffer : list" }, 4409)).staticmethod("entMod")
@@ -346,7 +350,7 @@ bool DbCore::dictAdd(const PyDbObjectId& dictname, const std::string& symname, c
     ads_name ads_newobj = { 0 };
     ads_name ads_dictname = { 0 };
     PyThrowBadEs(acdbGetAdsName(ads_dictname, dictname.m_id));
-    PyThrowBadEs(acdbGetAdsName(ads_newobj, dictname.m_id));
+    PyThrowBadEs(acdbGetAdsName(ads_newobj, newobj.m_id));
     return acdbDictAdd(ads_dictname, AsWStr(symname), ads_newobj) == RTNORM;
 }
 
@@ -895,7 +899,7 @@ boost::python::list DbCore::textFind3(const PyDbDatabase& db, const std::string&
 #else
     AcDbObjectIdArray resultSet;
     auto set = PyListToObjectIdArray(selSet);
-    acdbTextFind(db.impObj(), resultSet, AsWStr(findString), AsWStr(replaceString), Adesk::UInt8(searchOptions), resultSet);
+    acdbTextFind(db.impObj(), resultSet, AsWStr(findString), AsWStr(replaceString), Adesk::UInt8(searchOptions), set);
     return ObjectIdArrayToPyList(resultSet);
 #endif
 }
